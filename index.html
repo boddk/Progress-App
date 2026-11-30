@@ -1111,7 +1111,7 @@ async function doAuth(){
  catch(e){m.textContent=errMsg(e)}}
 async function onSession(se){
  ME=se.user.id;var un=(se.user.user_metadata&&se.user.user_metadata.username)||(se.user.email||'').split('@')[0],pr=await sb.from('profiles').select('username,name,avatar').eq('id',ME).maybeSingle(),p=pr.data;
- if(!p){await sb.from('profiles').insert({id:ME,username:un});p={username:un}}
+ if(!p){var ie=await sb.from('profiles').insert({id:ME,username:un});if(ie.error)toast('DB: '+ie.error.message);p={username:un}}
  PR.user={id:ME,un:p.username||un,name:p.name||''};PR.prof=PR.prof||{};PR.prof.un=PR.user.un;
  if(p.name)PR.prof.name=p.name;else PR.prof.name=PR.prof.name||'';
  if(p.avatar)PR.prof.photo=p.avatar;
@@ -1141,7 +1141,7 @@ function cloudProf(){if(!ME||!sb)return;clearTimeout(PF);PF=setTimeout(function(
 async function loadFriends(force){
  if(!ME||!sb)return;
  var a=await sb.from('profiles').select('id,username,name,avatar'),b=await sb.from('friends').select('a,b,status'),c=await sb.from('shares').select('owner,data').eq('viewer',ME);
- if(a.error||b.error)return;var st={};
+ if(a.error||b.error||c.error){var er=a.error||b.error||c.error;toast('DB: '+(er.message||er.code));return}var st={};
  (b.data||[]).forEach(function(r){var o=r.a===ME?r.b:r.a;st[o]=r.status==='accepted'?'friend':(r.b===ME?'in':'out')});
  FU=(a.data||[]).filter(function(p){return p.id!==ME}).map(function(p){return{id:p.id,un:p.username,name:p.name||p.username,photo:p.avatar||'',st:st[p.id]||'none'}});
  FDm={};(c.data||[]).forEach(function(r){var f=FDm[r.owner]=FDm[r.owner]||{id:r.owner,projects:[]};f.projects.push(r.data)});Object.keys(FDm).forEach(function(k){normP(FDm[k].projects)});
