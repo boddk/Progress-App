@@ -1210,10 +1210,11 @@ async function onSession(se){
  if(p.avatar)PR.prof.photo=p.avatar;
  sp();if((!p.name&&PR.prof.name)||(!p.avatar&&PR.prof.photo))cloudProf();
  var sr=await sb.from('shares').select('viewer,pid').eq('owner',ME);SHK={};(sr.data||[]).forEach(function(x){SHK[x.viewer+'|'+x.pid]=1});
- try{if(RT)sb.removeChannel(RT);RT=sb.channel('sh-'+ME).on('postgres_changes',{event:'*',schema:'public',table:'shares'},function(){loadFriends(false)}).subscribe()}catch(e){}
+ try{if(RT)sb.removeChannel(RT);RT=sb.channel('rt-'+ME).on('postgres_changes',{event:'*',schema:'public',table:'shares'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'friends'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'trackers'},function(){pull(false)}).subscribe()}catch(e){}
  await pull(true);await loadFriends(true);if(sec==='me'||sec==='set')render()}
 async function pull(first){
- if(!ME||PEND)return;var r=await sb.from('trackers').select('data,updated_at').eq('user_id',ME).maybeSingle();
+ if(!ME||PEND)return;if(!first){var q0=await sb.from('trackers').select('updated_at').eq('user_id',ME).maybeSingle();if(q0.data&&q0.data.updated_at===LS('prog_ts'))return}
+ var r=await sb.from('trackers').select('data,updated_at').eq('user_id',ME).maybeSingle();
  if(r.error){return}
  var ts=LS('prog_ts'),same=LS('prog_uid')===ME;
  if(r.data&&r.data.data&&r.data.data.projects){
@@ -1251,7 +1252,7 @@ async function cloudFr(a,id){
  if(r&&r.error)toast(T('sync_err'));await loadFriends(true)}
 async function logout(){try{await sb.auth.signOut()}catch(e){}ME=null;SHK={};PR.user=null;PR.prof={};FU=[];FDm={};FTd={};FV=null;try{if(RT)sb.removeChannel(RT)}catch(e){}RT=null;sp();render()}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&(e.target.id==='ap'||e.target.id==='au')){e.preventDefault();doAuth()}});
-setInterval(function(){if(ME&&!document.hidden){pull(false);loadFriends(false)}},20000);
+setInterval(function(){if(ME&&!document.hidden){pull(false);loadFriends(false)}},8000);
 document.addEventListener('visibilitychange',function(){if(ME&&!document.hidden){pull(false);loadFriends(false)}});
 (function(){if(PR.user&&!PR.user.id){PR.user=null;sp()}
  if(!sb)return;sb.auth.getSession().then(function(r){if(r.data&&r.data.session)onSession(r.data.session);else if(PR.user){PR.user=null;PR.prof={};sp();render()}})})();
