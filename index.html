@@ -7,8 +7,8 @@
 <title>Progress</title>
 <meta name="theme-color" content="#f3ede1">
 <meta name="apple-mobile-web-app-title" content="Progress">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" href="icon-512.png?v=2"><link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;500;600&family=Manrope:wght@400;500;600&family=PT+Serif:wght@400;700&family=Lora:wght@400;500;600&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -420,7 +420,7 @@ html.g2 body{background-image:radial-gradient(900px 640px at 8% 0%,color-mix(in 
 .nedit:not(.ro) .att{cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .nedit .att img{-webkit-user-drag:none}
 .att.dragging{opacity:.5;outline:2px solid var(--ac);outline-offset:3px;border-radius:14px}
-html.grain body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:var(--grain);background-size:180px 180px;image-rendering:pixelated}
+html.grain body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:var(--grain);background-size:180px 180px;image-rendering:pixelated;mix-blend-mode:overlay}
 @media (min-width:900px){
  #side{height:calc(100vh / var(--zf,1))}
  #shell{min-height:calc(100vh / var(--zf,1))}
@@ -529,7 +529,7 @@ function myName(){return PR.prof.name||(PR.user&&(PR.user.name||PR.user.un))||T(
 function meAv(sm){return av(myName(),sm,PR.prof.photo)}
 function wide(){return matchMedia('(min-width:900px)').matches}
 function effDark(){return PR.mode==='dark'||(PR.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}
-var GRN='';function grainURL(){if(GRN)return GRN;try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d'),d=x.createImageData(180,180),i,v;for(i=0;i<d.data.length;i+=4){v=Math.random()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()*7}x.putImageData(d,0,0);GRN=c.toDataURL('image/png')}catch(e){}return GRN}
+var GRN='';function grainURL(){if(GRN)return GRN;try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d'),d=x.createImageData(180,180),i,v;for(i=0;i<d.data.length;i+=4){v=Math.random()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()*20}x.putImageData(d,0,0);GRN=c.toDataURL('image/png')}catch(e){}return GRN}
 function applyTheme(){var d=effDark(),c=(PAL[PR.pal]||PAL.pastel)[d?'d':'l'],s=root.style,dl=DLP[PR.dlp]||DLP.soft,dc=dl[d?1:0];
  s.setProperty('--bg',c.bg);var tm=document.querySelector('meta[name=theme-color]');if(tm)tm.setAttribute('content',c.bg);s.setProperty('--cd',c.cd);s.setProperty('--tx',c.tx);s.setProperty('--mu',c.mu);s.setProperty('--tr',c.tr);s.setProperty('--ac',PR.acc);var bp=BCP[PR.bc]||BCP.pastel;COL.length=0;bp.forEach(function(x){COL.push(x)});
  s.setProperty('--bd',d?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)');s.setProperty('--sh',d?'0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.6)':'0 1px 2px rgba(40,30,10,.06),0 12px 28px -14px rgba(40,30,10,.22)');
@@ -1655,4 +1655,18 @@ addEventListener('load',function(){setTimeout(tplHash,900)});
  document.addEventListener('contextmenu',function(e){var b=tt(e);if(!b)return;e.preventDefault();hide();pin=1;show(b,e.clientX,e.clientY,b.dataset.tt);setTimeout(function(){pin=0},2500);setTimeout(function(){if(!pin)hide()},2600)});
 })();
 var _sh4=setHtml;setHtml=function(){var h=_sh4(),c='<div class="muted small" style="display:flex;gap:8px;align-items:center;padding:4px 6px 14px">'+I('info',16)+'<span>'+T('tp_hint')+'</span></div>',i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+
+(function(){var A={ru:{sy_t:'Синхронизировать настройки',sy_d:'Тема, подсказки и оформление — одинаково на всех устройствах (масштаб и ширина у каждого свои)',ps_pick:'Сортировка проектов'},en:{sy_t:'Sync settings',sy_d:'Theme, hints and look are the same on all devices (zoom and width stay per device)',ps_pick:'Sort projects'},uk:{sy_t:'Синхронізувати налаштування',sy_d:'Тема, підказки та вигляд — однакові на всіх пристроях (масштаб і ширина в кожного свої)',ps_pick:'Сортування проєктів'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+var SYX=['zoom','cw','pin','sy','prof','user','v6','v7','fpin'],PUL=0,PUT=0;
+function syData(){var o={};Object.keys(PR).forEach(function(k){if(SYX.indexOf(k)>-1)return;var v=PR[k];if(typeof v==='string'&&v.length>20000)return;o[k]=v});return o}
+function syPush(){clearTimeout(PUT);PUT=setTimeout(function(){if(!ME||!sb||PR.sy===false||!PUL)return;sb.from('prefs').upsert({user_id:ME,data:syData(),updated_at:new Date().toISOString()}).then(function(){})},1500)}
+var _sp0=sp;sp=function(){_sp0();syPush()};
+async function syPull(){try{var r=await sb.from('prefs').select('data').eq('user_id',ME).maybeSingle();PUL=1;if(r.data&&r.data.data&&PR.sy!==false){var d=r.data.data;Object.keys(d).forEach(function(k){if(SYX.indexOf(k)<0)PR[k]=d[k]});_sp0();if(typeof applyTheme==='function')applyTheme();render()}else if(!r.error)syPush()}catch(e){}}
+setInterval(function(){if(ME&&sb&&!PUL&&!window.SYB){window.SYB=1;syPull()}if(!ME)window.SYB=0,PUL=0},1200);
+var _xsy=xAct;xAct=function(a,D2,b){
+ if(a==='sytog'){PR.sy=PR.sy===false;sp();if(PR.sy!==false)syPull();render();return 1}
+ if(a==='psrt'){var o=['','dl','pct','az','rec'],ic=['rows','cal','pie','list','hist'];modal('<h2 style="margin:0 30px 10px 0">'+T('ps_pick')+'</h2><div class="pm sortm" style="position:static;box-shadow:none;background:none;padding:0;width:100%;display:block">'+o.map(function(k,i){return'<button class="sorto'+((PR.ps||'')===k?' on':'')+'" data-act="psel" data-v="'+k+'">'+I(ic[i],18)+'<span>'+T('ps_'+(k||'c')).replace(/^[^:]*:\s*/,'')+'</span></button>'}).join('')+'</div>');return 1}
+ if(a==='psel'){PR.ps=D2.v||'';sp();closeM();render();return 1}
+ return _xsy(a,D2,b)};
+var _sh5=setHtml;setHtml=function(){var h=_sh5();if(!PR.user)return h;var c='<div class="card"><div class="setrow"><span style="flex:1">'+T('sy_t')+'<div class="muted small">'+T('sy_d')+'</div></span>'+swx('sytog',PR.sy!==false)+'</div></div>',i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
 </script></body></html>
