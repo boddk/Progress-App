@@ -493,6 +493,8 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 .dmm .rd{margin-left:4px;letter-spacing:-3px;font-weight:600}.dmm .rd.on{color:var(--ac)}
 #upbar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:70;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;background:var(--cd);color:var(--tx);box-shadow:var(--sh),0 0 0 1px var(--tr);transition:.2s;max-width:92vw}#upbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .vsep{display:inline-block;width:1px;height:18px;background:var(--bd,rgba(128,128,128,.35));margin:0 8px 0 6px;align-self:center;flex:none}
+.ti .edr{margin:6px 0 0 34px;justify-content:flex-end;gap:6px}.ti .edr .pct{margin-right:auto}.tmi{width:92px!important;height:28px;min-height:0;padding:0 8px;font-size:14px;border-radius:10px;line-height:28px}
+.pkh{display:flex;align-items:center;gap:8px;width:100%;padding:10px 4px;color:var(--ac);font-weight:600;text-align:left}.pkh .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkh .muted{font-weight:400}.pkn{font-style:normal;font-size:12px;background:var(--ac);color:var(--bg);border-radius:99px;padding:1px 8px}.pkb{color:var(--tx);margin:0 0 6px 8px}.pkbar{position:sticky;bottom:-20px;margin:12px -20px -20px;padding:12px 20px 20px;background:linear-gradient(transparent,var(--cd) 30%);display:flex;justify-content:center}
 </style>
 </head>
 <body>
@@ -693,7 +695,7 @@ function progCard(p,ro){
  h+=pie?'<div class="pieleg">'+pieEl(p,'',1)+lg+'</div>':barP(p)+lg;
  return h+'</section>'}
 function noteBlock(o,a,ro){if(UI.nt[o.id]&&!ro)return '<div class="nta"><textarea data-act="note" '+a+' placeholder="'+T('note_ph')+'">'+esc(o.note||'')+'</textarea></div>';return o.note?'<div class="nline">'+esc(o.note)+'</div>':''}
-function eaBar(o,a,st){var nt=st&&o.tasks.length;return '<div class="ea">'+chip(o.dl,false,a,true)+(o.dl?ib('dlx','x',a,T('delete')):'')+ib('nt','note',a,T('note'),(UI.nt[o.id]||o.note)?'on':'')+(nt?'':ib('tm',o.m==='slider'?'sl':'ck',a,T('type')))+ib('totoday','sun',a,T('to_today'))+'<span class="sp"></span>'+ib(st?'sdel':'tdel','trash',a,T('delete'))+'</div>'}
+function eaBar(o,a,st){var nt=st&&o.tasks.length;return '<div class="ea">'+chip(o.dl,false,a,true)+(o.dl?ib('dlx','x',a,T('delete')):'')+ib('nt','note',a,T('note'),(UI.nt[o.id]||o.note)?'on':'')+(nt?'':ib('tm',o.m==='slider'?'sl':'ck',a,T('type')))+ib('totoday','cal',a,T('sc_t'))+'<span class="sp"></span>'+ib(st?'sdel':'tdel','trash',a,T('delete'))+'</div>'}
 function taskHtml(p,s,t,e,ro){
  var a=ids(p.id,s.id,t.id),h='<div class="tk'+(tdone(t)?' done':'')+'" data-dg="t|'+p.id+'|'+s.id+'" data-di="'+t.id+'"><div class="tr1">';
  if(e)h+='<button class="grip">'+I('grip',18)+'</button>';
@@ -769,6 +771,7 @@ function titem(it,dk,earl){
  H='<div class="ti'+(dn?' done':'')+'" data-dg="d" data-di="'+it.id+'"><div class="tr1">'+(earl?'':'<button class="grip">'+I('grip',18)+'</button>');
  if(mode==='check')H+='<input type="checkbox" data-act="tidone" '+A+(dn?' checked':'')+'>';
  H+='<div style="flex:1;min-width:0">'+(e?'<input class="fi tn" data-act="tdname" '+A+' value="'+esc(it.name)+'">':'<div class="tn">'+esc(it.name)+'</div>')+(o?'<div class="sub">'+esc(o.p.name)+'</div>':'')+'</div>'+(dl&&!e?chip(dl,dn,'',false):'');
+ if(e)H+='</div><div class="tr1 edr">';
  if(mode!=='check')H+='<span class="pct" data-pc="'+it.id+'">'+pr+'%</span>';
  if(e&&!o&&!nt)H+=ib('tdm',it.m==='slider'?'sl':'ck',A,T('type'));
  H+=(e?ib('tdlater','arch',A,T('to_later')):'')+(earl?ib('tdmove','today',A,T('to_today')):'')+(e?ib('tddel','trash',A,T('delete')):'')+'</div>';
@@ -2119,14 +2122,14 @@ function effSh(p){var a=(p.sh||[]).slice(),f=fldOf(p);if(f)(f.sh||[]).forEach(fu
 var _pp14=pubProj;pubProj=function(p){var c=_pp14.apply(this,arguments),f=fldOf(p);if(f)c.fd={id:f.id,n:f.name,i:f.ic||''};return c};
 /* ---- боковая панель ---- */
 function fNewBtn(){return ib('fnew','fi_folder','',T('f_new'))}
-function sideFold(){return(S.folders||[]).map(function(f){var l=fldProj(f),op=f.open!==false,on=UI.fid===f.id&&sec==='proj'&&!cur;
+function sideFold(){return(S.folders||[]).map(function(f){var l=fsortL(fldProj(f),PR.ps),op=f.open!==false,on=UI.fid===f.id&&sec==='proj'&&!cur;
  return'<div class="rowc fr'+(on?' on':'')+'"><button class="icon" style="width:28px;height:28px" data-act="fldo" data-f="'+f.id+'" title="'+esc(T(op?'collapse_all':'expand_all'))+'">'+I(op?'cd':'cr',16)+'</button><button class="nm" style="text-align:left;color:inherit;padding:4px 2px;display:flex;align-items:center;gap:8px;min-width:0" data-act="fgo" data-f="'+f.id+'">'+fIco(f,18)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</span></button><span class="pct small">'+fldPct(f)+'%</span></div>'+(op&&l.length?'<div class="fsd">'+l.map(prow).join('')+'</div>':'')}).join('')}
 /* ---- вкладка «Проекты» ---- */
 function fHead(f,l){var op=f.open!==false;return'<div class="fld"><button class="fh" data-act="fldo" data-f="'+f.id+'">'+I(op?'cd':'cr',18)+fIco(f,24)+'<span class="nm">'+esc(f.name)+'</span><span class="muted small">'+l.length+'</span><span class="pct">'+fldPct(f)+'%</span></button>'+ib('fgo','cr','data-f="'+f.id+'"',T('f_open'))+'</div>'}
 function overview(){
  var a=pdisp(),grid=PR.ovv==='grid',fl=S.folders||[],tot=a.length?Math.round(a.reduce(function(s,p){return s+ppct(p)},0)/a.length):0,nx=upcoming(1)[0],h;
  if(UI.fid){var f0=fldById(UI.fid);if(f0)return folderView(f0);UI.fid=null}
- h='<div class="top"><h2 class="pt" style="margin:0;flex:1">'+T('projects')+'</h2>'+ib('ovview',grid?'rows':'grid','',T(grid?'view_list':'view_grid'))+ib('psrt','sort','',T('ps_'+(PR.ps||'c')),PR.ps?'on':'')+ib('ovedit','pen','',T('edit'),UI.ov?'on':'')+ib('fnew','fi_folder','',T('f_new'))+ib('newp','plus','',T('new_p'))+'</div>';
+ h='<div class="top"><h2 class="pt" style="margin:0;flex:1">'+T('projects')+'</h2>'+ib('newp','plus','',T('new_p'))+ib('fnew','fi_folder','',T('f_new'))+ib('ovedit','pen','',T('edit'),UI.ov?'on':'')+ib('ovview',grid?'rows':'grid','',T(grid?'view_list':'view_grid'))+ib('psrt','sort','',T('ps_'+(PR.ps||'c')),PR.ps?'on':'')+'</div>';
  if(a.length)h+='<div class="card facts3"><div class="fact"><span>'+T('projects')+'</span><b>'+a.length+'</b></div><div class="fact"><span>'+T('ov_avg')+'</span><b>'+tot+'%</b></div><div class="fact"><span>'+T('f_nx')+'</span><b>'+(nx?chip(nx.d,false,'',false):'—')+'</b></div></div>';
  if(UI.add&&UI.add.k==='p')h+=arow('padd');
  if(!a.length&&!fl.length)return h+'<div class="empty">'+T('no_proj')+'</div>';
@@ -2248,10 +2251,29 @@ var _xv17=xAct;xAct=function(a,D2,b){if(a==='updgo'){updGo();return 1}if(a==='up
 var _nn17=nfNav;nfNav=function(g){if(g&&g.a==='reload'){updGo();return}return _nn17.apply(this,arguments)};
 NFI.upd='refresh';
 setTimeout(updCheck,4000);setInterval(updCheck,6e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
+/* v18: Today pick accordion + sticky confirm, collapse memory, schedule at deadline */
+(function(){var A={ru:{pk_ok:'Добавить выбранное',sc_dl:'В день дедлайна'},en:{pk_ok:'Add selected',sc_dl:'On the deadline'},uk:{pk_ok:'Додати вибране',sc_dl:'У день дедлайну'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+UI.pko=UI.pko||{};
+PR.tdc=PR.tdc||{};if(PR.tdc.d!==undefined)UI.dnc=PR.tdc.d;if(PR.tdc.e!==undefined)UI.earl=PR.tdc.e;if(PR.tdc.l!==undefined)UI.later=PR.tdc.l;
+function pickHtml(){var h='<h2 style="margin:0 30px 8px 0">'+T('from_p')+'</h2>',n=0,sel=Object.keys(UI.pick||{}).filter(function(k){return UI.pick[k]}).length;
+ S.projects.filter(function(p){return !p.arch}).forEach(function(p){var r='',c=0,cs=0;p.stages.forEach(function(s){
+  function row(t){var key=p.id+'|'+s.id+'|'+(t?t.id:'');if(UI.pick[key])cs++;c++;return '<label class="ev"><input type="checkbox" data-act="pk" data-key="'+key+'"'+(UI.pick[key]?' checked':'')+'><span style="flex:1">'+esc(t?t.name:s.name)+(t?'<br><small class="muted">'+esc(s.name)+'</small>':'')+'</span></label>'}
+  if(s.tasks.length)s.tasks.forEach(function(t){if(!tdone(t)&&!inToday(p.id,s.id,t.id)){r+=row(t);n++}});else if(spct(s)<100&&!inToday(p.id,s.id,'')){r+=row(null);n++}});
+  if(r){var op=UI.pko[p.id];h+='<button class="pkh" data-act="pko" data-p="'+p.id+'">'+I(op?'cd':'cr',16)+'<span class="nm">'+esc(p.name)+'</span>'+(cs?'<i class="pkn">'+cs+'</i>':'')+'<span class="muted small">'+c+'</span></button>'+(op?'<div class="pkb">'+r+'</div>':'')}});
+ if(!n)h+='<div class="empty">'+T('pick_empty')+'</div>';
+ return h+'<div class="pkbar"><button class="btn pri" data-act="pickok">'+I('check',18)+' '+T('pk_ok')+(sel?' · '+sel:'')+'</button></div>'}
+function schedHtml(p,s,k){var tm=ds(new Date(Date.now()+864e5)),o=S.projects.find(function(x){return x.id===p}),st=o&&o.stages.find(function(x){return x.id===s}),t=st&&k?st.tasks.find(function(x){return x.id===k}):null,dl=(t&&t.dl)||(st&&st.dl)||(o&&o.dl)||'',B=function(d,l){return'<button class="btn" data-act="scgo" data-p="'+p+'" data-s="'+s+'" data-k="'+(k||'')+'" data-d="'+d+'">'+l+'</button>'};
+ return'<h2 style="margin:0 30px 10px 0">'+T('sc_t')+'</h2><div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap">'+B(dayKey(),T('sc_now'))+B(tm,T('sc_tm'))+(dl&&dl>dayKey()?B(dl,T('sc_dl')):'')+'</div><div class="ldt"><input type="date" id="scd" class="fi" value="'+(dl&&dl>dayKey()?dl:dayKey())+'" min="'+dayKey()+'"><input type="time" id="sct" class="fi"></div><div class="row"><button class="btn pri" data-act="scgo" data-p="'+p+'" data-s="'+s+'" data-k="'+(k||'')+'" data-c="1">'+T('sc_ok')+'</button></div>'}
+var _xv18=xAct;xAct=function(a,D2,b){
+ if(a==='pko'){UI.pko[D2.p]=!UI.pko[D2.p];var m=document.querySelector('#modal .dlg'),sc=m?m.scrollTop:0;modalUpd(pickHtml());m=document.querySelector('#modal .dlg');if(m)m.scrollTop=sc;return 1}
+ var r=_xv18(a,D2,b);
+ if(a==='tddn'||a==='earl'||a==='lateropen'){PR.tdc={d:UI.dnc,e:UI.earl,l:UI.later};sp()}
+ return r};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3',BLD=9,VDT='2026-12-02';
+var VER='1.3',BLD=10,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3',b:10,d:'2026-12-02',s:'Сегодня: правка, выбор из проектов',i:['Сегодня, режим правки: название на всю ширину, кнопки ниже, поля времени тоньше','Добавить из проекта: проекты раскрываются по одному, названия акцентным цветом, кнопка «Добавить выбранное» всегда внизу','Сайдбар: сортировка проектов работает и внутри раскрытых папок','Вкладка «Проекты»: кнопки по порядку — плюс, папка, карандаш, вид, сортировка','Блоки «Сделанное», «Ранее», «Отложено» в «Сегодня» запоминают, свёрнуты они или нет','Кнопка «в Сегодня на дату» у дедлайна: можно выбрать день дедлайна или любую дату']},
 {v:'1.3',b:9,d:'2026-12-02',s:'иконки, сортировка папки',i:['«Не беспокоить» теперь луна, колокольчик того же размера','В свёрнутой панели осталась только кнопка уведомлений','Сортировка в папке: окно с выбором, а не перебор по кругу','Кнопки папки: плюс, карандаш, сортировка, поделиться, а удалить отдельно за тонкой чертой']},
 {v:'1.3',b:8,d:'2026-12-02',s:'галочки в чате, уведомление об обновлении',i:['Чат: галочки «просмотрено» (одна — отправлено, две цветные — друг прочитал)','Когда выходит новая версия, вверху появляется плашка «Обновить», а в колокольчик приходит уведомление']},
 {v:'1.3',b:7,d:'2026-12-02',s:'папки: настройки, доступ',i:['Папка: те же кнопки прогресса, что у проекта (круг, по проектам, по цветам, подписи) и сортировка проектов внутри','У друга появилась страница папки; проекты, которыми ты поделился отдельно, открываются, остальные видны общим видом с этапами','Не беспокоить: кнопка в боковой панели рядом с историей, на телефоне вверху; колокольчик теперь в боковой панели и торчит, даже когда она скрыта','«Сегодня» с друзьями: те же кнопки вида (круг, столбики, задачи, подзадачи), карточка друга стала компактнее','Исправлено: проект друга не открывался из-за папок, карточка друга при нажатии уменьшается вместе с кнопками, название этапа не сжимается в столбик']},
