@@ -486,6 +486,10 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 .fsd{margin-left:12px;padding-left:6px;border-left:2px solid var(--tr)}.rowc.fr .nm{font-weight:600}
 .fe{display:inline-block;line-height:1;text-align:center;flex:none}.fbig{display:flex;justify-content:center;margin-bottom:8px}
 .fpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.fpick .icon{width:100%;height:46px;display:flex;align-items:center;justify-content:center}.fpick .fem{font-size:22px}
+#bellfix{left:60px;right:auto}@media(min-width:900px){#bellfix{display:flex;gap:2px}}#sbt.hasn::after{display:none}
+.sr{flex-wrap:wrap}.sr .sn{flex:1 1 9em;min-width:9em}
+.fcw{transition:transform .12s}.fcw .fc:active{transform:none}.fcw:has(.fc:active){transform:scale(.97)}
+.fc.lim{cursor:default}
 </style>
 </head>
 <body>
@@ -645,7 +649,7 @@ function sideHtml(){
  h+='<div class="sl"><span>'+T('projects')+'</span><span>'+ib('psrt','sort','',T('ps_'+(PR.ps||'c')),PR.ps?'on':'')+(typeof fNewBtn==='function'?fNewBtn():'')+ib('newp','plus','',T('new_p'))+'</span></div>';
  var a=pdisp().filter(function(p){return!(typeof fldOf==='function'&&fldOf(p))}),all4=a.length,lim=!UI.pall&&a.length>4;if(lim){var keep=a.slice(0,4);var cp=a.find(function(p){return p.id===cur&&sec==='proj'});if(cp&&keep.indexOf(cp)<0)keep[3]=cp;a=keep}h+='<div class="sbl">';h+=(typeof sideFold==='function'?sideFold():'')+(a.length?a.map(prow).join(''):((S.folders||[]).length?'':'<div class="muted small" style="padding:6px 12px">'+T('no_proj')+'</div>'));if(all4>4)h+='<button class="ni" style="margin-top:4px;color:var(--mu)" data-act="pall">'+I(UI.pall?'cu':'cd')+'<span>'+(UI.pall?T('show_less'):T('show_all')+' ('+all4+')')+'</span></button>';
  var n=S.projects.filter(function(p){return p.arch}).length;if(n)h+='<button class="ni" style="margin-top:6px;color:var(--mu)" data-act="arch">'+I('arch')+'<span>'+T('archive')+' ('+n+')</span></button>';h+='</div>';
- h+='<div class="sbfoot"><div class="pill">'+ib('undo','undo','',T('undo'),'').replace('class="icon"','class="icon" id="sundo"')+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+ib('theme','theme','',T('mode'))+'</div><div style="display:flex;gap:6px;align-items:center"><button class="ni'+(sec==='me'?' on':'')+'" style="flex:1;min-width:0" data-act="sec" data-v="me">'+meAv(1)+'<span>'+esc(myName())+'</span>'+(typeof synDot==='function'?synDot():'')+'</button>'+ib('sec','gear','data-v="set"',T('settings'),sec==='set'?'on':'')+'</div></div>';
+ h+='<div class="sbfoot"><div class="pill">'+ib('undo','undo','',T('undo'),'').replace('class="icon"','class="icon" id="sundo"')+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+ib('theme','theme','',T('mode'))+(typeof sbExtra==='function'?sbExtra():'')+'</div><div style="display:flex;gap:6px;align-items:center"><button class="ni'+(sec==='me'?' on':'')+'" style="flex:1;min-width:0" data-act="sec" data-v="me">'+meAv(1)+'<span>'+esc(myName())+'</span>'+(typeof synDot==='function'?synDot():'')+'</button>'+ib('sec','gear','data-v="set"',T('settings'),sec==='set'?'on':'')+'</div></div>';
  return h}
 function mact(){return ib('undo','undo','',T('undo'))+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+bellBtn()}
 function arow(k,p,s){var h='<div class="arow'+(k==='sadd'?' comp':'')+'"><input class="ain" data-act="'+k+'" '+ids(p,s)+' placeholder="'+T({padd:'p_ph',sadd:'s_ph',tadd:'t_ph'}[k])+'" value="'+esc(UI.dr[k]||'')+'" autocomplete="off">';
@@ -1258,7 +1262,7 @@ function ftdHtml(fr){
   if(!f){if(!UI.duoR&&typeof dmTh==='function'&&dmTh(u.id).length)h+='<div class="card tdf" data-fid="'+u.id+'">'+ftdHead(u,null,'',false)+dm+'</div>';return}
   var d=f.data||{},ok=d.day===dayKey()&&d.items&&d.items.length,its=ok?d.items:[],pc=its.length?Math.round(its.reduce(function(a,x){return a+x.p},0)/its.length):0,col=!!(PR.fcol&&PR.fcol[u.id]);
   h+='<div class="card tdf'+(col?' fcl':'')+'" data-fid="'+u.id+'">'+ftdHead(u,f,ok?pc:'',col)+dm;
-  if(ok&&!col){var o2=fsx(),dR=UI.duoR,fv=dR?'bar':(o2.v==='pie'?'pie':'bar'),fp={id:'ftd'+u.id,seg:1,stages:its.map(function(x,i){return{id:'f'+i,name:x.n,m:'slider',v:x.p,tasks:[]}})};h+=(fv==='pie'?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':fv==='bar'?barP(fp):bar('ftd'+u.id,pc))+(o2.st||dR?its:[]).map(function(x,ix){var dn=x.p>=100,xk=x.i||('n'+ix);return'<div class="'+(dn?'done':'')+'" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;font-size:18px"><span class="muted" style="width:20px;text-align:center">'+(x.m==='c'?(dn?'✓':'○'):'')+'</span><span class="tn" style="flex:1">'+esc(x.n)+'</span>'+(x.m==='s'?'<span class="pct">'+x.p+'%</span>':'')+(o2.tk||dR?(x.t||[]):[]).map(function(t,j){return'<div class="muted small" style="flex-basis:100%;padding-left:32px">'+(t.m==='s'?'':(t.p>=100?'✓ ':'○ '))+esc(t.n)+(t.m==='s'?' · '+t.p+'%':'')+(typeof rxBar==='function'?rxBar(u.id,'ti',d.day,xk+'|'+j):'')+'</div>'}).join('')+(typeof rxBar==='function'?rxBar(u.id,'ti',d.day,xk):'')+'</div>'}).join('')}
+  if(ok&&!col){var o2=fsx(),dR=0,fv=o2.v==='pie'?'pie':'bar',fp={id:'ftd'+u.id,seg:1,stages:its.map(function(x,i){return{id:'f'+i,name:x.n,m:'slider',v:x.p,tasks:[]}})};h+=(fv==='pie'?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':fv==='bar'?barP(fp):bar('ftd'+u.id,pc))+(o2.st||dR?its:[]).map(function(x,ix){var dn=x.p>=100,xk=x.i||('n'+ix);return'<div class="'+(dn?'done':'')+'" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;font-size:18px"><span class="muted" style="width:20px;text-align:center">'+(x.m==='c'?(dn?'✓':'○'):'')+'</span><span class="tn" style="flex:1">'+esc(x.n)+'</span>'+(x.m==='s'?'<span class="pct">'+x.p+'%</span>':'')+(o2.tk||dR?(x.t||[]):[]).map(function(t,j){return'<div class="muted small" style="flex-basis:100%;padding-left:32px">'+(t.m==='s'?'':(t.p>=100?'✓ ':'○ '))+esc(t.n)+(t.m==='s'?' · '+t.p+'%':'')+(typeof rxBar==='function'?rxBar(u.id,'ti',d.day,xk+'|'+j):'')+'</div>'}).join('')+(typeof rxBar==='function'?rxBar(u.id,'ti',d.day,xk):'')+'</div>'}).join('')}
   else if(!ok)h+='<div class="muted" style="padding:6px 0">'+T('td_none')+'</div>';
   h+='</div>'});return h}
 /* ===== share2: advanced sharing (client link, visibility, PDF, text, presets, formats, changes, comments, reminders) ===== */
@@ -1493,8 +1497,9 @@ function sumCard(u,p){var o=fsx(),n=p.stages.length,nt=p.stages.reduce(function(
  lg=o.st?'<div class="legend col'+(big?' two':'')+'" style="margin-top:8px">'+p.stages.map(function(s,i){var h=legStage(s,i);if(!o.tk)h=h.replace(/<span class="lt[^"]*">.*?<\/span>/g,'');return h}).join('')+'</div>':'',
  inf='<div style="min-width:0;flex:1"><div style="font-size:19px;font-weight:500">'+esc(p.name)+'</div>'+(p.dl?'<div style="margin:4px 0">'+chip(p.dl,ppct(p)>=100,'',false)+'</div>':'')+(o.v==='bar'?'<div class="bigpct" style="font-size:30px;margin:6px 0 4px">'+ppct(p)+'%</div>'+barP(p):'')+lg+'<div class="muted small" style="margin-top:8px">'+T('changed',relT(p.lc||Date.now()))+'</div></div>';
  return'<button class="fc'+(big?' w':'')+'" data-act="fopen" data-f="'+u.id+'" data-p="'+p.id+'"><div class="hd">'+av(u.name,0,u.photo)+'<div style="min-width:0"><div>'+esc(u.name)+'</div><div class="muted small">@'+esc(u.un||u.id)+'</div></div></div><div class="bd'+(o.v==='bar'?' bv':'')+'">'+(o.v==='pie'?pieEl(p,'',0):'')+inf+'</div></button>'}
+function fsBar(){var o=fsx();return'<div class="fsb"><span class="pill">'+ib('fsv','pie','data-v="pie"',T('fs_pie'),o.v==='pie'?'on':'')+ib('fsv','bar','data-v="bar"',T('fs_bar'),o.v==='bar'?'on':'')+'<span class="sep"></span>'+ib('fsst','seg','',T('with_st'),o.st?'on':'')+ib('fstk','ck','',T('sh_tk'),o.tk?'on':'')+'</span></div>';}
 var _fh=friendsHtml;friendsHtml=function(){var h=_fh();if(FV)return h;var o=fsx(),i=h.indexOf('<div class="card tdf"');if(i<0)i=h.indexOf('<div class="fgrid">');if(i<0)return h;
- var bar='<div class="fsb"><span class="pill">'+ib('fsv','pie','data-v="pie"',T('fs_pie'),o.v==='pie'?'on':'')+ib('fsv','bar','data-v="bar"',T('fs_bar'),o.v==='bar'?'on':'')+'<span class="sep"></span>'+ib('fsst','seg','',T('with_st'),o.st?'on':'')+ib('fstk','ck','',T('sh_tk'),o.tk?'on':'')+'</span></div>';
+ var bar=fsBar();
  return h.slice(0,i)+bar+h.slice(i)};
 var _xb=xAct;xAct=function(a,D2,b){if(a==='fsv'||a==='fsst'||a==='fstk'){var o=fsx();if(a==='fsv')o.v=D2.v;else if(a==='fsst')o.st=!o.st;else o.tk=!o.tk;PR.fs=o;sp();render();return 1}return _xb(a,D2,b)};
 
@@ -1504,10 +1509,10 @@ function duoSel(){var all=duoFr(),s=PR.duo;return s?all.filter(function(u){retur
 function duoPick(){var all=duoFr(),sel=duoSel().map(function(u){return u.id});if(!all.length)return'<div class="muted small" style="margin:6px 0 12px">'+T('duo_none')+'</div>';
  return'<div class="duop" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px">'+all.map(function(u){var on=sel.indexOf(u.id)>-1;return'<button class="icon'+(on?' on':'')+'" style="width:auto;padding:4px 12px 4px 4px;gap:8px;display:inline-flex;align-items:center" data-act="duopick" data-id="'+u.id+'" title="'+esc(u.name)+'">'+av(u.name,1,u.photo)+'<span class="small">'+esc(u.name)+'</span></button>'}).join('')+'</div>'}
 function duoCols(){UI.duoR=1;try{return duoSel().map(function(u){return'<div class="duoc">'+ftdHtml([u])+'</div>'}).join('')}finally{UI.duoR=0}}
-var _td=todayHtml;todayHtml=function(){var h=_td().replace('<div class="cmp">','<div class="cmp tdc">');if(h.indexOf('cmp tdc')>=0)h+='<div class="cmpsp"></div>';if(!UI.duo)return h;return duoPick()+'<div class="duo"><div class="duoc mine">'+h+'</div>'+duoCols()+'</div>'};
+var _td=todayHtml;todayHtml=function(){var h=_td().replace('<div class="cmp">','<div class="cmp tdc">');if(h.indexOf('cmp tdc')>=0)h+='<div class="cmpsp"></div>';if(!UI.duo)return h;return duoPick()+fsBar()+'<div class="duo"><div class="duoc mine">'+h+'</div>'+duoCols()+'</div>'};
 function zenToday(duo){var dk=dayKey(),it=S.today.filter(function(x){return x.day===dk}).sort(function(a,b){return tdn(a)-tdn(b)}),pc=todayPct();
  var mine='<div class="duoc mine">'+(!duo?todayCard(it,pc,it.filter(tdn).length):'<div class="card zhd" style="padding:16px 18px;margin-bottom:14px"><div class="pgh" style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:10px">'+(duo?meAv(1)+'<b>'+esc(myName())+'</b>':'<b>'+esc(T('today'))+'</b>')+'</span><span class="bigpct" style="font-size:34px">'+pc+'%</span></div>'+bar('zt',pc)+'</div>')+it.map(function(x){return'<div class="card zc" data-dg="d" data-di="'+x.id+'" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+titem(x,dk)+'</div>'}).join('')+'</div>';
- return'<div class="zt"><h1>'+esc(T(duo?'duo_t':'today'))+'</h1><span style="position:absolute;right:0;top:0;display:flex;gap:6px">'+ib('zbg','eye'+(PR.zbg==='black'?'off':''),'style="position:static"',T('zbg_t'))+ib('zenx','x','style="position:static"',T('close'))+'</span></div>'+(duo?duoPick():'')+'<div class="duo zd'+(duo?'':' s')+'">'+mine+(duo?duoCols():'')+'</div>'}
+ return'<div class="zt"><h1>'+esc(T(duo?'duo_t':'today'))+'</h1><span style="position:absolute;right:0;top:0;display:flex;gap:6px">'+ib('zbg','eye'+(PR.zbg==='black'?'off':''),'style="position:static"',T('zbg_t'))+ib('zenx','x','style="position:static"',T('close'))+'</span></div>'+(duo?duoPick()+fsBar():'')+'<div class="duo zd'+(duo?'':' s')+'">'+mine+(duo?duoCols():'')+'</div>'}
 var _zh=zenHtml;zenHtml=function(id){if(id==='today'||id==='duo')return zenToday(id==='duo');return _zh(id)};
 var _rr=render;render=function(){_rr();var on=!!UI.zen,z=$('zen');document.body.classList.toggle('zenon',on&&PR.zbg!=='black');if(z)z.classList.toggle('zblk',on&&PR.zbg==='black')};
 var _xc0=function(){return 0},_xc=xAct;xAct=function(a,D2,b){
@@ -1621,7 +1626,7 @@ async function doPush(){
  LS('prog_ts',r.data.updated_at);LS('prog_uid',ME);await pushShares();renderSide()}
 async function pushShares(){
  var want={},rows=[],now=new Date().toISOString();
- S.projects.forEach(function(p){if(p.arch)return;effSh(p).forEach(function(v){if(!UUID.test(v))return;var c=pubProj(p);c.sh=['me'];c.lc=p.lc;want[v+'|'+p.id]=1;rows.push({owner:ME,viewer:v,pid:p.id,data:c,updated_at:now})})});
+ S.projects.forEach(function(p){if(p.arch)return;effSh(p).forEach(function(v){if(!UUID.test(v))return;var c=pubProj(p);c.sh=['me'];if((p.sh||[]).indexOf(v)<0)c.lim=1;c.lc=p.lc;want[v+'|'+p.id]=1;rows.push({owner:ME,viewer:v,pid:p.id,data:c,updated_at:now})})});
  (S.tsh||[]).forEach(function(v){if(UUID.test(v)){want[v+'|__today__']=1;rows.push({owner:ME,viewer:v,pid:'__today__',data:tdSnap(),updated_at:now})}});
  if(rows.length)await sb.from('shares').upsert(rows);
  if(typeof pubRows==='function'){var pr=pubRows();if(pr.length)await sb.from('public_links').upsert(pr,{onConflict:'token'})}
@@ -1886,7 +1891,7 @@ var _pn=pname;pname=function(c){return c.pid==='td'?T('today'):_pn(c)};
 var _sth3=stageHtml;stageHtml=function(p,s,e,ro){var h=_sth3(p,s,e,ro);if(!ME||e)return h;var o=ro?(FV&&FDm[FV.f]?FV.f:null):ME;if(!o||(o!==ME&&!s.open))return h;var b=rxBar(o,'st',p.id,s.id);if(!b)return h;var i=h.lastIndexOf('</div>');return h.slice(0,i)+b+h.slice(i)};
 /* ---- колокольчик справа сверху ---- */
 var BF=document.createElement('div');BF.id='bellfix';document.body.appendChild(BF);
-var _rd5=render;render=function(){var r=_rd5.apply(this,arguments);try{BF.innerHTML=wide()?bellHtml():'';var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}return r};
+var _rd5=render;render=function(){var r=_rd5.apply(this,arguments);try{BF.innerHTML=(wide()&&$('shell')&&$('shell').classList.contains('unp'))?dndBtn()+bellHtml():'';var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}return r};
 var _nfb0=nfBadge;nfBadge=function(){_nfb0();try{var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}};
 /* ---- действия ---- */
 var _xv12=xAct;xAct=function(a,D2,b){
@@ -2024,7 +2029,7 @@ function wkTick(){if(PR.wk===false)return;var n=new Date(),cs=new Date(n.getFull
 setInterval(wkTick,60000);setTimeout(wkTick,7000);
 /* ---- настройки: не беспокоить, итоги, тишина от друзей ---- */
 var _sh13=setHtml;setHtml=function(){var h=_sh13(),d=PR.dnd||{},fr=FU.filter(function(u){return u.st==='friend'});
- var c='<div class="card"><div class="setrow"><span>'+T('dnd_t')+'</span><button class="sw'+(d.on?' on':'')+'" data-act="dndtog"></button></div>'
+ var c='<div class="card"><div class="setrow"><span>'+T('dnd_s')+'</span><button class="sw'+(d.on?' on':'')+'" data-act="dndtog"></button></div>'
  +(d.on?'<div class="setrow"><span>'+T('dnd_from')+'</span><input type="time" data-dnd="f" value="'+(d.f||'23:00')+'" style="margin-left:auto"></div><div class="setrow"><span>'+T('dnd_to')+'</span><input type="time" data-dnd="t" value="'+(d.t||'08:00')+'" style="margin-left:auto"></div>':'')
  +'<div class="setrow"><span>'+T('wk_t')+'</span><button class="sw'+(PR.wk!==false?' on':'')+'" data-act="wktog"></button></div>'
  +(fr.length?'<div class="muted small" style="margin:10px 0 4px">'+T('mute_t')+'</div>'+fr.map(function(u){return'<div class="setrow">'+av(u.name,1,u.photo)+'<span style="flex:1;margin-left:10px">'+esc(u.name)+'</span><button class="sw'+(mutedF(u.id)?' on':'')+'" data-act="mutetog" data-id="'+u.id+'"></button></div>'}).join(''):'')+'</div>';
@@ -2054,9 +2059,9 @@ var _rd13=render;render=function(){var r=_rd13.apply(this,arguments);try{
 document.addEventListener('click',function(e){if(UI.rxo&&!(e.target.closest&&e.target.closest('.rxb'))){UI.rxo=null;render()}});
 /* ---- 1.3: папки ---- */
 (function(){var A={
-ru:{f_new:'Новая папка',f_name:'Название папки',f_in:'В папку',f_none:'Без папки',f_add:'Добавить проекты',f_newp:'Новый проект',f_out:'Убрать из папки',f_del_q:'Удалить папку «{0}»? Проекты останутся.',f_empty:'В папке пока пусто',f_share:'Поделиться папкой',f_share_h:'Друзья увидят папку целиком, а новые проекты появятся у них сами',f_ic:'Иконки',f_em:'Смайлики',f_own:'Свой смайлик',f_open:'Открыть папку',f_def:'Папка',f_ov:'Общий прогресс папки',f_sh_n:'Доступ у друзей'},
-en:{f_new:'New folder',f_name:'Folder name',f_in:'Move to folder',f_none:'No folder',f_add:'Add projects',f_newp:'New project',f_out:'Remove from folder',f_del_q:'Delete folder “{0}”? Projects stay.',f_empty:'This folder is empty',f_share:'Share folder',f_share_h:'Friends see the whole folder, and new projects appear for them automatically',f_ic:'Icons',f_em:'Emoji',f_own:'Your emoji',f_open:'Open folder',f_def:'Folder',f_ov:'Folder progress',f_sh_n:'Friends with access'},
-uk:{f_new:'Нова тека',f_name:'Назва теки',f_in:'У теку',f_none:'Без теки',f_add:'Додати проєкти',f_newp:'Новий проєкт',f_out:'Прибрати з теки',f_del_q:'Видалити теку «{0}»? Проєкти залишаться.',f_empty:'У теці поки порожньо',f_share:'Поділитися текою',f_share_h:'Друзі побачать теку повністю, а нові проєкти зʼявляться самі',f_ic:'Іконки',f_em:'Смайли',f_own:'Свій смайл',f_open:'Відкрити теку',f_def:'Тека',f_ov:'Прогрес теки',f_sh_n:'Доступ у друзів'}};
+ru:{f_new:'Новая папка',f_name:'Название папки',f_in:'В папку',f_none:'Без папки',f_add:'Добавить проекты',f_newp:'Новый проект',f_out:'Убрать из папки',f_del_q:'Удалить папку «{0}»? Проекты останутся.',f_empty:'В папке пока пусто',f_share:'Поделиться папкой',f_share_h:'Друзья видят все проекты папки общим видом, с этапами, а новые проекты появляются у них сами. Внутрь можно зайти только в те проекты, которыми ты поделился отдельно',f_ic:'Иконки',f_em:'Смайлики',f_own:'Свой смайлик',f_open:'Открыть папку',f_def:'Папка',f_ov:'Общий прогресс папки',f_sh_n:'Доступ у друзей',f_lim:'Этот проект виден только общим видом'},
+en:{f_new:'New folder',f_name:'Folder name',f_in:'Move to folder',f_none:'No folder',f_add:'Add projects',f_newp:'New project',f_out:'Remove from folder',f_del_q:'Delete folder “{0}”? Projects stay.',f_empty:'This folder is empty',f_share:'Share folder',f_share_h:'Friends see the whole folder, and new projects appear for them automatically',f_ic:'Icons',f_em:'Emoji',f_own:'Your emoji',f_open:'Open folder',f_def:'Folder',f_ov:'Folder progress',f_sh_n:'Friends with access',f_lim:'This project is view-only'},
+uk:{f_new:'Нова тека',f_name:'Назва теки',f_in:'У теку',f_none:'Без теки',f_add:'Додати проєкти',f_newp:'Новий проєкт',f_out:'Прибрати з теки',f_del_q:'Видалити теку «{0}»? Проєкти залишаться.',f_empty:'У теці поки порожньо',f_share:'Поділитися текою',f_share_h:'Друзі побачать теку повністю, а нові проєкти зʼявляться самі',f_ic:'Іконки',f_em:'Смайли',f_own:'Свій смайл',f_open:'Відкрити теку',f_def:'Тека',f_ov:'Прогрес теки',f_sh_n:'Доступ у друзів',f_lim:'Цей проєкт видно лише загальним виглядом'}};
 ['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 /* набор иконок для папок */
 (function(){function c(x,y,r){return(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0'}
@@ -2112,9 +2117,9 @@ var _pp14=pubProj;pubProj=function(p){var c=_pp14.apply(this,arguments),f=fldOf(
 /* ---- боковая панель ---- */
 function fNewBtn(){return ib('fnew','fi_folder','',T('f_new'))}
 function sideFold(){return(S.folders||[]).map(function(f){var l=fldProj(f),op=f.open!==false,on=UI.fid===f.id&&sec==='proj'&&!cur;
- return'<div class="rowc fr'+(on?' on':'')+'"><button class="icon" style="width:28px;height:28px" data-act="fopen" data-f="'+f.id+'" title="'+esc(T(op?'collapse_all':'expand_all'))+'">'+I(op?'cd':'cr',16)+'</button><button class="nm" style="text-align:left;color:inherit;padding:4px 2px;display:flex;align-items:center;gap:8px;min-width:0" data-act="fgo" data-f="'+f.id+'">'+fIco(f,18)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</span></button><span class="pct small">'+fldPct(f)+'%</span></div>'+(op&&l.length?'<div class="fsd">'+l.map(prow).join('')+'</div>':'')}).join('')}
+ return'<div class="rowc fr'+(on?' on':'')+'"><button class="icon" style="width:28px;height:28px" data-act="fldo" data-f="'+f.id+'" title="'+esc(T(op?'collapse_all':'expand_all'))+'">'+I(op?'cd':'cr',16)+'</button><button class="nm" style="text-align:left;color:inherit;padding:4px 2px;display:flex;align-items:center;gap:8px;min-width:0" data-act="fgo" data-f="'+f.id+'">'+fIco(f,18)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</span></button><span class="pct small">'+fldPct(f)+'%</span></div>'+(op&&l.length?'<div class="fsd">'+l.map(prow).join('')+'</div>':'')}).join('')}
 /* ---- вкладка «Проекты» ---- */
-function fHead(f,l){var op=f.open!==false;return'<div class="fld"><button class="fh" data-act="fopen" data-f="'+f.id+'">'+I(op?'cd':'cr',18)+fIco(f,24)+'<span class="nm">'+esc(f.name)+'</span><span class="muted small">'+l.length+'</span><span class="pct">'+fldPct(f)+'%</span></button>'+ib('fgo','cr','data-f="'+f.id+'"',T('f_open'))+'</div>'}
+function fHead(f,l){var op=f.open!==false;return'<div class="fld"><button class="fh" data-act="fldo" data-f="'+f.id+'">'+I(op?'cd':'cr',18)+fIco(f,24)+'<span class="nm">'+esc(f.name)+'</span><span class="muted small">'+l.length+'</span><span class="pct">'+fldPct(f)+'%</span></button>'+ib('fgo','cr','data-f="'+f.id+'"',T('f_open'))+'</div>'}
 function overview(){
  var a=pdisp(),grid=PR.ovv==='grid',fl=S.folders||[],tot=a.length?Math.round(a.reduce(function(s,p){return s+ppct(p)},0)/a.length):0,nx=upcoming(1)[0],h;
  if(UI.fid){var f0=fldById(UI.fid);if(f0)return folderView(f0);UI.fid=null}
@@ -2136,14 +2141,21 @@ function fPicker(f){var tab=UI.fit||'i',cur2=f.ic||'';
  else h+=FEM.map(function(e){return'<button class="icon fem'+(cur2==='e:'+e?' on':'')+'" data-act="fic" data-f="'+f.id+'" data-v="e:'+e+'">'+e+'</button>'}).join('');
  h+='</div>';if(tab==='e')h+='<input class="fi" data-femo="'+f.id+'" placeholder="'+esc(T('f_own'))+'" style="margin-top:10px;max-width:220px" autocomplete="off">';
  return h+'</div>'}
-function folderView(f){var l=fldProj(f),pc=fldPct(f),e=UI.fed===f.id,pie=PR.fvw==='pie',h;
- var fp={id:'fld'+f.id,seg:1,stages:l.map(function(p){return{id:p.id,name:p.name,m:'slider',v:ppct(p),tasks:[]}})};
- h='<div class="top stk">'+ib('fgb','back','',T('projects'))+'<span class="sp"></span>'+ib('fadd','plus','data-f="'+f.id+'"',T('f_add'))+ib('fshare','share','data-f="'+f.id+'"',T('f_share'),(f.sh||[]).length?'on':'')+ib('fed','pen','data-f="'+f.id+'"',T('edit'),e?'on':'')+ib('fdel','trash','data-f="'+f.id+'"',T('delete'))+'</div>';
+/* общий вид прогресса папки: те же кнопки, что у проекта */
+function fopt(k){PR.fvo=PR.fvo||{};return PR.fvo[k]||(PR.fvo[k]={v:'bar',s:1,c:0,ps:''})}
+var FPS=['','dl','pct','az','rec'];
+function fsortL(l,k){if(!k)return l;var a=l.map(function(p,i){return[p,i]});a.sort(function(x,y){var p=x[0],q=y[0],r=0;if(k==='az')r=p.name.localeCompare(q.name,PR.lang);else if(k==='pct')r=ppct(q)-ppct(p);else if(k==='rec')r=(q.lc||q.c||0)-(p.lc||p.c||0);else if(k==='dl'){r=!p.dl&&!q.dl?0:!p.dl?1:!q.dl?-1:p.dl<q.dl?-1:p.dl>q.dl?1:0}return r||x[1]-y[1]});return a.map(function(z){return z[0]})}
+function fProg(key,l,label){var o=fopt(key),n=l.length,pie=o.v==='pie',A='data-k="'+key+'"';if(!n)return'';
+ var fp={id:'fp'+key.replace(/\W/g,''),seg:o.s?1:0,col:o.c?1:0,stages:fsortL(l,o.ps).map(function(p){return{id:p.id,name:p.name,m:'slider',v:ppct(p),tasks:[]}})},pc=Math.round(l.reduce(function(a,p){return a+ppct(p)},0)/n),
+ lg=UI.leg?'<div class="legend'+(pie?' col':'')+'">'+fp.stages.map(legStage).join('')+'</div>':'';
+ return'<section class="card ov"><div class="pgh"><span><span class="bigpct">'+pc+'%</span><div class="muted small ovl">'+label+'</div></span><span class="pill">'+ib('fv',pie?'bar':'pie',A,T(pie?'view_bar':'view_pie'))+'<span class="sep"></span>'+(n>1?ib('fsg','seg',A,T('by_stages'),o.s?'on':'')+(o.s?'':ib('fcl','col',A,T('by_colors'),o.c?'on':''))+'<span class="sep"></span>':'')+ib('pleg','info','',T('legend'),UI.leg?'on':'')+'</span></div>'+(pie?'<div class="pieleg">'+pieEl(fp,'',0)+lg+'</div>':barP(fp)+lg)+'</section>'}
+function folderView(f){var l=fldProj(f),e=UI.fed===f.id,o=fopt(f.id),h;
+ h='<div class="top stk">'+ib('fgb','back','',T('projects'))+'<span class="sp"></span>'+(l.length>1?ib('fps','sort','data-k="'+f.id+'"',T('ps_'+(o.ps||'c')),o.ps?'on':''):'')+ib('fadd','plus','data-f="'+f.id+'"',T('f_add'))+ib('fshare','share','data-f="'+f.id+'"',T('f_share'),(f.sh||[]).length?'on':'')+ib('fed','pen','data-f="'+f.id+'"',T('edit'),e?'on':'')+ib('fdel','trash','data-f="'+f.id+'"',T('delete'))+'</div>';
  h+='<div class="ptitle"><div class="fbig">'+fIco(f,44)+'</div><h1>'+esc(f.name)+'</h1><div class="muted small" style="margin-top:6px">'+l.length+' · '+T('projects').toLowerCase()+((f.sh||[]).length?' · '+T('f_sh_n')+': '+f.sh.length:'')+'</div></div>';
  if(e)h+=fPicker(f);
  if(UI.add&&UI.add.k==='p')h+=arow('padd');
- if(l.length)h+='<section class="card ov"><div class="pgh"><span><span class="bigpct">'+pc+'%</span><div class="muted small ovl">'+T('f_ov')+'</div></span><span class="pill">'+ib('fview',pie?'bar':'pie','',T(pie?'view_bar':'view_pie'))+'</span></div>'+(pie?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':barP(fp))+'</section>';
- h+=l.length?l.map(function(p){var A=ids(p.id);return'<div style="display:flex;align-items:center;gap:4px"><div style="flex:1;min-width:0">'+ovCard(p,0)+'</div>'+(e?ib('fout','x',A,T('f_out')):'')+'</div>'}).join(''):'<div class="empty">'+T('f_empty')+'</div><div style="text-align:center"><button class="btn" data-act="fadd" data-f="'+f.id+'">'+I('plus',18)+' '+T('f_add')+'</button></div>';
+ h+=fProg(f.id,l,T('f_ov'));
+ h+=l.length?fsortL(l,o.ps).map(function(p){var A=ids(p.id);return'<div style="display:flex;align-items:center;gap:4px"><div style="flex:1;min-width:0">'+ovCard(p,0)+'</div>'+(e?ib('fout','x',A,T('f_out')):'')+'</div>'}).join(''):'<div class="empty">'+T('f_empty')+'</div><div style="text-align:center"><button class="btn" data-act="fadd" data-f="'+f.id+'">'+I('plus',18)+' '+T('f_add')+'</button></div>';
  return h}
 /* ---- окна ---- */
 function fmoveHtml(p){var fl=S.folders||[];return'<h2 style="margin:0 30px 10px 0">'+T('f_in')+'</h2><div class="muted small" style="margin-bottom:8px">'+esc(p.name)+'</div><div style="max-height:52vh;overflow:auto">'
@@ -2155,10 +2167,17 @@ function faddHtml(f){var l=S.projects.filter(function(p){return!p.arch});return'
  +l.map(function(p){var o=fldOf(p);return'<div class="setrow"><span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(p.name)+(o&&o.id!==f.id?'<div class="muted small">'+fIco(o,14)+' '+esc(o.name)+'</div>':'')+'</span><button class="sw'+(p.fid===f.id?' on':'')+'" data-act="fadd1" data-p="'+p.id+'" data-f="'+f.id+'"></button></div>'}).join('')+'</div>'}
 function fshHtml(f){var fr=FU.filter(function(u){return u.st==='friend'}),sh=f.sh||[];return'<h2 style="margin:0 30px 8px 0">'+T('f_share')+'</h2><p class="muted small">'+T('f_share_h')+'</p>'+(PR.user?(fr.length?fr.map(function(u){return'<div class="setrow">'+av(u.name,1,u.photo)+'<span style="flex:1;margin-left:10px">'+esc(u.name)+'</span><button class="sw'+(sh.indexOf(u.id)>-1?' on':'')+'" data-act="fshtog" data-f="'+f.id+'" data-id="'+u.id+'"></button></div>'}).join(''):'<div class="muted">'+T('no_fr')+'</div>'):'<div class="muted">'+T('need_login')+'</div>')}
 /* ---- у друзей ---- */
-function fcard(z){var u=z[0],p=z[1],k=u.id+'|'+p.id,pn=(PR.fpin||[]).indexOf(k)>-1;return'<div class="fcw">'+sumCard(u,p)+'<span class="fpn">'+ib('fnudge','bell','data-k="'+k+'"',T('nudge'))+ib('fpin','pin','data-k="'+k+'"',T('pin'),pn?'on':'')+'</span></div>'}
-function fgridHtml(c){var G={},O=[],loose=[];c.forEach(function(z){var fd=z[1].fd;if(fd){var k=z[0].id+'|'+fd.id;if(!G[k]){G[k]={u:z[0],fd:fd,l:[]};O.push(k)}G[k].l.push(z)}else loose.push(z)});
- return O.map(function(k){var g=G[k],op=!(PR.ffo&&PR.ffo[k]),pc=Math.round(g.l.reduce(function(a,z){return a+ppct(z[1])},0)/g.l.length);
-  return'<div class="fgf"><button class="fh" data-act="ffold" data-k="'+k+'">'+I(op?'cd':'cr',18)+fIco(g.fd,24)+'<span class="nm">'+esc(g.fd.n)+'</span><span class="muted small">'+esc(g.u.name)+' · '+g.l.length+'</span><span class="pct">'+pc+'%</span></button>'+(op?'<div class="fgrid">'+g.l.map(fcard).join('')+'</div>':'')+'</div>'}).join('')+(loose.length?'<div class="fgrid">'+loose.map(fcard).join('')+'</div>':'')}
+function fcard(z){var u=z[0],p=z[1],k=u.id+'|'+p.id,pn=(PR.fpin||[]).indexOf(k)>-1,sc=sumCard(u,p);if(p.lim)sc=sc.replace('data-act="fopen"','data-act="flim"').replace('class="fc','class="fc lim');return'<div class="fcw">'+sc+'<span class="fpn">'+ib('fnudge','bell','data-k="'+k+'"',T('nudge'))+ib('fpin','pin','data-k="'+k+'"',T('pin'),pn?'on':'')+'</span></div>'}
+function fgrpOf(c){var G={},O=[],loose=[];c.forEach(function(z){var fd=z[1].fd;if(fd){var k=z[0].id+'|'+fd.id;if(!G[k]){G[k]={k:k,u:z[0],fd:fd,l:[]};O.push(k)}G[k].l.push(z)}else loose.push(z)});return{G:G,O:O,loose:loose}}
+function fgridHtml(c){var g=fgrpOf(c);
+ return g.O.map(function(k){var q=g.G[k],op=!(PR.ffo&&PR.ffo[k]),pc=Math.round(q.l.reduce(function(a,z){return a+ppct(z[1])},0)/q.l.length);
+  return'<div class="fgf"><div class="fld"><button class="fh" data-act="ffold" data-k="'+k+'">'+I(op?'cd':'cr',18)+fIco(q.fd,24)+'<span class="nm">'+esc(q.fd.n)+'</span><span class="muted small">'+esc(q.u.name)+' · '+q.l.length+'</span><span class="pct">'+pc+'%</span></button>'+ib('ffgo','cr','data-k="'+k+'"',T('f_open'))+'</div>'+(op?'<div class="fgrid">'+q.l.map(fcard).join('')+'</div>':'')+'</div>'}).join('')+(g.loose.length?'<div class="fgrid">'+g.loose.map(fcard).join('')+'</div>':'')}
+function ffPage(){var k=UI.ffp,q=k.split('|'),u=FU.find(function(x){return x.id===q[0]}),f=FDm[q[0]],l=f?f.projects.filter(function(p){return p.sh&&p.sh.indexOf('me')>-1&&p.fd&&p.fd.id===q[1]}):[];if(!u||!l.length){UI.ffp=null;return null}
+ var fd=l[0].fd,o=fopt(k),z=fsortL(l,o.ps).map(function(p){return[u,p]});
+ return'<div class="top stk">'+ib('ffb','back','',T('friends'))+'<span class="sp"></span>'+(l.length>1?ib('fps','sort','data-k="'+k+'"',T('ps_'+(o.ps||'c')),o.ps?'on':''):'')+'</div>'
+ +'<div class="ptitle"><div class="fbig">'+fIco(fd,44)+'</div><h1>'+esc(fd.n)+'</h1><div class="muted small" style="margin-top:6px">'+esc(u.name)+' · '+l.length+' · '+T('projects').toLowerCase()+'</div></div>'
+ +fProg(k,l,T('f_ov'))+'<div class="fgrid">'+z.map(fcard).join('')+'</div>'}
+var _fh15=friendsHtml;friendsHtml=function(){if(!FV&&UI.ffp){var h=ffPage();if(h)return h}return _fh15.apply(this,arguments)};
 /* ---- поиск ---- */
 var _se14=searchHtml;searchHtml=function(){var h=_se14(),q=UI.q.trim().toLowerCase();if(!q)return h;var m=(S.folders||[]).filter(function(f){return f.name.toLowerCase().indexOf(q)>-1});if(!m.length)return h;
  return m.map(function(f){return'<button class="cmi" data-act="fgo" data-f="'+f.id+'" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;margin-bottom:8px">'+fIco(f,22)+'<span style="flex:1">'+esc(f.name)+'</span><span class="pct">'+fldPct(f)+'%</span></button>'}).join('')+h};
@@ -2167,7 +2186,7 @@ var _pv14=projectView;projectView=function(p,ro){var h=_pv14.apply(this,argument
 var _mh14=menuHtml;menuHtml=function(p){var h=_mh14(p);return h.replace(/<\/div>$/,ib('fmove','fi_folder','data-p="'+p.id+'"',T('f_in'))+'</div>')};
 /* ---- действия ---- */
 var _gp14=goP;goP=function(){UI.fid=null;return _gp14.apply(this,arguments)};
-var _ss14=setSec;setSec=function(){UI.fid=null;return _ss14.apply(this,arguments)};
+var _ss14=setSec;setSec=function(){UI.fid=null;UI.ffp=null;return _ss14.apply(this,arguments)};
 function fgo(id){UI.fid=id;sec='proj';cur=null;FV=null;UI.q='';UI.peek=false;try{$('mtop').classList.remove('qo');$('q2').value=''}catch(e){}render();scrollTo(0,0)}
 document.addEventListener('input',function(e){var t=e.target,id=t&&t.dataset&&t.dataset.fname;if(id){var f=fldById(id);if(f){f.name=t.value;save()}}});
 document.addEventListener('change',function(e){var t=e.target,id=t&&t.dataset&&(t.dataset.fname||t.dataset.femo);if(!id)return;var f=fldById(id);if(!f)return;if(t.dataset.femo){var ch=Array.from(t.value.trim())[0];if(ch){mut(function(){f.ic='e:'+ch},'h_edit',[f.name])}}else{if(!f.name.trim())f.name=T('f_def');save();render()}});
@@ -2176,7 +2195,7 @@ var _xv15=xAct;xAct=function(a,D2,b){var n0=S.projects.length,r=fAct(a,D2,b);if(
 function fAct(a,D2,b){var f=D2.f?fldById(D2.f):null,p=D2.p?S.projects.find(function(x){return x.id===D2.p}):null;
  switch(a){
  case'fnew':{var id=uid();mut(function(){(S.folders=S.folders||[]).push({id:id,name:T('f_def'),ic:'',open:true,sh:[],c:Date.now()})},'h_new',[T('f_def')]);UI.fed=id;fgo(id);setTimeout(function(){var i=document.querySelector('[data-fname]');if(i){i.focus();i.select()}},80);return 1}
- case'fopen':if(f){f.open=f.open===false;save();render()}return 1;
+ case'fldo':if(f){f.open=f.open===false;save();render()}return 1;
  case'fgo':if(f){closeM();fgo(f.id)}return 1;
  case'fgb':UI.fid=null;UI.fed=null;render();scrollTo(0,0);return 1;
  case'fed':UI.fed=UI.fed===D2.f?null:D2.f;render();return 1;
@@ -2193,13 +2212,30 @@ function fAct(a,D2,b){var f=D2.f?fldById(D2.f):null,p=D2.p?S.projects.find(funct
  case'fnewin':if(f){closeM();UI.newIn=f.id;UI.add={k:'p'};render();if(typeof focusAdd==='function')focusAdd()}return 1;
  case'fshare':if(f)modal(fshHtml(f));return 1;
  case'fshtog':if(f){mut(function(){f.sh=f.sh||[];var i=f.sh.indexOf(D2.id);if(i>-1)f.sh.splice(i,1);else f.sh.push(D2.id)},'h_edit',[f.name]);modalUpd(fshHtml(f))}return 1;
+ case'fv':{var o1=fopt(D2.k);o1.v=o1.v==='pie'?'bar':'pie';sp();render();return 1}
+ case'fsg':{var o2=fopt(D2.k);o2.s=!o2.s;if(o2.s)o2.c=0;sp();render();return 1}
+ case'fcl':{var o3=fopt(D2.k);o3.c=!o3.c;sp();render();return 1}
+ case'fps':{var o4=fopt(D2.k),nx=FPS[(FPS.indexOf(o4.ps||'')+1)%FPS.length];o4.ps=nx;sp();render();toast(T('ps_'+(nx||'c')));return 1}
+ case'ffgo':UI.ffp=D2.k;FV=null;render();scrollTo(0,0);return 1;
+ case'ffb':UI.ffp=null;render();scrollTo(0,0);return 1;
+ case'flim':toast(T('f_lim'));return 1;
  case'ffold':PR.ffo=PR.ffo||{};PR.ffo[D2.k]=!PR.ffo[D2.k];sp();render();return 1}}
-SYX.push('ffo','fvw');
+SYX.push('ffo','fvw','fvo');
 try{norm()}catch(e){}
+/* ---- 1.3: не беспокоить в боковой панели, колокольчик рядом ---- */
+(function(){var A={ru:{dnd_s:'Тихие часы',dnd_on:'Не беспокоить: включено',dnd_off:'Уведомления включены'},en:{dnd_s:'Quiet hours',dnd_on:'Do not disturb: on',dnd_off:'Notifications on'},uk:{dnd_s:'Тихі години',dnd_on:'Не турбувати: увімкнено',dnd_off:'Сповіщення увімкнено'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+P.bellz='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0M4 4l16 16"/>';
+SYX.push('dndm');
+function dndNow(){if(PR.dndm)return true;var d=PR.dnd;if(!d||!d.on)return false;var n=new Date(),m=n.getHours()*60+n.getMinutes(),a=m2(d.f||'23:00'),b=m2(d.t||'08:00');return a<=b?(m>=a&&m<b):(m>=a||m<b)}
+function dndBtn(){return ib('dndq','bellz','',T('dnd_t'),PR.dndm?'on':'')}
+function sbExtra(){return dndBtn()+bellBtn()}
+function mact(){return ib('undo','undo','',T('undo'))+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+dndBtn()+bellBtn()}
+var _xv16=xAct;xAct=function(a,D2,b){if(a==='dndq'){PR.dndm=!PR.dndm;sp();render();toast(T(PR.dndm?'dnd_on':'dnd_off'));return 1}return _xv16(a,D2,b)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3',BLD=6,VDT='2026-12-02';
+var VER='1.3',BLD=7,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3',b:7,d:'2026-12-02',s:'папки: настройки, доступ',i:['Папка: те же кнопки прогресса, что у проекта (круг, по проектам, по цветам, подписи) и сортировка проектов внутри','У друга появилась страница папки; проекты, которыми ты поделился отдельно, открываются, остальные видны общим видом с этапами','Не беспокоить: кнопка в боковой панели рядом с историей, на телефоне вверху; колокольчик теперь в боковой панели и торчит, даже когда она скрыта','«Сегодня» с друзьями: те же кнопки вида (круг, столбики, задачи, подзадачи), карточка друга стала компактнее','Исправлено: проект друга не открывался из-за папок, карточка друга при нажатии уменьшается вместе с кнопками, название этапа не сжимается в столбик']},
 {v:'1.3',b:6,d:'2026-12-02',s:'папки для проектов',i:['Папки: проекты можно собирать во «вселенные», один уровень','У папки есть название, иконка (40 иконок и больше 100 смайликов или свой), общий прогресс и столбики или круг по проектам','Папки сворачиваются в списке проектов и в боковой панели','Кнопка «В папку» на странице проекта и в меню проекта','[[Друзьям|sec:friends]] можно показать папку целиком: новые проекты в ней появляются у них сами']},
 {v:'1.3',b:5,d:'2026-12-02',s:'общий чат и итоги недели',i:['Один общий чат с каждым другом: кнопка «Чат» в карточке друга в [[Друзьях|sec:friends]], ответы там же','Карточку друга можно свернуть в компактную полосу, шапка: «Сегодня», дата, чат справа','Панель смайликов вылетает поверх, не сжимая текст','Любое уведомление в колокольчике открывает то место, где всё произошло, вплоть до реакции','В «Что нового» подчёркнутые слова ведут к нужному месту, например [[Не беспокоить|set:dnd_t]] или [[Итоги недели|set:wk_t]]','Плашка после обновления стала короткой, подробности в колокольчике','Уведомление, если друг сменил имя или аватарку','После удаления внизу появляется плашка «Отменить»','Серия дней в [[Сегодня|sec:today]]: сколько дней подряд что-то закрыто','Итоги недели приходят в колокольчик по понедельникам','Не беспокоить: часы тишины и отключение уведомлений от выбранных друзей','Приложение открывается на «Сегодня»']},
 {v:'1.2',b:4,d:'2026-12-02',i:['Реакции на каждую задачу, подзадачу и этап (у друга и в «Сегодня» друга), добавлены 🤓 и 💩','Мини-чат: кнопка с облачком, поле растёт по тексту, есть смайлики, друг отвечает там же','«Вместе с друзьями»: карточки друзей сверху, заголовок не сжимается','Выбор цвета без лагов, «свой» цвет всегда рядом с мультицветом']},
