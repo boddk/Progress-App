@@ -492,6 +492,7 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 .fc.lim{cursor:default}
 .dmm .rd{margin-left:4px;letter-spacing:-3px;font-weight:600}.dmm .rd.on{color:var(--ac)}
 #upbar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:70;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;background:var(--cd);color:var(--tx);box-shadow:var(--sh),0 0 0 1px var(--tr);transition:.2s;max-width:92vw}#upbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.vsep{display:inline-block;width:1px;height:18px;background:var(--bd,rgba(128,128,128,.35));margin:0 8px 0 6px;align-self:center;flex:none}
 </style>
 </head>
 <body>
@@ -1893,7 +1894,7 @@ var _pn=pname;pname=function(c){return c.pid==='td'?T('today'):_pn(c)};
 var _sth3=stageHtml;stageHtml=function(p,s,e,ro){var h=_sth3(p,s,e,ro);if(!ME||e)return h;var o=ro?(FV&&FDm[FV.f]?FV.f:null):ME;if(!o||(o!==ME&&!s.open))return h;var b=rxBar(o,'st',p.id,s.id);if(!b)return h;var i=h.lastIndexOf('</div>');return h.slice(0,i)+b+h.slice(i)};
 /* ---- колокольчик справа сверху ---- */
 var BF=document.createElement('div');BF.id='bellfix';document.body.appendChild(BF);
-var _rd5=render;render=function(){var r=_rd5.apply(this,arguments);try{BF.innerHTML=(wide()&&$('shell')&&$('shell').classList.contains('unp'))?dndBtn()+bellHtml():'';var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}return r};
+var _rd5=render;render=function(){var r=_rd5.apply(this,arguments);try{BF.innerHTML=(wide()&&$('shell')&&$('shell').classList.contains('unp'))?bellHtml():'';var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}return r};
 var _nfb0=nfBadge;nfBadge=function(){_nfb0();try{var sbt=$('sbt');if(sbt)sbt.classList.toggle('hasn',nfUnread()>0)}catch(e){}};
 /* ---- действия ---- */
 var _xv12=xAct;xAct=function(a,D2,b){
@@ -2152,7 +2153,7 @@ function fProg(key,l,label){var o=fopt(key),n=l.length,pie=o.v==='pie',A='data-k
  lg=UI.leg?'<div class="legend'+(pie?' col':'')+'">'+fp.stages.map(legStage).join('')+'</div>':'';
  return'<section class="card ov"><div class="pgh"><span><span class="bigpct">'+pc+'%</span><div class="muted small ovl">'+label+'</div></span><span class="pill">'+ib('fv',pie?'bar':'pie',A,T(pie?'view_bar':'view_pie'))+'<span class="sep"></span>'+(n>1?ib('fsg','seg',A,T('by_stages'),o.s?'on':'')+(o.s?'':ib('fcl','col',A,T('by_colors'),o.c?'on':''))+'<span class="sep"></span>':'')+ib('pleg','info','',T('legend'),UI.leg?'on':'')+'</span></div>'+(pie?'<div class="pieleg">'+pieEl(fp,'',0)+lg+'</div>':barP(fp)+lg)+'</section>'}
 function folderView(f){var l=fldProj(f),e=UI.fed===f.id,o=fopt(f.id),h;
- h='<div class="top stk">'+ib('fgb','back','',T('projects'))+'<span class="sp"></span>'+(l.length>1?ib('fps','sort','data-k="'+f.id+'"',T('ps_'+(o.ps||'c')),o.ps?'on':''):'')+ib('fadd','plus','data-f="'+f.id+'"',T('f_add'))+ib('fshare','share','data-f="'+f.id+'"',T('f_share'),(f.sh||[]).length?'on':'')+ib('fed','pen','data-f="'+f.id+'"',T('edit'),e?'on':'')+ib('fdel','trash','data-f="'+f.id+'"',T('delete'))+'</div>';
+ h='<div class="top stk">'+ib('fgb','back','',T('projects'))+'<span class="sp"></span>'+ib('fadd','plus','data-f="'+f.id+'"',T('f_add'))+ib('fed','pen','data-f="'+f.id+'"',T('edit'),e?'on':'')+(l.length>1?ib('fps','sort','data-k="'+f.id+'"',T('ps_'+(o.ps||'c')),o.ps?'on':''):'')+ib('fshare','share','data-f="'+f.id+'"',T('f_share'),(f.sh||[]).length?'on':'')+'<i class="vsep"></i>'+ib('fdel','trash','data-f="'+f.id+'"',T('delete'))+'</div>';
  h+='<div class="ptitle"><div class="fbig">'+fIco(f,44)+'</div><h1>'+esc(f.name)+'</h1><div class="muted small" style="margin-top:6px">'+l.length+' · '+T('projects').toLowerCase()+((f.sh||[]).length?' · '+T('f_sh_n')+': '+f.sh.length:'')+'</div></div>';
  if(e)h+=fPicker(f);
  if(UI.add&&UI.add.k==='p')h+=arow('padd');
@@ -2217,7 +2218,8 @@ function fAct(a,D2,b){var f=D2.f?fldById(D2.f):null,p=D2.p?S.projects.find(funct
  case'fv':{var o1=fopt(D2.k);o1.v=o1.v==='pie'?'bar':'pie';sp();render();return 1}
  case'fsg':{var o2=fopt(D2.k);o2.s=!o2.s;if(o2.s)o2.c=0;sp();render();return 1}
  case'fcl':{var o3=fopt(D2.k);o3.c=!o3.c;sp();render();return 1}
- case'fps':{var o4=fopt(D2.k),nx=FPS[(FPS.indexOf(o4.ps||'')+1)%FPS.length];o4.ps=nx;sp();render();toast(T('ps_'+(nx||'c')));return 1}
+ case'fps':{var o4=fopt(D2.k);modal('<h2 style="margin:0 30px 10px 0">'+T('ps_pick')+'</h2><div class="pm sortm" style="position:static;box-shadow:none;background:none;padding:0;width:100%;display:block">'+FPS.map(function(k,i){return'<button class="sorto'+((o4.ps||'')===k?' on':'')+'" data-act="fpsel" data-k="'+D2.k+'" data-v="'+k+'">'+I(['rows','cal','pie','list','hist'][i],18)+'<span>'+T('ps_'+(k||'c')).replace(/^[^:]*:\s*/,'')+'</span></button>'}).join('')+'</div>');return 1}
+ case'fpsel':{var o5=fopt(D2.k);o5.ps=D2.v||'';sp();closeM();render();return 1}
  case'ffgo':UI.ffp=D2.k;FV=null;render();scrollTo(0,0);return 1;
  case'ffb':UI.ffp=null;render();scrollTo(0,0);return 1;
  case'flim':toast(T('f_lim'));return 1;
@@ -2233,6 +2235,8 @@ function dndBtn(){return ib('dndq','bellz','',T('dnd_t'),PR.dndm?'on':'')}
 function sbExtra(){return dndBtn()+bellBtn()}
 function mact(){return ib('undo','undo','',T('undo'))+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+dndBtn()+bellBtn()}
 var _xv16=xAct;xAct=function(a,D2,b){if(a==='dndq'){PR.dndm=!PR.dndm;sp();render();toast(T(PR.dndm?'dnd_on':'dnd_off'));return 1}return _xv16(a,D2,b)};
+P.bell='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>';
+P.bellz='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
 /* ---- уведомление о новой версии ---- */
 (function(){var A={ru:{upd_new:'Доступно обновление',upd_btn:'Обновить'},en:{upd_new:'Update available',upd_btn:'Update'},uk:{upd_new:'Доступне оновлення',upd_btn:'Оновити'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 P.refresh='<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>';
@@ -2245,9 +2249,10 @@ var _nn17=nfNav;nfNav=function(g){if(g&&g.a==='reload'){updGo();return}return _n
 NFI.upd='refresh';
 setTimeout(updCheck,4000);setInterval(updCheck,6e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3',BLD=8,VDT='2026-12-02';
+var VER='1.3',BLD=9,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3',b:9,d:'2026-12-02',s:'иконки, сортировка папки',i:['«Не беспокоить» теперь луна, колокольчик того же размера','В свёрнутой панели осталась только кнопка уведомлений','Сортировка в папке: окно с выбором, а не перебор по кругу','Кнопки папки: плюс, карандаш, сортировка, поделиться, а удалить отдельно за тонкой чертой']},
 {v:'1.3',b:8,d:'2026-12-02',s:'галочки в чате, уведомление об обновлении',i:['Чат: галочки «просмотрено» (одна — отправлено, две цветные — друг прочитал)','Когда выходит новая версия, вверху появляется плашка «Обновить», а в колокольчик приходит уведомление']},
 {v:'1.3',b:7,d:'2026-12-02',s:'папки: настройки, доступ',i:['Папка: те же кнопки прогресса, что у проекта (круг, по проектам, по цветам, подписи) и сортировка проектов внутри','У друга появилась страница папки; проекты, которыми ты поделился отдельно, открываются, остальные видны общим видом с этапами','Не беспокоить: кнопка в боковой панели рядом с историей, на телефоне вверху; колокольчик теперь в боковой панели и торчит, даже когда она скрыта','«Сегодня» с друзьями: те же кнопки вида (круг, столбики, задачи, подзадачи), карточка друга стала компактнее','Исправлено: проект друга не открывался из-за папок, карточка друга при нажатии уменьшается вместе с кнопками, название этапа не сжимается в столбик']},
 {v:'1.3',b:6,d:'2026-12-02',s:'папки для проектов',i:['Папки: проекты можно собирать во «вселенные», один уровень','У папки есть название, иконка (40 иконок и больше 100 смайликов или свой), общий прогресс и столбики или круг по проектам','Папки сворачиваются в списке проектов и в боковой панели','Кнопка «В папку» на странице проекта и в меню проекта','[[Друзьям|sec:friends]] можно показать папку целиком: новые проекты в ней появляются у них сами']},
