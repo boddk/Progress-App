@@ -490,6 +490,8 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 .sr{flex-wrap:wrap}.sr .sn{flex:1 1 9em;min-width:9em}
 .fcw{transition:transform .12s}.fcw .fc:active{transform:none}.fcw:has(.fc:active){transform:scale(.97)}
 .fc.lim{cursor:default}
+.dmm .rd{margin-left:4px;letter-spacing:-3px;font-weight:600}.dmm .rd.on{color:var(--ac)}
+#upbar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:70;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;background:var(--cd);color:var(--tx);box-shadow:var(--sh),0 0 0 1px var(--tr);transition:.2s;max-width:92vw}#upbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 </style>
 </head>
 <body>
@@ -1932,9 +1934,9 @@ var _xv13=xAct;xAct=function(a,D2,b){
  return _xv13(a,D2,b)};
 /* ---- 1.3: общий чат, переходы из уведомлений, итоги недели, не беспокоить ---- */
 (function(){var A={
-ru:{dm_t:'Чат',dm_ph:'Сообщение',fc_open:'Развернуть',fc_fold:'Свернуть',undo_b:'Отменить',deleted:'Удалено',dnd_t:'Не беспокоить',dnd_from:'С',dnd_to:'До',mute_t:'Тишина от друзей',wk_t:'Итоги недели',wk_done:'Сделано',wk_best:'Дальше всех',nf_wk:'Итоги',nf_pf:'Друг',nf_dm:'Сообщение',nf_more:'Подробнее',pf_name:'теперь',pf_ph:'сменил аватарку',pf_nm:'сменил имя',streak_d:'дн. подряд',dnd_h:'Без всплывающих уведомлений в эти часы'},
-en:{dm_t:'Chat',dm_ph:'Message',fc_open:'Expand',fc_fold:'Collapse',undo_b:'Undo',deleted:'Deleted',dnd_t:'Do not disturb',dnd_from:'From',dnd_to:'To',mute_t:'Mute friends',wk_t:'Weekly summary',wk_done:'Done',wk_best:'Most progress',nf_wk:'Summary',nf_pf:'Friend',nf_dm:'Message',nf_more:'Details',pf_name:'now',pf_ph:'changed the avatar',pf_nm:'changed the name',streak_d:'days in a row',dnd_h:'No pop-up notifications during these hours'},
-uk:{dm_t:'Чат',dm_ph:'Повідомлення',fc_open:'Розгорнути',fc_fold:'Згорнути',undo_b:'Скасувати',deleted:'Видалено',dnd_t:'Не турбувати',dnd_from:'З',dnd_to:'До',mute_t:'Тиша від друзів',wk_t:'Підсумки тижня',wk_done:'Зроблено',wk_best:'Найбільше',nf_wk:'Підсумки',nf_pf:'Друг',nf_dm:'Повідомлення',nf_more:'Докладніше',pf_name:'тепер',pf_ph:'змінив аватарку',pf_nm:'змінив імʼя',streak_d:'дн. поспіль',dnd_h:'Без сповіщень у ці години'}};
+ru:{dm_t:'Чат',dm_seen:'Просмотрено',dm_sent:'Отправлено',dm_ph:'Сообщение',fc_open:'Развернуть',fc_fold:'Свернуть',undo_b:'Отменить',deleted:'Удалено',dnd_t:'Не беспокоить',dnd_from:'С',dnd_to:'До',mute_t:'Тишина от друзей',wk_t:'Итоги недели',wk_done:'Сделано',wk_best:'Дальше всех',nf_wk:'Итоги',nf_pf:'Друг',nf_dm:'Сообщение',nf_more:'Подробнее',pf_name:'теперь',pf_ph:'сменил аватарку',pf_nm:'сменил имя',streak_d:'дн. подряд',dnd_h:'Без всплывающих уведомлений в эти часы'},
+en:{dm_t:'Chat',dm_seen:'Seen',dm_sent:'Sent',dm_ph:'Message',fc_open:'Expand',fc_fold:'Collapse',undo_b:'Undo',deleted:'Deleted',dnd_t:'Do not disturb',dnd_from:'From',dnd_to:'To',mute_t:'Mute friends',wk_t:'Weekly summary',wk_done:'Done',wk_best:'Most progress',nf_wk:'Summary',nf_pf:'Friend',nf_dm:'Message',nf_more:'Details',pf_name:'now',pf_ph:'changed the avatar',pf_nm:'changed the name',streak_d:'days in a row',dnd_h:'No pop-up notifications during these hours'},
+uk:{dm_t:'Чат',dm_seen:'Переглянуто',dm_sent:'Надіслано',dm_ph:'Повідомлення',fc_open:'Розгорнути',fc_fold:'Згорнути',undo_b:'Скасувати',deleted:'Видалено',dnd_t:'Не турбувати',dnd_from:'З',dnd_to:'До',mute_t:'Тиша від друзів',wk_t:'Підсумки тижня',wk_done:'Зроблено',wk_best:'Найбільше',nf_wk:'Підсумки',nf_pf:'Друг',nf_dm:'Повідомлення',nf_more:'Докладніше',pf_name:'тепер',pf_ph:'змінив аватарку',pf_nm:'змінив імʼя',streak_d:'дн. поспіль',dnd_h:'Без сповіщень у ці години'}};
 ['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 SYX.push('fpf','dnd','mute','wk','wkd','fcol');
 NFI.wk='cal';NFI.prof='users';NFI.dm='chat';
@@ -1947,7 +1949,7 @@ function dmTh(f){return CMT.filter(function(c){return c.pid==='dm'&&((c.owner===
 function dmUn(f){return dmTh(f).filter(function(c){return c.owner===ME&&!c.seen}).length}
 function dmBtn(f){if(!PR.user||!ME)return'';var n=dmTh(f).length,un=dmUn(f),op=UI.dm===f;return'<button class="btn sm dmb'+((op||un)?' pri':'')+'" data-act="dmo" data-f="'+f+'">'+I('chat',16)+' '+T('dm_t')+(n?' <span>· '+(un?un+'/':'')+n+'</span>':'')+'</button>'}
 function dmBox(f){if(!PR.user||!ME||UI.dm!==f)return'';var th=dmTh(f).slice(-40);
- return'<div class="dmbox"><div class="dml">'+th.map(function(c){var m=c.author_id===ME;return'<div class="dmm'+(m?' me':'')+'">'+esc(c.body)+'<span class="t">'+ago(c.created_at)+'</span></div>'}).join('')+'</div>'
+ return'<div class="dmbox"><div class="dml">'+th.map(function(c){var m=c.author_id===ME;return'<div class="dmm'+(m?' me':'')+'">'+esc(c.body)+'<span class="t">'+ago(c.created_at)+(m?' <span class="rd'+(c.seen?' on':'')+'" title="'+esc(T(c.seen?'dm_seen':'dm_sent'))+'">'+(c.seen?'\u2713\u2713':'\u2713')+'</span>':'')+'</span></div>'}).join('')+'</div>'
  +'<div class="dmc"><textarea class="ain dmq" rows="1" data-act="dmq" data-f="'+f+'" placeholder="'+esc(T('dm_ph'))+'">'+esc(UI.dmv[f]||'')+'</textarea>'+ib('dmemo','smile','data-f="'+f+'"','',UI.dme===f?'on':'')+ib('dmsend','check','data-f="'+f+'"',T('cm_send'),'on')+'</div>'
  +(UI.dme===f?'<div class="rxp" style="margin-top:6px;flex-wrap:wrap">'+EMO.map(function(e){return'<button data-act="dmi" data-e="'+e+'" data-f="'+f+'">'+e+'</button>'}).join('')+'</div>':'')+'</div>'}
 function dmSeen(f){var ids=dmTh(f).filter(function(c){return c.owner===ME&&!c.seen&&String(c.id).indexOf('tmp')!==0}).map(function(c){return c.id});if(!ids.length||!sb)return;CMT.forEach(function(c){if(ids.indexOf(c.id)>-1)c.seen=true});sb.from('comments').update({seen:true}).in('id',ids).then(function(){});nfBadge()}
@@ -2231,10 +2233,22 @@ function dndBtn(){return ib('dndq','bellz','',T('dnd_t'),PR.dndm?'on':'')}
 function sbExtra(){return dndBtn()+bellBtn()}
 function mact(){return ib('undo','undo','',T('undo'))+ib('redo','redo','',T('redo'))+ib('hist','hist','',T('history'))+dndBtn()+bellBtn()}
 var _xv16=xAct;xAct=function(a,D2,b){if(a==='dndq'){PR.dndm=!PR.dndm;sp();render();toast(T(PR.dndm?'dnd_on':'dnd_off'));return 1}return _xv16(a,D2,b)};
+/* ---- уведомление о новой версии ---- */
+(function(){var A={ru:{upd_new:'Доступно обновление',upd_btn:'Обновить'},en:{upd_new:'Update available',upd_btn:'Update'},uk:{upd_new:'Доступне оновлення',upd_btn:'Оновити'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+P.refresh='<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>';
+var UPB=document.createElement('div');UPB.id='upbar';document.body.appendChild(UPB);var UPN=0;
+function updShow(d){if(UPN===d.b)return;UPN=d.b;UPB.innerHTML='<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(T('upd_new'))+' · v'+esc(d.v||'')+'</span>'+ib('updgo','refresh','',T('upd_btn'),'on')+ib('updx','x','',T('close'));UPB.classList.add('on');try{nfAdd('upd',T('upd_new'),'v'+(d.v||'')+' · '+T('build')+' '+d.b,'upd|'+d.b,{a:'reload'})}catch(e){}}
+function updCheck(){if(location.protocol==='file:'||!navigator.onLine)return;try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.b>BLD)updShow(d)}).catch(function(){})}catch(e){}}
+function updGo(){var go=function(){location.reload()};try{if('caches' in window)caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(go,go);else go()}catch(e){go()}}
+var _xv17=xAct;xAct=function(a,D2,b){if(a==='updgo'){updGo();return 1}if(a==='updx'){UPB.classList.remove('on');return 1}return _xv17(a,D2,b)};
+var _nn17=nfNav;nfNav=function(g){if(g&&g.a==='reload'){updGo();return}return _nn17.apply(this,arguments)};
+NFI.upd='refresh';
+setTimeout(updCheck,4000);setInterval(updCheck,6e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3',BLD=7,VDT='2026-12-02';
+var VER='1.3',BLD=8,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3',b:8,d:'2026-12-02',s:'галочки в чате, уведомление об обновлении',i:['Чат: галочки «просмотрено» (одна — отправлено, две цветные — друг прочитал)','Когда выходит новая версия, вверху появляется плашка «Обновить», а в колокольчик приходит уведомление']},
 {v:'1.3',b:7,d:'2026-12-02',s:'папки: настройки, доступ',i:['Папка: те же кнопки прогресса, что у проекта (круг, по проектам, по цветам, подписи) и сортировка проектов внутри','У друга появилась страница папки; проекты, которыми ты поделился отдельно, открываются, остальные видны общим видом с этапами','Не беспокоить: кнопка в боковой панели рядом с историей, на телефоне вверху; колокольчик теперь в боковой панели и торчит, даже когда она скрыта','«Сегодня» с друзьями: те же кнопки вида (круг, столбики, задачи, подзадачи), карточка друга стала компактнее','Исправлено: проект друга не открывался из-за папок, карточка друга при нажатии уменьшается вместе с кнопками, название этапа не сжимается в столбик']},
 {v:'1.3',b:6,d:'2026-12-02',s:'папки для проектов',i:['Папки: проекты можно собирать во «вселенные», один уровень','У папки есть название, иконка (40 иконок и больше 100 смайликов или свой), общий прогресс и столбики или круг по проектам','Папки сворачиваются в списке проектов и в боковой панели','Кнопка «В папку» на странице проекта и в меню проекта','[[Друзьям|sec:friends]] можно показать папку целиком: новые проекты в ней появляются у них сами']},
 {v:'1.3',b:5,d:'2026-12-02',s:'общий чат и итоги недели',i:['Один общий чат с каждым другом: кнопка «Чат» в карточке друга в [[Друзьях|sec:friends]], ответы там же','Карточку друга можно свернуть в компактную полосу, шапка: «Сегодня», дата, чат справа','Панель смайликов вылетает поверх, не сжимая текст','Любое уведомление в колокольчике открывает то место, где всё произошло, вплоть до реакции','В «Что нового» подчёркнутые слова ведут к нужному месту, например [[Не беспокоить|set:dnd_t]] или [[Итоги недели|set:wk_t]]','Плашка после обновления стала короткой, подробности в колокольчике','Уведомление, если друг сменил имя или аватарку','После удаления внизу появляется плашка «Отменить»','Серия дней в [[Сегодня|sec:today]]: сколько дней подряд что-то закрыто','Итоги недели приходят в колокольчик по понедельникам','Не беспокоить: часы тишины и отключение уведомлений от выбранных друзей','Приложение открывается на «Сегодня»']},
