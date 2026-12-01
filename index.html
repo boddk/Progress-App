@@ -2250,7 +2250,7 @@ function updGo(){var go=function(){location.reload()};try{if('caches' in window)
 var _xv17=xAct;xAct=function(a,D2,b){if(a==='updgo'){updGo();return 1}if(a==='updx'){UPB.classList.remove('on');return 1}return _xv17(a,D2,b)};
 var _nn17=nfNav;nfNav=function(g){if(g&&g.a==='reload'){updGo();return}return _nn17.apply(this,arguments)};
 NFI.upd='refresh';
-setTimeout(updCheck,4000);setInterval(updCheck,6e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
+setTimeout(updCheck,4000);setInterval(updCheck,12e4);['focus','pageshow','online'].forEach(function(n){window.addEventListener(n,function(){setTimeout(updCheck,500)})});document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
 /* v18: Today pick accordion + sticky confirm, collapse memory, schedule at deadline */
 (function(){var A={ru:{pk_ok:'Добавить выбранное',sc_dl:'В день дедлайна'},en:{pk_ok:'Add selected',sc_dl:'On the deadline'},uk:{pk_ok:'Додати вибране',sc_dl:'У день дедлайну'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 UI.pko=UI.pko||{};
@@ -2270,9 +2270,10 @@ var _xv18=xAct;xAct=function(a,D2,b){
  if(a==='tddn'||a==='earl'||a==='lateropen'){PR.tdc={d:UI.dnc,e:UI.earl,l:UI.later};sp()}
  return r};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3',BLD=10,VDT='2026-12-02';
+var VER='1.3',BLD=11,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3',b:11,d:'2026-12-02',s:'проверка обновлений чаще',i:['Проверка новой версии срабатывает чаще: каждые 2 минуты, при возврате в приложение и при появлении сети']},
 {v:'1.3',b:10,d:'2026-12-02',s:'Сегодня: правка, выбор из проектов',i:['Сегодня, режим правки: название на всю ширину, кнопки ниже, поля времени тоньше','Добавить из проекта: проекты раскрываются по одному, названия акцентным цветом, кнопка «Добавить выбранное» всегда внизу','Сайдбар: сортировка проектов работает и внутри раскрытых папок','Вкладка «Проекты»: кнопки по порядку — плюс, папка, карандаш, вид, сортировка','Блоки «Сделанное», «Ранее», «Отложено» в «Сегодня» запоминают, свёрнуты они или нет','Кнопка «в Сегодня на дату» у дедлайна: можно выбрать день дедлайна или любую дату']},
 {v:'1.3',b:9,d:'2026-12-02',s:'иконки, сортировка папки',i:['«Не беспокоить» теперь луна, колокольчик того же размера','В свёрнутой панели осталась только кнопка уведомлений','Сортировка в папке: окно с выбором, а не перебор по кругу','Кнопки папки: плюс, карандаш, сортировка, поделиться, а удалить отдельно за тонкой чертой']},
 {v:'1.3',b:8,d:'2026-12-02',s:'галочки в чате, уведомление об обновлении',i:['Чат: галочки «просмотрено» (одна — отправлено, две цветные — друг прочитал)','Когда выходит новая версия, вверху появляется плашка «Обновить», а в колокольчик приходит уведомление']},
