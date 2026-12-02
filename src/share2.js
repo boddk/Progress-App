@@ -82,7 +82,7 @@ function imgTab(p){var F=[['a',T('fmt_a')],['sq','1:1'],['st','9:16'],['wd','16:
  +(UI.psn?'<div class="arow"><input class="ain" data-act="psname" placeholder="'+esc(T('ps_name'))+'" autocomplete="off">'+ib('pssave','check','',T('add'),'on')+'</div>':'')
  +'<img id="shimg" alt=""><div class="row"><button class="btn" data-act="shdl">'+I('dl',18)+' '+T('dl_img')+'</button><button class="btn pri" data-act="shsend">'+I('share',18)+' '+T('send_img')+'</button></div>'}
 /* ---- link tab ---- */
-function pubUrl(t){return location.origin+location.pathname+'#v='+t}
+function pubUrl(t){return location.origin+location.pathname.replace(/stable\/(index\.html)?$/,"")+'#v='+t}
 function visBox(p){return'<div class="card" style="margin:12px 0 0;padding:12px 16px"><div class="muted small" style="margin-bottom:4px">'+I('eyeoff',14)+' '+T('vis_t')+'</div>'+visTree(p)+'</div>'}
 function visTree(p){var h=p.desc?'<div class="setrow" style="padding:6px 0"><span class="muted">'+T('vis_desc')+'</span>'+ib('vis','eye'+(p.hdesc?'off':''),'data-k="d"',T(p.hdesc?'shw_t':'hid_t'),p.hdesc?'':'on')+'</div>':'';p.stages.forEach(function(s,i){h+='<div class="setrow" style="padding:6px 0"><span style="display:flex;align-items:center;gap:8px"><b style="width:10px;height:10px;border-radius:50%;background:'+COL[i%8]+'"></b>'+esc(s.name)+'</span>'+ib('vis','eye'+(s.hid?'off':''),'data-k="s|'+s.id+'"',T(s.hid?'shw_t':'hid_t'),s.hid?'':'on')+'</div>';
   if(!s.hid)(s.tasks||[]).forEach(function(t){h+='<div class="setrow" style="padding:4px 0 4px 22px"><span class="muted">'+esc(t.name)+'</span>'+ib('vis','eye'+(t.hid?'off':''),'data-k="t|'+s.id+'|'+t.id+'"',T(t.hid?'shw_t':'hid_t'),t.hid?'':'on')+'</div>'})});
@@ -191,5 +191,5 @@ function vRender(){var d=VD,el=$('pv');if(!el)return;
  h+='</section>';
  (c.nts||[]).forEach(function(nn,i){if(nn.h)h+='<section class="card"><div class="nedit ro">'+nn.h+'</div></section>'});
  el.innerHTML=vLogo()+h}
-function vLogo(){return'<a class="vlogo" href="'+location.origin+location.pathname+'" title="'+esc(T('pv_try'))+'">'+esc(T('name'))+'</a>'}
+function vLogo(){return'<a class="vlogo" href="'+location.origin+location.pathname.replace(/stable\/(index\.html)?$/,"")+'" title="'+esc(T('pv_try'))+'">'+esc(T('name'))+'</a>'}
 setTimeout(vStart,0);

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{if(location.protocol==='file:')return;var b=localStorage.getItem('pr_beta')==='1',s=/\/stable\/(index\.html)?$/.test(location.pathname);if(!b&&!s){location.replace('stable/'+location.search+location.hash)}else if(b&&s){location.replace('../'+location.search+location.hash)}}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Progress</title>
@@ -1557,7 +1558,7 @@ function imgTab(p){var F=[['a',T('fmt_a')],['sq','1:1'],['st','9:16'],['wd','16:
  +(UI.psn?'<div class="arow"><input class="ain" data-act="psname" placeholder="'+esc(T('ps_name'))+'" autocomplete="off">'+ib('pssave','check','',T('add'),'on')+'</div>':'')
  +'<img id="shimg" alt=""><div class="row"><button class="btn" data-act="shdl">'+I('dl',18)+' '+T('dl_img')+'</button><button class="btn pri" data-act="shsend">'+I('share',18)+' '+T('send_img')+'</button></div>'}
 /* ---- link tab ---- */
-function pubUrl(t){return location.origin+location.pathname+'#v='+t}
+function pubUrl(t){return location.origin+location.pathname.replace(/stable\/(index\.html)?$/,"")+'#v='+t}
 function visBox(p){return'<div class="card" style="margin:12px 0 0;padding:12px 16px"><div class="muted small" style="margin-bottom:4px">'+I('eyeoff',14)+' '+T('vis_t')+'</div>'+visTree(p)+'</div>'}
 function visTree(p){var h=p.desc?'<div class="setrow" style="padding:6px 0"><span class="muted">'+T('vis_desc')+'</span>'+ib('vis','eye'+(p.hdesc?'off':''),'data-k="d"',T(p.hdesc?'shw_t':'hid_t'),p.hdesc?'':'on')+'</div>':'';p.stages.forEach(function(s,i){h+='<div class="setrow" style="padding:6px 0"><span style="display:flex;align-items:center;gap:8px"><b style="width:10px;height:10px;border-radius:50%;background:'+COL[i%8]+'"></b>'+esc(s.name)+'</span>'+ib('vis','eye'+(s.hid?'off':''),'data-k="s|'+s.id+'"',T(s.hid?'shw_t':'hid_t'),s.hid?'':'on')+'</div>';
   if(!s.hid)(s.tasks||[]).forEach(function(t){h+='<div class="setrow" style="padding:4px 0 4px 22px"><span class="muted">'+esc(t.name)+'</span>'+ib('vis','eye'+(t.hid?'off':''),'data-k="t|'+s.id+'|'+t.id+'"',T(t.hid?'shw_t':'hid_t'),t.hid?'':'on')+'</div>'})});
@@ -1666,7 +1667,7 @@ function vRender(){var d=VD,el=$('pv');if(!el)return;
  h+='</section>';
  (c.nts||[]).forEach(function(nn,i){if(nn.h)h+='<section class="card"><div class="nedit ro">'+nn.h+'</div></section>'});
  el.innerHTML=vLogo()+h}
-function vLogo(){return'<a class="vlogo" href="'+location.origin+location.pathname+'" title="'+esc(T('pv_try'))+'">'+esc(T('name'))+'</a>'}
+function vLogo(){return'<a class="vlogo" href="'+location.origin+location.pathname.replace(/stable\/(index\.html)?$/,"")+'" title="'+esc(T('pv_try'))+'">'+esc(T('name'))+'</a>'}
 setTimeout(vStart,0);
 /* Today: times, now/next strip, hour timeline */
 P.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';P.hours='<path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v18" opacity=".35"/>';
@@ -2982,10 +2983,10 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.7',BLD=24,REV=9,VDT='2026-12-03';
+var VER='1.7',BLD=24,REV=10,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: при перетаскивании экран сам прокручивается за задачей','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
+{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: в настройках «Бета-тест» — патчи раньше всех, иначе только готовые версии','Новое: при перетаскивании экран сам прокручивается за задачей','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
 {v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения, список «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡','Новое: новичку сразу предлагают создать аккаунт','Новое: уведомления появляются внутри приложения','Исправлено: верхнее меню не перекрывает содержимое']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
@@ -3013,4 +3014,25 @@ var CHL=[
 ];
 var _shv=setHtml;setHtml=function(){return _shv()+'<div class="muted small" style="text-align:center;padding:6px 0 18px;opacity:.7">Progress v'+VER+' · '+T('build')+' '+REV+' · '+new Date(VDT+'T12:00:00').toLocaleDateString(PR.lang,{day:'numeric',month:'short',year:'numeric'})+'</div><div style="text-align:center;margin:-8px 0 20px"><button class="btn sm" data-act="nftab" data-v="u">'+I('info',16)+' '+T('nf_open')+'</button></div>'};
 (function(){var A={ru:{build:'патч'},en:{build:'patch'},uk:{build:'патч'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+/* ---- бета-тест: корень сайта = последняя сборка (бета), stable/ = последняя версия без патчей ---- */
+P.flask='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>';
+(function(){var A={ru:{bt_t:'Бета-тест',bt_s:'Новое раньше всех, в том числе патчи. Возможны ошибки.',bt_q:'Хочешь получать обновления раньше всех? Это новые функции и исправления сразу, как они готовы, но возможны ошибки. Иначе будут приходить только готовые версии.',bt_y:'Да, хочу первым',bt_n:'Нет, только версии',bt_on:'Бета-тест включён',bt_off:'Бета-тест выключен'},en:{bt_t:'Beta testing',bt_s:'Get new things first, including patches. Bugs possible.',bt_q:'Want updates before everyone else? New features and fixes as soon as they are ready, but bugs are possible. Otherwise you will only get finished versions.',bt_y:'Yes, me first',bt_n:'No, versions only',bt_on:'Beta testing is on',bt_off:'Beta testing is off'},uk:{bt_t:'Бета-тест',bt_s:'Нове раніше за всіх, зокрема патчі. Можливі помилки.',bt_q:'Хочеш отримувати оновлення раніше за всіх? Нові функції та виправлення одразу, як вони готові, але можливі помилки. Інакше приходитимуть лише готові версії.',bt_y:'Так, хочу першим',bt_n:'Ні, лише версії',bt_on:'Бета-тест увімкнено',bt_off:'Бета-тест вимкнено'}};for(var l in A)Object.assign(D[l],A[l])})();
+function btOn(){try{return localStorage.getItem('pr_beta')==='1'}catch(e){return false}}
+function btBase(){return location.pathname.replace(/stable\/(index\.html)?$/,'')}
+function btSet(on,go){try{localStorage.setItem('pr_beta',on?'1':'0')}catch(e){}PR.beta=!!on;PR.betaAsk=1;sp();
+ var st=/\/stable\/(index\.html)?$/.test(location.pathname);
+ if(location.protocol!=='file:'){if(on&&st){location.replace(btBase()+location.search+location.hash);return}if(!on&&!st){location.replace(btBase()+'stable/'+location.search+location.hash);return}}
+ if(go!==false){render();toast(T(on?'bt_on':'bt_off'))}}
+var _sb44=setHtml;setHtml=function(){var h=_sb44.apply(this,arguments),mk='<div class="muted small" style="text-align:center;padding:6px 0 18px';if(UI.sgp!=null||h.indexOf(mk)<0)return h;
+ var c='<div class="card"><div class="hubr" data-act="betatog"><span class="hubi">'+I('flask',22)+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+T('bt_t')+'</b><span class="muted small" style="display:block">'+T('bt_s')+'</span></span><span class="sw'+(btOn()?' on':'')+'"></span></div></div>';
+ return h.replace(mk,c+mk)};
+function btAsk(){modal('<h2>'+T('bt_t')+'</h2><p class="muted" style="margin:10px 28px 16px 0">'+T('bt_q')+'</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn pri" data-act="bty">'+I('flask',18)+' '+T('bt_y')+'</button><button class="btn" data-act="btn">'+T('bt_n')+'</button></div>')}
+var _xb44=xAct;xAct=function(a,D2,b){
+ if(a==='betatog'){btSet(!btOn());return 1}
+ if(a==='bty'){closeM();btSet(true);return 1}
+ if(a==='btn'){closeM();btSet(false);return 1}
+ return _xb44.apply(this,arguments)};
+/* первый запуск: предложить включить; синхронизация с аккаунтом */
+setTimeout(function(){try{if(!PR.betaAsk&&!/^#v=/.test(location.hash)&&!document.querySelector('.modal,#modal.on,.mdl'))btAsk()}catch(e){}},2500);
+setInterval(function(){try{if(typeof PR.beta==='boolean'&&PR.beta!==btOn()&&!sessionStorage.getItem('pr_bsw')){sessionStorage.setItem('pr_bsw','1');btSet(PR.beta,false)}}catch(e){}},4000);
 </script></body></html>
