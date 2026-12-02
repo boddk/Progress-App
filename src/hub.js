@@ -40,3 +40,8 @@ var _ng47=nfGuess;nfGuess=function(t,k,ti,b){var g=_ng47.apply(this,arguments);i
 function hnFind(g){var sc=document.getElementById('app');if(!sc)return null;var all=sc.querySelectorAll('*');for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length<3&&e.tagName!=='H2'&&e.tagName!=='SCRIPT'&&e.textContent.trim()===g.n)return e}return null}
 function hnGo(g){var n=0,iv=setInterval(function(){n++;var el=hnFind(g);if(el){clearInterval(iv);var t=el.closest('.setrow,.stg,.task,.ti,.titem,.fti')||el.parentElement||el;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}t.classList.remove('hlf');void t.offsetWidth;t.classList.add('hlf');setTimeout(function(){t.classList.remove('hlf')},2800)}else if(n>20)clearInterval(iv)},200)}
 var _nn47=nfNav;nfNav=function(g){var r=_nn47.apply(this,arguments);if(g&&g.n&&(g.a==='ftd'||g.a==='fpj')){if(g.a==='ftd'){PR.fcol=PR.fcol||{};if(PR.fcol[g.f]){PR.fcol[g.f]=false;render()}}hnGo(g)}return r};
+
+/* ---- закрытие поля добавления: сбросить смещение клавиатуры ---- */
+function kbFix(){var vv=window.visualViewport,o=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;document.documentElement.style.setProperty('--kbo',o>40?o+'px':'0px')}
+document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout(kbFix,500)},true);
+var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};

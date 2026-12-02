@@ -703,6 +703,7 @@ body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 #shell.unp #sbt,#shell.unp #sbt .icon,#bellfix .ibx>.icon,#bellfix .icon,#shell.unp #side .sbtop .icon{width:40px!important;height:40px!important}
 #shell.unp #side .sbtop .icon svg,#shell.unp #sbt svg,#bellfix .icon svg{width:20px;height:20px}
 }</style>
+<style>body.vrecing .cmp,body.vrecing .comp,body.vrecing .cmpsp,body.vrecing .fabs{display:none!important}#vrec #vct.lo{color:var(--ac)}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2763,14 +2764,14 @@ var _xv33=xAct;xAct=function(a,D2,b){
 document.addEventListener('click',function(e){if(UI.lk&&e.target.closest&&e.target.closest('#pv.inapp'))vClick(e)},true);
 setInterval(function(){if(UI.lk&&sec==='me'&&!document.hidden)vLoad()},10000);
 if(LKIN){setTimeout(function(){UI.lk=LKIN;VIEW=LKIN;sec='me';FV=null;render()},60);var _lkw=setInterval(function(){if(ME){clearInterval(_lkw);lkSave()}},400);setTimeout(function(){clearInterval(_lkw)},20000)}
-/* ---- Ideas tab (developer mode for now) ---- */
+/* ---- Ideas tab ---- */
 P.star='<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>';
 P.tdin='<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.9" fill="currentColor" stroke="none"/>';
 P.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>';
 (function(){var A={ru:{ideas:'Идеи',hn_ideas:'Складывай сюда идеи. Нажми на карточку, чтобы увидеть подробности. Лампочкой идею можно поставить в «Сегодня»',id_ph:'Новая идея #тег',id_dsc:'Описание',id_imp:'Важные',id_tgs:'Теги',id_all:'Все',id_arc:'Архив',id_none:'Пока пусто. Запиши идею, пока она не убежала',id_t:'Название',id_n:'Заметка',id_tags:'Теги через пробел',id_rm:'Напомнить',rm_n:'Нет',rm_d:'День',rm_w:'Неделя',rm_m:'Месяц',id_att:'Прикрепить к проекту',id_det:'Открепить от проекта',id_att_t:'К какому проекту прикрепить?',id_nop:'Нет проектов',id_del:'Удалить идею?',id_ok:'Сохранить',id_td:'В «Сегодня»',id_tdo:'Убрать из «Сегодня»',id_pin:'Закрепить',id_unp:'Открепить',id_arch:'В архив',id_unarch:'Вернуть из архива',id_rem:'Напоминание об идее',id_prj:'Идеи проекта',id_cre:'Создана',id_in:'Идея'},en:{ideas:'Ideas',hn_ideas:'Drop ideas here. Tap a card for details. Use the bulb to put an idea into Today',id_ph:'New idea #tag',id_dsc:'Description',id_imp:'Pinned',id_tgs:'Tags',id_all:'All',id_arc:'Archive',id_none:'Nothing yet. Jot an idea down before it runs away',id_t:'Title',id_n:'Note',id_tags:'Tags, space separated',id_rm:'Remind me',rm_n:'No',rm_d:'Day',rm_w:'Week',rm_m:'Month',id_att:'Attach to project',id_det:'Detach from project',id_att_t:'Attach to which project?',id_nop:'No projects',id_del:'Delete idea?',id_ok:'Save',id_td:'To Today',id_tdo:'Remove from Today',id_pin:'Pin',id_unp:'Unpin',id_arch:'Archive',id_unarch:'Restore',id_rem:'Idea reminder',id_prj:'Project ideas',id_cre:'Created',id_in:'Idea'},uk:{ideas:'Ідеї',hn_ideas:'Складай сюди ідеї. Натисни на картку, щоб побачити подробиці. Лампочкою ідею можна поставити в «Сьогодні»',id_ph:'Нова ідея #тег',id_dsc:'Опис',id_imp:'Важливі',id_tgs:'Теги',id_all:'Усі',id_arc:'Архів',id_none:'Поки порожньо. Запиши ідею, поки вона не втекла',id_t:'Назва',id_n:'Нотатка',id_tags:'Теги через пробіл',id_rm:'Нагадати',rm_n:'Ні',rm_d:'День',rm_w:'Тиждень',rm_m:'Місяць',id_att:'Прикріпити до проєкту',id_det:'Відкріпити від проєкту',id_att_t:'До якого проєкту прикріпити?',id_nop:'Немає проєктів',id_del:'Видалити ідею?',id_ok:'Зберегти',id_td:'У «Сьогодні»',id_tdo:'Прибрати з «Сьогодні»',id_pin:'Закріпити',id_unp:'Відкріпити',id_arch:'В архів',id_unarch:'Повернути з архіву',id_rem:'Нагадування про ідею',id_prj:'Ідеї проєкту',id_cre:'Створена',id_in:'Ідея'}};for(var l in A)Object.assign(D[l],A[l])})();
 function idList(){S.ideas=Array.isArray(S.ideas)?S.ideas:[];return S.ideas}
 function idById(i){return idList().find(function(y){return y.id===i})}
-function idTab(){var on=!!PR.dev,i=SECS.findIndex(function(x){return x[0]==='ideas'});if(on&&i<0){SECS.splice(SECS.length-1,0,['ideas','bulb','ideas'])}else if(!on&&i>-1){SECS.splice(i,1)}
+function idTab(){var on=true,i=SECS.findIndex(function(x){return x[0]==='ideas'});if(on&&i<0){SECS.splice(SECS.length-1,0,['ideas','bulb','ideas'])}else if(!on&&i>-1){SECS.splice(i,1)}
  var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=(on?[g('ideas')]:[]).concat([g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']]);if(!on&&sec==='ideas')sec='today'}
 var _rd33=render;render=function(){idTab();return _rd33.apply(this,arguments)};
 function idToday(id){var dk=dayKey();return S.today.find(function(x){return x.idea===id&&x.day===dk})}
@@ -2793,7 +2794,7 @@ function idTg(v){var o=[];String(v||'').split(',').forEach(function(w){w=w.repla
 function idRead(x){var t=($('idt')||{}).value,n=($('idnote')||{}).value,gv=($('idg')||{}).value;if(t!==undefined&&t.trim())x.t=t.trim();if(n!==undefined)x.n=n.trim();if(gv!==undefined)x.g=idTg(gv);var rm=document.querySelector('#modal [data-act=idrm].on');if(rm){var v=rm.dataset.v;if(v==='')delete x.r;else if(v!=='k')x.r=Date.now()+({d:1,w:7,m:30}[v])*864e5}}
 function idParse(s){var g=[],t=s.replace(/(^|\s)#([^\s#,]+)/g,function(m,a,w){if(g.indexOf(w)<0)g.push(w);return a}).replace(/\s+/g,' ').trim();return{t:t||s.trim(),g:g}}
 function idAdd(){var el=document.querySelector('.ain[data-act=idin]'),v=el&&el.value.trim();if(!v)return;var dd=document.querySelector('.ain[data-act=idd]'),n=dd?dd.value.trim():(UI.dr.idd||'').trim(),o=idParse(v);UI.dr.idin='';UI.dr.idd='';mut(function(){idList().unshift({id:uid(),t:o.t,n:n,g:o.g,c:Date.now()})},'h_new',[o.t]);var e2=document.querySelector('.ain[data-act=idin]');if(e2){e2.value='';e2.style.height='auto';e2.focus({preventScroll:true})}}
-var _pv35=projectView;projectView=function(p,ro){var h=_pv35.apply(this,arguments);if(!PR.dev||ro)return h;var l=idList().filter(function(x){return x.pid===p.id&&!x.a});if(!l.length)return h;return h+'<section class="card"><h2 style="margin-bottom:6px">'+T('id_prj')+'</h2>'+l.map(function(x){return'<div class="lkr" data-act="idedit" data-id="'+x.id+'"><span style="flex:none">'+I('bulb',18)+'</span><span class="lkt"><b style="white-space:normal">'+esc(x.t)+'</b></span></div>'}).join('')+'</section>'};
+var _pv35=projectView;projectView=function(p,ro){var h=_pv35.apply(this,arguments);if(ro)return h;var l=idList().filter(function(x){return x.pid===p.id&&!x.a});if(!l.length)return h;return h+'<section class="card"><h2 style="margin-bottom:6px">'+T('id_prj')+'</h2>'+l.map(function(x){return'<div class="lkr" data-act="idedit" data-id="'+x.id+'"><span style="flex:none">'+I('bulb',18)+'</span><span class="lkt"><b style="white-space:normal">'+esc(x.t)+'</b></span></div>'}).join('')+'</section>'};
 var _ti35=titem;titem=function(it){var h=_ti35.apply(this,arguments);if(!it||!it.idea)return h;var ic='<span class="ideab" title="'+esc(T('id_in'))+'" style="display:inline-flex;flex:none;opacity:.7">'+I('bulb',16)+'</span>',m=h.match(/<button class="grip">.*?<\/button>/);return m?h.replace(m[0],m[0]+ic):h.replace('<div class="tr1">','<div class="tr1">'+ic)};
 function idMod(x,fn,close){var inM=!!document.querySelector('#modal #idt');if(inM)idRead(x);mut(function(){if(inM)idRead(x);fn()},'h_edit');if(inM){if(close)closeM();else idModal(x)}}
 var _xv35=xAct;xAct=function(a,D2,b){
@@ -2819,7 +2820,7 @@ var _xv35=xAct;xAct=function(a,D2,b){
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'||!t||!t.classList||!t.classList.contains('ain'))return;if(t.dataset.act==='idd'){e.stopImmediatePropagation();return}if(t.dataset.act==='idin'&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();idAdd()}},true);
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.tagName==='TEXTAREA'&&t.classList.contains('ain')){t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight)+'px';if(t.dataset.act==='idin')UI.dr.idin=t.value;if(t.dataset.act==='idd')UI.dr.idd=t.value}},true);
 var _ar35=arow;arow=function(k,p,s){return _ar35(k,p,s).replace(/<input class="ain" ([^>]*?) value="([^"]*)" autocomplete="off">/,'<textarea class="ain" rows="1" $1 autocomplete="off">$2</textarea>')};
-function idRemTick(){if(!PR.dev)return;var n=Date.now();idList().forEach(function(x){if(x.r&&x.r<=n){nfAdd('idea',x.t,T('id_rem'),'idr|'+x.id+'|'+x.r,{a:'sec',v:'ideas'});delete x.r;save()}})}
+function idRemTick(){var n=Date.now();idList().forEach(function(x){if(x.r&&x.r<=n){nfAdd('idea',x.t,T('id_rem'),'idr|'+x.id+'|'+x.r,{a:'sec',v:'ideas'});delete x.r;save()}})}
 setInterval(idRemTick,60000);setTimeout(idRemTick,6000);
 
 
@@ -2830,7 +2831,7 @@ document.addEventListener('click',function(e){if(UI.idtg&&!(e.target.closest&&e.
 P.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 (function(){var A={ru:{vc_t:'Голос',vc_login:'Войди в аккаунт, чтобы пользоваться голосом',vc_mic:'Нет доступа к микрофону',vc_work:'Разбираю запись…',vc_nokey:'Голос ещё не подключён: нужен ключ нейросети',vc_err:'Не получилось разобрать запись',vc_n:'Добавлено: {0}',vc_lim:'Лимит записей на сегодня исчерпан'},en:{vc_t:'Voice',vc_login:'Sign in to use voice',vc_mic:'No access to the microphone',vc_work:'Processing the recording…',vc_nokey:'Voice is not connected yet: an AI key is needed',vc_err:'Could not process the recording',vc_n:'Added: {0}',vc_lim:'Daily voice limit reached'},uk:{vc_t:'Голос',vc_login:'Увійди в акаунт, щоб користуватися голосом',vc_mic:'Немає доступу до мікрофона',vc_work:'Розбираю запис…',vc_nokey:'Голос ще не підключено: потрібен ключ нейромережі',vc_err:'Не вдалося розібрати запис',vc_n:'Додано: {0}',vc_lim:'Ліміт записів на сьогодні вичерпано'}};for(var l in A)Object.assign(D[l],A[l])})();
 (function(){var A={ru:{vc_left:'Осталось записей: {0}',vc_own:'Без личного лимита',vc_gt:'Войти',vc_x:'Отменить',vc_ok:'Готово',vc_lt:'Голосовой ввод'},en:{vc_left:'Recordings left: {0}',vc_own:'No personal limit',vc_gt:'Sign in',vc_x:'Cancel',vc_ok:'Done',vc_lt:'Voice input'},uk:{vc_left:'Залишилось записів: {0}',vc_own:'Без особистого ліміту',vc_gt:'Увійти',vc_x:'Скасувати',vc_ok:'Готово',vc_lt:'Голосовий ввід'}};for(var l in A)Object.assign(D[l],A[l])})();
-var VR=null,VX=null;
+var VR=null,VX=null,VC_MAX=300;
 function vcAdd(h,act){return h.replace('<button class="icon on" data-act="'+act+'"',ib('vcrec','mic','',T('vc_t'))+'<button class="icon on" data-act="'+act+'"')}
 var _cm37=composer;composer=function(){return vcAdd(_cm37.apply(this,arguments),'tdok')};
 var _ia37=ideasHtml;ideasHtml=function(){return vcAdd(_ia37.apply(this,arguments),'idok')};
@@ -2840,7 +2841,7 @@ function vcLeft(n){var q=document.getElementById('vcq');if(q&&n!=null)q.textCont
 async function vcQuota(){try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}});var d=o.data;if(d)vcLeft(d.owner?'own':d.left)}catch(e){}}
 async function vcSend(blob,mt,ctx){toast(T('vc_work'));
  var b64=await new Promise(function(res){var r=new FileReader();r.onloadend=function(){res(String(r.result).split(',')[1]||'')};r.readAsDataURL(blob)});
- var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode,lang:PR.lang==='uk'?'uk':PR.lang==='en'?'en':'ru'}})}catch(e){toast(T('vc_err'));return}
+ var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode}})}catch(e){toast(T('vc_err'));return}
  var d=out.data,er=out.error;
  if(er){var m='';try{var j=await er.context.json();m=j.error}catch(e){}toast(T(m==='no_key'?'vc_nokey':m==='limit'?'vc_lim':'vc_err'));return}
  var it=(d&&d.items)||[];if(!it.length){toast(T('vc_err'));return}
@@ -2851,25 +2852,25 @@ async function vcSend(blob,mt,ctx){toast(T('vc_work'));
  else if(ctx.mode==='tasks'){var f=find({dataset:{p:ctx.p,s:ctx.s}});if(f.p&&f.s){mut(function(){it.forEach(function(x){if(x.name)f.s.tasks.push({id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',v:0,d:false,dl:''})});f.p.lc=Date.now()},'h_st',[it[0].name]);toast(T('vc_n',it.length)+tl)}}}
 function vcLogin(){modal('<h2>'+T('vc_lt')+'</h2><p class="muted" style="margin:8px 28px 14px 0">'+T('vc_login')+'</p><button class="icon on" data-act="vcgo" title="'+T('vc_gt')+'" style="width:auto;padding:0 18px">'+T('vc_gt')+'</button>')}
 function vcStop(send){if(!VX)return;VX.send=!!send;if(VR&&VR.state!=='inactive')VR.stop();else vcEnd()}
-function vcEnd(){var o=document.getElementById('vrec');if(o)o.remove();if(VX){clearInterval(VX.iv);clearTimeout(VX.to);try{VX.st.getTracks().forEach(function(t){t.stop()})}catch(e){}try{VX.ac.close()}catch(e){}}VX=null;VR=null}
+function vcEnd(){document.body.classList.remove('vrecing');var o=document.getElementById('vrec');if(o)o.remove();if(VX){clearInterval(VX.iv);clearTimeout(VX.to);try{VX.st.getTracks().forEach(function(t){t.stop()})}catch(e){}try{VX.ac.close()}catch(e){}}VX=null;VR=null}
 function vcDraw(){var c=document.getElementById('vcv');if(!c||!VX)return;var w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;if(c.width!==w*r){c.width=w*r;c.height=h*r}var g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);var col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#2dd4a0',mu=getComputedStyle(document.documentElement).getPropertyValue('--mu').trim()||'#888',step=6,n=Math.floor(w/step),L=VX.lv;while(L.length<n)L.unshift(0);if(L.length>n)L.splice(0,L.length-n);
  for(var i=0;i<n;i++){var v=L[i],x=i*step+3;if(v<.06){g.fillStyle=mu;g.globalAlpha=.6;g.beginPath();g.arc(x,h/2,1.4,0,7);g.fill()}else{var bh=Math.max(4,Math.min(h-2,v*h*1.6));g.fillStyle=col;g.globalAlpha=1;g.fillRect(x-1.5,(h-bh)/2,3,bh)}}
- var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct');if(t)t.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+ var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct'),rem=Math.max(0,VC_MAX-s);if(t){t.textContent=Math.floor(rem/60)+':'+('0'+rem%60).slice(-2);t.classList.toggle('lo',rem<=30)}}
 async function vcStart(btn){
  if(VX)return;
  if(!ME||!sb){vcLogin();return}
  var ain=btn.parentNode.querySelector('.ain'),a=ain&&ain.dataset.act,ctx={mode:a==='idin'?'idea':a==='sadd'?'stages':a==='tadd'?'tasks':'today',p:ain&&ain.dataset.p,s:ain&&ain.dataset.s};
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(T('vc_mic'));return}
  var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm',mr,ch=[];
- try{mr=new MediaRecorder(st,{mimeType:mt})}catch(e){mr=new MediaRecorder(st);mt=mr.mimeType||mt}
+ try{mr=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:32000})}catch(e){try{mr=new MediaRecorder(st,{mimeType:mt})}catch(e2){mr=new MediaRecorder(st);mt=mr.mimeType||mt}}
  var ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;try{ac.resume()}catch(e){}ac.createMediaStreamSource(st).connect(an);var buf=new Uint8Array(an.fftSize);
- VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now()};
+ VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now()};document.body.classList.add('vrecing');
  var o=document.createElement('div');o.id='vrec';o.innerHTML='<div id="vcq" class="muted small"></div><div class="vrow"><button class="icon" data-act="vcx" title="'+T('vc_x')+'">'+I('x')+'</button><canvas id="vcv"></canvas><span id="vct">0:00</span><button class="icon on" data-act="vcok" title="'+T('vc_ok')+'">'+I('check')+'</button></div>';document.body.appendChild(o);
  vcQuota();
  VX.iv=setInterval(function(){an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d}VX.lv.push(Math.min(1,Math.sqrt(m/buf.length)*5));vcDraw()},60);
  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=function(){var snd=VX&&VX.send;vcEnd();var bl=new Blob(ch,{type:mt});if(snd&&bl.size>1500)vcSend(bl,mt,ctx)};
- mr.start();VX.to=setTimeout(function(){vcStop(true)},60000)}
+ mr.start();VX.to=setTimeout(function(){vcStop(true)},VC_MAX*1000)}
 var _xv37=xAct;xAct=function(a,D2,b){
  if(a==='vcrec'){var el=b&&b.closest?b.closest('[data-act=vcrec]'):null;vcStart(el||document.querySelector('[data-act=vcrec]'));return 1}
  if(a==='vcx'){vcStop(false);return 1}
@@ -2944,11 +2945,16 @@ var _ng47=nfGuess;nfGuess=function(t,k,ti,b){var g=_ng47.apply(this,arguments);i
 function hnFind(g){var sc=document.getElementById('app');if(!sc)return null;var all=sc.querySelectorAll('*');for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length<3&&e.tagName!=='H2'&&e.tagName!=='SCRIPT'&&e.textContent.trim()===g.n)return e}return null}
 function hnGo(g){var n=0,iv=setInterval(function(){n++;var el=hnFind(g);if(el){clearInterval(iv);var t=el.closest('.setrow,.stg,.task,.ti,.titem,.fti')||el.parentElement||el;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}t.classList.remove('hlf');void t.offsetWidth;t.classList.add('hlf');setTimeout(function(){t.classList.remove('hlf')},2800)}else if(n>20)clearInterval(iv)},200)}
 var _nn47=nfNav;nfNav=function(g){var r=_nn47.apply(this,arguments);if(g&&g.n&&(g.a==='ftd'||g.a==='fpj')){if(g.a==='ftd'){PR.fcol=PR.fcol||{};if(PR.fcol[g.f]){PR.fcol[g.f]=false;render()}}hnGo(g)}return r};
+
+/* ---- закрытие поля добавления: сбросить смещение клавиатуры ---- */
+function kbFix(){var vv=window.visualViewport,o=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;document.documentElement.style.setProperty('--kbo',o>40?o+'px':'0px')}
+document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout(kbFix,500)},true);
+var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.7',BLD=24,REV=3,VDT='2026-12-03';
+var VER='1.7',BLD=24,REV=4,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: «Идеи» — звёздочка, перетаскивание, теги списком (режим разработчика)','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
+{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Исправлено: голос лучше понимает смесь языков, во время записи поле ввода скрыто','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
 {v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения, список «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡','Новое: новичку сразу предлагают создать аккаунт','Новое: уведомления появляются внутри приложения','Исправлено: верхнее меню не перекрывает содержимое']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
