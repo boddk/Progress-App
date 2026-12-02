@@ -108,6 +108,8 @@ setInterval(function(){if(UI.dm&&ME&&!document.hidden&&typeof loadComments==='fu
 ['focus','pageshow','online'].forEach(function(n){window.addEventListener(n,function(){if(UI.dm&&typeof loadComments==='function')loadComments()})});
 
 /* ===== после загрузки всех модулей один раз перерисовать (иконки и обёртки уже готовы) ===== */
+function dnHead(n){return'<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="tddn">'+I(UI.dnc?'cd':'cu',16)+' '+T('td_done')+' · '+n+'</button></div>'}
+function zcList(it,dk){function c(x){return'<div class="card zc" data-dg="d" data-di="'+x.id+'" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+titem(x,dk)+'</div>'}var o=it.filter(function(x){return!tdn(x)}),d=it.filter(tdn);return o.map(c).join('')+(d.length?dnHead(d.length)+(UI.dnc?'':d.map(c).join('')):'')}
 /* friend's Today items look like mine (read-only) */
 var _tsn19=tdSnap;tdSnap=function(){var r=_tsn19(),l=tdItems();r.items.forEach(function(q,i){var x=l[i];if(!x)return;var o=srcOf(x);q.g=x.grp||'';q.s=o?o.p.name:'';q.dl=tdl(x)||''});return r};
 function ftdRng(p){return'<div class="rw"><input type="range" min="0" max="100" step="5" value="'+p+'" style="--p:'+p+'%" disabled tabindex="-1"><div class="rt10"></div></div>'}
@@ -126,6 +128,6 @@ function ftdItems(u,its,day,o2){
  var cur=null;
  GR.forEach(function(g){var l=open.filter(function(q){return(q.x.g||'')===g[0]});if(!l.length)return;if(g[0])h+='<div class="grp">'+I(g[1],16)+' '+T(g[2])+'</div>';else if(open.length>l.length)h+='<div class="grp">'+I('any',16)+' '+T('g_any')+'</div>';h+=l.map(one).join('')});
  open.filter(function(q){return GR.every(function(g){return(q.x.g||'')!==g[0]})}).forEach(function(q){h+=one(q)});
- if(done.length)h+='<div class="grp">'+I('check',16)+' '+T('td_done')+' · '+done.length+'</div>'+done.map(one).join('');
+ if(done.length)h+=dnHead(done.length)+(UI.dnc?'':done.map(one).join(''));
  return h}
 setTimeout(function(){try{render();if(UI.intro&&document.querySelector('#modal .tut'))modal(introHtml())}catch(e){}},0);
