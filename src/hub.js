@@ -11,6 +11,7 @@ var _sh41=setHtml;setHtml=function(){var h=_sh41.apply(this,arguments);if(UI.hs)
  var nU=0;try{nU=nfUnread()}catch(e){}var cU=0;try{cU=chUn()}catch(e){}var bd=function(n){return n?'<i class="bdg2">'+(n>9?'9+':n)+'</i>':''};
  if(!wide())out+='<div class="card">'+(u?row('sec','data-v="friends"',I('users',22),T('friends'),'')+row('hchat','',I('chat',22),T('ch_t'),'')+bd(0):'')+row('inbox','',I('bell',22),T('inbox'),'').replace('</span>'+I('cr',18)+'</div>',bd(nU)+'</span>'+I('cr',18)+'</div>')+row('hsrch','',I('search',22),T('h_srch'),'')+row('dndq','',I('bellz',22),T('dnd_t'),'').replace('</span>'+I('cr',18)+'</div>','</span><span class="sw'+(PR.dndm?' on':'')+'"></span></div>')+'</div>';
  var ic=['theme','bell','dl','info'];
+ out+='<div class="card">'+row('vcuse','',I('mic',22),T('vc_use'),'')+'</div>';
  out+='<div class="card">'+grps.map(function(e,i){var tt=e.querySelector('.sgh');return row('sgo','data-i="'+i+'"',I(ic[i]||'gear',22),tt?tt.textContent:'','')}).join('')+'</div>';
  return out+others.map(function(e){return e.outerHTML}).join('')};
 var _ss41=setSec;setSec=function(v){if(v==='set'&&(sec==='set'||sec==='me'||sec==='friends'))UI.sgp=null;return _ss41.apply(this,arguments)};

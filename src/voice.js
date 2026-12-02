@@ -2,8 +2,10 @@
 P.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 (function(){var A={ru:{vc_t:'Голос',vc_login:'Войди в аккаунт, чтобы пользоваться голосом',vc_mic:'Нет доступа к микрофону',vc_work:'Разбираю запись…',vc_nokey:'Голос ещё не подключён: нужен ключ нейросети',vc_err:'Не получилось разобрать запись',vc_n:'Добавлено: {0}',vc_lim:'Лимит записей на сегодня исчерпан'},en:{vc_t:'Voice',vc_login:'Sign in to use voice',vc_mic:'No access to the microphone',vc_work:'Processing the recording…',vc_nokey:'Voice is not connected yet: an AI key is needed',vc_err:'Could not process the recording',vc_n:'Added: {0}',vc_lim:'Daily voice limit reached'},uk:{vc_t:'Голос',vc_login:'Увійди в акаунт, щоб користуватися голосом',vc_mic:'Немає доступу до мікрофона',vc_work:'Розбираю запис…',vc_nokey:'Голос ще не підключено: потрібен ключ нейромережі',vc_err:'Не вдалося розібрати запис',vc_n:'Додано: {0}',vc_lim:'Ліміт записів на сьогодні вичерпано'}};for(var l in A)Object.assign(D[l],A[l])})();
 (function(){var A={ru:{vc_none:'В записи не нашлось задач'},en:{vc_none:'No tasks found in the recording'},uk:{vc_none:'У записі не знайшлося завдань'}};for(var l in A)Object.assign(D[l],A[l])})();
-(function(){var A={ru:{vc_left:'Осталось записей: {0}',vc_own:'Без личного лимита',vc_gt:'Войти',vc_x:'Отменить',vc_ok:'Готово',vc_lt:'Голосовой ввод'},en:{vc_left:'Recordings left: {0}',vc_own:'No personal limit',vc_gt:'Sign in',vc_x:'Cancel',vc_ok:'Done',vc_lt:'Voice input'},uk:{vc_left:'Залишилось записів: {0}',vc_own:'Без особистого ліміту',vc_gt:'Увійти',vc_x:'Скасувати',vc_ok:'Готово',vc_lt:'Голосовий ввід'}};for(var l in A)Object.assign(D[l],A[l])})();
-var VR=null,VX=null,VC_MAX=300;
+(function(){var A={ru:{vc_left:'Осталось: {0}',vc_own:'Без личного лимита',vc_gt:'Войти',vc_x:'Отменить',vc_ok:'Готово',vc_lt:'Голосовой ввод'},en:{vc_left:'Left: {0}',vc_own:'No personal limit',vc_gt:'Sign in',vc_x:'Cancel',vc_ok:'Done',vc_lt:'Voice input'},uk:{vc_left:'Залишилось: {0}',vc_own:'Без особистого ліміту',vc_gt:'Увійти',vc_x:'Скасувати',vc_ok:'Готово',vc_lt:'Голосовий ввід'}};for(var l in A)Object.assign(D[l],A[l])})();
+(function(){var A={ru:{vc_busy:'Сервис занят, попробуй через минуту',vc_use:'Голос',vc_us1:'Осталось сегодня',vc_us2:'Из {0} в день. Обновляется в полночь по Москве.',vc_us3:'Ключ нейросети: осталось сегодня',vc_us4:'Ты без личного лимита.',vc_lt1:'меньше минуты',vc_min:'{0} мин'},en:{vc_busy:'Service is busy, try again in a minute',vc_use:'Voice',vc_us1:'Left today',vc_us2:'Out of {0} per day. Resets at midnight Moscow time.',vc_us3:'AI key: left today',vc_us4:'You have no personal limit.',vc_lt1:'less than a minute',vc_min:'{0} min'},uk:{vc_busy:'Сервіс зайнятий, спробуй за хвилину',vc_use:'Голос',vc_us1:'Залишилось сьогодні',vc_us2:'З {0} на день. Оновлюється опівночі за Москвою.',vc_us3:'Ключ нейромережі: залишилось сьогодні',vc_us4:'Ти без особистого ліміту.',vc_lt1:'менше хвилини',vc_min:'{0} хв'}};for(var l in A)Object.assign(D[l],A[l])})();
+var VR=null,VX=null,VC_MAX=300,VQ=null;
+function vcFmt(sec){sec=Math.max(0,+sec||0);return sec<60?T('vc_lt1'):T('vc_min',Math.floor(sec/60))}
 function vcAdd(h,act){return h.replace('<button class="icon on" data-act="'+act+'"',ib('vcrec','mic','',T('vc_t'))+'<button class="icon on" data-act="'+act+'"')}
 var _cm37=composer;composer=function(){return vcAdd(_cm37.apply(this,arguments),'tdok')};
 var _ia37=ideasHtml;ideasHtml=function(){return vcAdd(_ia37.apply(this,arguments),'idok')};
@@ -13,15 +15,16 @@ function vcPart(x,at){var p=String(x.part||'');if('mden'.indexOf(p)>-1&&p)return
 function vcDl(v){return/^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?String(v):''}
 function vcNow(){var d=new Date();return ds(d)+' '+p2(d.getHours())+':'+p2(d.getMinutes())+', '+d.toLocaleDateString('ru-RU',{weekday:'long'})}
 function vcSubs(a,k){return(Array.isArray(a)?a:[]).filter(function(x){return x&&x.name}).slice(0,15).map(function(x){var o={id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',d:false,v:0};if(k)o.dl='';return o})}
-function vcLeft(n){var q=document.getElementById('vcq');if(q&&n!=null)q.textContent=n==='own'?T('vc_own'):T('vc_left',n)}
-async function vcQuota(){try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}});var d=o.data;if(d)vcLeft(d.owner?'own':d.left)}catch(e){}}
-async function vcSend(blob,mt,ctx){
+function vcLeft(){var q=document.getElementById('vcq');if(q&&VQ)q.textContent=VQ.owner?T('vc_own')+' · '+T('vc_left',vcFmt(VQ.key_left)):T('vc_left',vcFmt(VQ.left))}
+async function vcQuota(){try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}});var d=o.data;if(d&&d.left!=null){VQ=d;vcLeft();
+ if(VX&&!d.owner){var cap=Math.min(VC_MAX,d.left);if(cap<10){toast(T('vc_lim'));vcStop(false);return}VX.cap=cap;clearTimeout(VX.to);VX.to=setTimeout(function(){vcStop(true)},Math.max(0,cap*1000-(Date.now()-VX.t0)))}}}catch(e){}}
+async function vcSend(blob,mt,ctx,dur){
  var b64=await new Promise(function(res){var r=new FileReader();r.onloadend=function(){res(String(r.result).split(',')[1]||'')};r.readAsDataURL(blob)});
- var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode,now:vcNow()}})}catch(e){toast(T('vc_err'));return}
+ var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode,dur:dur,now:vcNow()}})}catch(e){toast(T('vc_err'));return}
  var d=out.data,er=out.error;
- if(er){var m='';try{var j=await er.context.json();m=j.error}catch(e){}toast(T(m==='no_key'?'vc_nokey':m==='limit'?'vc_lim':'vc_err'));return}
+ if(er){var m='';try{var j=await er.context.json();m=j.error}catch(e){}toast(T(m==='no_key'?'vc_nokey':m==='limit'?'vc_lim':m==='busy'?'vc_busy':'vc_err'));return}
  var it=(d&&d.items)||[];if(!it.length){toast(T(d&&d.empty?'vc_none':'vc_err'));return}
- var tl=d.left!=null?' · '+T('vc_left',d.left):'';
+ var tl=d.left!=null&&!(VQ&&VQ.owner)?' · '+T('vc_left',vcFmt(d.left)):'';if(VQ&&d.left!=null){VQ.left=d.left;if(VQ.owner)VQ.key_left=Math.max(0,VQ.key_left-(d.charged||0))}
  if(ctx.mode==='today'){mut(function(){it.forEach(function(x){if(!x.name)return;var at=vcT(x.at),o={id:uid(),name:String(x.name).slice(0,200),done:false,m:x.kind==='slider'?'slider':'check',tasks:vcSubs(x.sub),grp:vcPart(x,at),day:dayKey()};if(at){o.at=at;var to=vcT(x.to);if(to&&to>at)o.to=to}newItem(o)})},'h_td',[it[0].name]);toast(T('vc_n',it.length)+tl)}
  else if(ctx.mode==='idea'){var x=it[0];mut(function(){var ni={id:uid(),t:String(x.name||d.text).slice(0,200),n:String(x.note||''),g:Array.isArray(x.tags)?x.tags.slice(0,3).map(String):[],c:Date.now()};var rm={d:1,w:7,m:30}[x.remind];if(rm)ni.r=Date.now()+rm*864e5;idList().unshift(ni)},'h_new',[x.name||'']);toast(T('vc_n',1)+tl)}
  else if(ctx.mode==='stages'){var pr=S.projects.find(function(p){return p.id===ctx.p});if(pr){mut(function(){it.forEach(function(x){if(x.name)pr.stages.push({id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',v:0,d:false,open:true,dl:'',c:Date.now(),tasks:vcSubs(x.sub,1),dl:vcDl(x.dl)})});pr.lc=Date.now()},'h_st',[it[0].name]);toast(T('vc_n',it.length)+tl)}}
@@ -33,7 +36,7 @@ function vcBusy(){var o=document.getElementById('vrec');if(o)o.innerHTML='<div c
 function vcEnd(keep){if(!keep)vcDone();if(VX){clearInterval(VX.iv);clearTimeout(VX.to);try{VX.st.getTracks().forEach(function(t){t.stop()})}catch(e){}try{VX.ac.close()}catch(e){}}VX=null;VR=null}
 function vcDraw(){var c=document.getElementById('vcv');if(!c||!VX)return;var w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;if(c.width!==w*r){c.width=w*r;c.height=h*r}var g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);var col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#2dd4a0',mu=getComputedStyle(document.documentElement).getPropertyValue('--mu').trim()||'#888',step=6,n=Math.floor(w/step),L=VX.lv;while(L.length<n)L.unshift(0);if(L.length>n)L.splice(0,L.length-n);
  for(var i=0;i<n;i++){var v=L[i],x=i*step+3;if(v<.06){g.fillStyle=mu;g.globalAlpha=.6;g.beginPath();g.arc(x,h/2,1.4,0,7);g.fill()}else{var bh=Math.max(4,Math.min(h-2,v*h*1.6));g.fillStyle=col;g.globalAlpha=1;g.fillRect(x-1.5,(h-bh)/2,3,bh)}}
- var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct'),rem=Math.max(0,VC_MAX-s);if(t){t.textContent=Math.floor(rem/60)+':'+('0'+rem%60).slice(-2);t.classList.toggle('lo',rem<=30)}}
+ var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct'),rem=Math.max(0,(VX.cap||VC_MAX)-s);if(t){t.textContent=Math.floor(rem/60)+':'+('0'+rem%60).slice(-2);t.classList.toggle('lo',rem<=30)}}
 async function vcStart(btn){
  if(VX)return;
  if(!ME||!sb){vcLogin();return}
@@ -47,7 +50,7 @@ async function vcStart(btn){
  vcQuota();
  VX.iv=setInterval(function(){an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d}VX.lv.push(Math.min(1,Math.sqrt(m/buf.length)*5));vcDraw()},60);
  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
- mr.onstop=function(){var snd=VX&&VX.send,bl=new Blob(ch,{type:mt}),go=snd&&bl.size>1500;vcEnd(go);if(go){vcBusy();vcSend(bl,mt,ctx).then(vcDone,vcDone)}};
+ mr.onstop=function(){var dur=VX?Math.round((Date.now()-VX.t0)/1000):0,snd=VX&&VX.send,bl=new Blob(ch,{type:mt}),go=snd&&bl.size>1500;vcEnd(go);if(go){vcBusy();vcSend(bl,mt,ctx,dur).then(vcDone,vcDone)}};
  mr.start();VX.to=setTimeout(function(){vcStop(true)},VC_MAX*1000)}
 var _xv37=xAct;xAct=function(a,D2,b){
  if(a==='vcrec'){var el=b&&b.closest?b.closest('[data-act=vcrec]'):null;vcStart(el||document.querySelector('[data-act=vcrec]'));return 1}
@@ -55,3 +58,12 @@ var _xv37=xAct;xAct=function(a,D2,b){
  if(a==='vcok'){vcStop(true);return 1}
  if(a==='vcgo'){closeM();setSec('me');return 1}
  return _xv37.apply(this,arguments)};
+
+async function vcUsage(){
+ modal('<h2>'+T('vc_use')+'</h2><div id="vcu" class="muted" style="margin:14px 0">…</div>');
+ try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}}),d=o.data;if(!d||d.left==null)throw 0;VQ=d;
+  var el=document.getElementById('vcu');if(!el)return;
+  var big=function(t){return'<div style="font-size:38px;font-weight:600;color:var(--tx);line-height:1.1">'+t+'</div>'};
+  el.innerHTML=d.owner?'<div class="small">'+T('vc_us3')+'</div>'+big(vcFmt(d.key_left))+'<div class="small" style="margin-top:6px">'+T('vc_us4')+'</div>':'<div class="small">'+T('vc_us1')+'</div>'+big(vcFmt(d.left))+'<div class="small" style="margin-top:6px">'+T('vc_us2',vcFmt(d.per))+'</div>'}
+ catch(e){var el2=document.getElementById('vcu');if(el2)el2.textContent=T('vc_err')}}
+var _xu37=xAct;xAct=function(a,D2,b){if(a==='vcuse'){if(!ME||!sb){vcLogin();return 1}vcUsage();return 1}return _xu37.apply(this,arguments)};
