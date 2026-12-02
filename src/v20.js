@@ -16,7 +16,7 @@ function instEnv(){var ua=navigator.userAgent||'',tp=navigator.maxTouchPoints||0
  return{p:p,b:b,inapp:/Telegram|Instagram|FBAN|FBAV|VKAndroidApp|MicroMessenger|; wv\)/.test(ua)}}
 function instStandalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true}catch(e){return false}}
 var INSB={ios:['safari','chrome'],android:['chrome','samsung','firefox'],win:['chrome','edge'],mac:['safari','chrome','edge']};
-var INSL={ios:'iPhone',android:'Android',win:'Windows',mac:'Mac'},INSN={safari:'Safari',chrome:'Chrome',edge:'Edge',samsung:'Samsung Internet',firefox:'Firefox',opera:'Opera',other:'—'};
+var INSL={ios:'iPhone',android:'Android',win:'Windows',mac:'Mac'},INSN={safari:'Safari',chrome:'Chrome',edge:'Edge',samsung:'Samsung',firefox:'Firefox',opera:'Opera',other:'—'};
 var INSS={
  ios_safari:{i:['ishare','iplus','check'],ru:['Нажми **«Поделиться»**: квадрат со стрелкой внизу экрана','Прокрути список и выбери **«На экран „Домой“»**','Нажми **«Добавить»** справа вверху. Иконка появится на экране «Домой»'],en:['Tap **Share**: the square with an arrow at the bottom','Scroll and choose **Add to Home Screen**','Tap **Add** at the top right. The icon appears on your Home Screen'],uk:['Натисни **«Поділитися»**: квадрат зі стрілкою внизу екрана','Прокрути список і вибери **«На екран „Додому“»**','Натисни **«Додати»** справа вгорі. Іконка з’явиться на екрані «Додому»']},
  ios_chrome:{i:['ishare','iplus','check'],ru:['Нажми **«Поделиться»** справа в адресной строке','Выбери **«На экран „Домой“»**','Нажми **«Добавить»**. Если пункта нет, открой сайт в Safari'],en:['Tap **Share** on the right of the address bar','Choose **Add to Home Screen**','Tap **Add**. No such item? Open the site in Safari'],uk:['Натисни **«Поділитися»** справа в адресному рядку','Вибери **«На екран „Додому“»**','Натисни **«Додати»**. Немає пункту? Відкрий сайт у Safari']},
@@ -37,8 +37,8 @@ function instHtml(){
  var h='<h2>'+T('inst_t')+'</h2><p class="muted small" style="margin:-4px 0 12px">'+T('inst_det')+': '+(INSL[e.p]||'—')+' · '+INSN[e.b]+'</p>';
  if(e.inapp)h+='<div class="hint" style="margin:0 0 12px"><p>'+T('inst_inapp')+'</p></div>';
  else if((e.p==='win'||e.p==='mac'||e.p==='other')&&e.b==='firefox')h+='<div class="hint" style="margin:0 0 12px"><p>'+T('inst_ff')+'</p></div>';
- h+='<div class="seg" style="margin-bottom:8px">'+Object.keys(INSL).map(function(x){return'<button data-act="instp" data-v="'+x+'"'+(x===p?' class="on"':'')+'>'+INSL[x]+'</button>'}).join('')+'</div>';
- h+='<div class="seg" style="margin-bottom:14px">'+l.map(function(x){return'<button data-act="instb" data-v="'+x+'"'+(x===b?' class="on"':'')+'>'+INSN[x]+'</button>'}).join('')+'</div>';
+ h+='<div class="seg fit" style="margin-bottom:8px">'+Object.keys(INSL).map(function(x){return'<button data-act="instp" data-v="'+x+'"'+(x===p?' class="on"':'')+'>'+INSL[x]+'</button>'}).join('')+'</div>';
+ h+='<div class="seg fit" style="margin-bottom:14px">'+l.map(function(x){return'<button data-act="instb" data-v="'+x+'"'+(x===b?' class="on"':'')+'>'+INSN[x]+'</button>'}).join('')+'</div>';
  h+=tx.map(function(t,i){return'<div class="inst"><span class="it">'+I(ic[i],24)+'</span><span class="itx"><span class="muted small">'+(i+1)+'</span><br>'+instBold(t)+'</span></div>'}).join('');
  if(INSD&&p===e.p)h+='<div class="row"><button class="btn pri" data-act="instnat">'+I('dl',18)+' '+T('inst_btn')+'</button></div>';
  return h}
