@@ -2270,7 +2270,7 @@ var _xv18=xAct;xAct=function(a,D2,b){
  if(a==='tddn'||a==='earl'||a==='lateropen'){PR.tdc={d:UI.dnc,e:UI.earl,l:UI.later};sp()}
  return r};
 /* присутствие: пока приложение открыто, сервер не шлёт пуши (всё видно в колокольчике) */
-function presBeat(gone){try{if(!sb||!ME||!ME.id)return;sb.from('presence').upsert({user_id:ME.id,seen_at:gone?'2000-01-01T00:00:00Z':new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
+function presBeat(gone){try{if(!sb||!ME)return;sb.from('presence').upsert({user_id:ME,seen_at:gone?'2000-01-01T00:00:00Z':new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
 setInterval(function(){if(!document.hidden)presBeat()},45000);setTimeout(function(){if(!document.hidden)presBeat()},6000);
 document.addEventListener('visibilitychange',function(){presBeat(document.hidden)});window.addEventListener('pagehide',function(){presBeat(true)});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
