@@ -110,6 +110,12 @@ setInterval(function(){if(UI.dm&&ME&&!document.hidden&&typeof loadComments==='fu
 /* ===== после загрузки всех модулей один раз перерисовать (иконки и обёртки уже готовы) ===== */
 function dnHead(n){return'<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="tddn">'+I(UI.dnc?'cd':'cu',16)+' '+T('td_done')+' · '+n+'</button></div>'}
 function zcList(it,dk){function c(x){return'<div class="card zc" data-dg="d" data-di="'+x.id+'" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+titem(x,dk)+'</div>'}var o=it.filter(function(x){return!tdn(x)}),d=it.filter(tdn);return o.map(c).join('')+(d.length?dnHead(d.length)+(UI.dnc?'':d.map(c).join('')):'')}
+/* share dialogs: standard icon buttons instead of switches */
+function shOpts(bg,gl,kb,kg){return'<div style="margin:10px 0"><span class="pill">'+ib(kb,'theme','',T('sh_bg'),bg?'on':'')+ib(kg,'grid','',T('sh_gl'),gl?'on':'')+'</span></div>'}
+var _tsh21=tdShareHtml;tdShareHtml=function(){var tab=UI.tdtab||'f';if(tab==='f')return _tsh21();
+ var h='<h2>'+T('td_share')+'</h2><div class="seg" style="margin-bottom:12px"><button data-act="tdtab" data-v="f">'+T('share_f')+'</button><button data-act="tdtab" data-v="i" class="on">'+T('share_img')+'</button></div>';
+ return h+'<div style="display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap"><span class="pill">'+ib('tdiv','bar','data-v="bar"',T('view_bar'),UI.tdiv!=='pie'?'on':'')+ib('tdiv','pie','data-v="pie"',T('view_pie'),UI.tdiv==='pie'?'on':'')+'<span class="sep"></span>'+ib('tdisg','col','',T('by_st'),UI.tdisg!==false?'on':'')+ib('tdist','seg','',T('with_st'),UI.tdist!==false?'on':'')+'</span></div>'+shOpts(UI.tdbg,UI.tdgl,'tdbg','tdgl')+'<img id="shimg" alt=""><div class="row"><button class="btn" data-act="tddl">'+I('dl',18)+' '+T('dl_img')+'</button><button class="btn pri" data-act="tdsend">'+I('share',18)+' '+T('send_img')+'</button></div>'};
+var _xv29=xAct;xAct=function(a,D2,b){if(a==='tdiv'&&D2.v){UI.tdiv=D2.v;modal(tdShareHtml());drawTd();return 1}return _xv29(a,D2,b)};
 /* my card = friend's card, shared view toggles, one top bar in Together mode */
 function mcls(){var o=fsx();return(o.st?'':' nost')+(o.tk?'':' notk')}
 function duoMine(){var dk=dayKey(),its=S.today.filter(function(x){return x.day===dk}),pc=todayPct(),o2=fsx(),n=streakN(),
