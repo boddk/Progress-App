@@ -110,6 +110,7 @@ setInterval(function(){if(UI.dm&&ME&&!document.hidden&&typeof loadComments==='fu
 /* ===== после загрузки всех модулей один раз перерисовать (иконки и обёртки уже готовы) ===== */
 function dnHead(n){return'<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="tddn">'+I(UI.dnc?'cd':'cu',16)+' '+T('td_done')+' · '+n+'</button></div>'}
 function zcList(it,dk){function c(x){return'<div class="card zc" data-dg="d" data-di="'+x.id+'" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+titem(x,dk)+'</div>'}var o=it.filter(function(x){return!tdn(x)}),d=it.filter(tdn);return o.map(c).join('')+(d.length?dnHead(d.length)+(UI.dnc?'':d.map(c).join('')):'')}
+(function(){var A={ru:{pv_try:'Попробовать Progress'},en:{pv_try:'Try Progress'},uk:{pv_try:'Спробувати Progress'}};for(var l in A)Object.assign(D[l],A[l])})();
 /* share dialogs: standard icon buttons instead of switches */
 function shOpts(bg,gl,kb,kg){return'<span class="pill" style="margin-left:auto">'+ib(kb,'theme','',T('sh_bg'),bg?'on':'')+ib(kg,'grid','',T('sh_gl'),gl?'on':'')+'</span>'}
 var _tsh21=tdShareHtml;tdShareHtml=function(){var tab=UI.tdtab||'f';if(tab==='f')return _tsh21();

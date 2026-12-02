@@ -45,7 +45,7 @@ function gbar(id,v){return'<div class="gb" data-g="'+id+'" style="--k:'+(v/100)+
 function barP(p){var n=p.stages.length;return p.seg&&n?segBar(p):(p.col&&n?colBar(p):gbar(p.id,ppct(p)))}
 function stgMode(){return PR.stg||(matchMedia('(min-width:700px)').matches?'cards':'list')}
 function progCard(p,ro){
- var pc=ppct(p),pie=!ro&&p.view==='pie',A=ids(p.id),n=p.stages.length,lg='';
+ var pc=ppct(p),pie=p.view==='pie',A=ids(p.id),n=p.stages.length,lg='';
  if(UI.leg&&n)lg='<div class="legend'+(pie?' col':'')+'">'+p.stages.map(legStage).join('')+'</div>';
  var h='<section class="card ov"><div class="pgh"><span><span class="bigpct" data-pc="'+p.id+'">'+pc+'%</span><div class="muted small ovl">'+T('ov_prog')+'</div></span>'+(ro?'':'<span class="pill">'+ib('pview',pie?'bar':'pie',A,T(pie?'view_bar':'view_pie'))+'<span class="sep"></span>'+(n>1?ib('pseg','seg',A,T('by_stages'),p.seg?'on':'')+(p.seg?'':ib('pcol','col',A,T('by_colors'),p.col?'on':''))+'<span class="sep"></span>':'')+ib('pleg','info',A,T('legend'),UI.leg?'on':'')+'</span>')+'</div>';
  h+=pie?'<div class="pieleg">'+pieEl(p,'',1)+lg+'</div>':barP(p)+lg;
@@ -60,7 +60,7 @@ function taskHtml(p,s,t,e,ro){
  if(!e)h+=chip(t.dl,tdone(t),a,!ro);
  if(t.m==='slider')h+='<span class="pct" data-pc="'+t.id+'">'+(t.v||0)+'%</span>';
  h+='</div>';
- if(t.m==='slider')h+=ro?bar(t.id,t.v||0):rng('tv',t.v,p.id,s.id,t.id);
+ if(t.m==='slider')h+=ro?rngRO(t.v||0):rng('tv',t.v,p.id,s.id,t.id);
  h+=noteBlock(t,a,ro);if(e)h+=eaBar(t,a,false);
  return h+'</div>'}
 function stageHtml(p,s,e,ro){
@@ -69,7 +69,7 @@ function stageHtml(p,s,e,ro){
  if(!nt&&s.m==='check')h+='<input type="checkbox" data-act="sdone" '+a+(s.d?' checked':'')+(ro?' disabled':'')+'>';
  h+=e?'<input class="fi sn" data-act="sname" '+a+' value="'+esc(s.name)+'">':'<button class="sn" data-act="open" '+a+'>'+esc(s.name)+'<span class="chv">'+I(s.open?'cu':'cd',14)+'</span></button>'+hidi(p,s.hid);
  h+=(e?'':chip(s.dl,pc>=100,a,!ro))+'<span class="pct" data-pc="'+s.id+'">'+pc+'%</span>'+(typeof cbtn==='function'?cbtn(p,s,ro):'')+(e?ib('open',s.open?'cu':'cd',a,''):'');
- h+='</div>'+((!nt&&s.m==='slider'&&!ro)?rng('sv',s.v,p.id,s.id):bar(s.id,pc));
+ h+='</div>'+((!nt&&s.m==='slider')?(ro?rngRO(s.v):rng('sv',s.v,p.id,s.id)):bar(s.id,pc));
  h+=noteBlock(s,a,ro);if(e)h+=eaBar(s,a,true);
  if(s.open){
   s.tasks.forEach(function(t){h+=taskHtml(p,s,t,e,ro)});
@@ -119,7 +119,7 @@ function projectView(p,ro){
  if(!ro){if(ad&&ad.k==='s')h+=arow('sadd',pid);else h+='<div class="fabs"><span class="pill">'+ib('edit','pen','',T('edit'),e?'on':'')+(p.stages.length?'<span class="sep"></span>'+ib('all',UI.all?'cd':'cu','',T(UI.all?'exp_all':'col_all')):'')+'</span><button class="fab" data-act="adds" '+A+' title="'+T('s_ph')+'">'+I('plus',26)+'</button></div>'}
  RF=null;return h}
 function archHtml(){var a=S.projects.filter(function(p){return p.arch});
- return '<h2 class="pt">'+T('archive')+'</h2>'+(a.length?a.map(function(p){var A=ids(p.id);return '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><div class="rt"><span class="nm" style="font-size:19px">'+esc(p.name)+'</span><span class="pct">'+ppct(p)+'%</span></div>'+bar('x',ppct(p))+'</div>'+ib('unarch','undo',A,T('unarch'))+ib('adel','trash',A,T('delete'))+'</div>'}).join(''):'<div class="empty">'+T('arch_empty')+'</div>')}
+ return '<h2 class="pt">'+T('archive')+'</h2>'+(a.length?a.map(function(p){var A=ids(p.id);return '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><div class="rt"><span class="nm" style="font-size:19px">'+esc(p.name)+'</span><span class="pct">'+ppct(p)+'%</span></div>'+barP(p)+'</div>'+ib('unarch','undo',A,T('unarch'))+ib('adel','trash',A,T('delete'))+'</div>'}).join(''):'<div class="empty">'+T('arch_empty')+'</div>')}
 var GR=[['','any','g_any'],['m','sunr','g_m'],['d','sun','g_d'],['e','suns','g_e'],['n','moon','g_n']];
 function rngT(id,v,act,attrs){return'<div class="rw"><input type="range" min="0" max="100" step="5" value="'+v+'" style="--p:'+v+'%" data-act="'+(act||'tdv')+'" data-id="'+id+'" '+(attrs||'')+'><div class="rt10"></div></div>'}
 function titem(it,dk,earl){

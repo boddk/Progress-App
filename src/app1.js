@@ -57,6 +57,7 @@ function chip(dl,done,a,own){
  var n=dd(dl),c=done?'':n<0?' ov':n<=3?' rd':n<=10?' yl':' gn';
  return own?'<button class="dchip'+c+'" data-act="dpick" '+a+' title="'+fmtD(dl)+'">'+dtxt(n)+'</button>':'<span class="dchip'+c+'" title="'+fmtD(dl)+'">'+dtxt(n)+'</span>'}
 function rng(act,v,p,s,k,cls){return '<div class="rw"><input type="range" min="0" max="100" step="5" value="'+(v||0)+'" style="--p:'+(v||0)+'%" data-act="'+act+'" '+ids(p,s,k)+(cls?' class="'+cls+'"':'')+'><div class="rt10"></div></div>'}
+function rngRO(v){return'<div class="rw ro"><input type="range" min="0" max="100" step="5" value="'+(v||0)+'" style="--p:'+(v||0)+'%" disabled tabindex="-1"><div class="rt10"></div></div>'}
 function bar(id,v,big){return '<div class="bar'+(big?' big':'')+'"><i data-b="'+id+'" style="width:'+v+'%"></i></div>'}
 function logE(x){S.log.push({t:Date.now(),x:x});if(S.log.length>300)S.log.shift()}
 function snap(k,a){US.push({s:JSON.stringify(S),k:k||'h_edit',a:a||[],t:Date.now()});if(US.length>80)US.shift();RS=[]}
