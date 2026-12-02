@@ -510,7 +510,7 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 <aside id="side"></aside>
 <div id="rsz" title="⟷"></div>
 <main>
-<div id="mtop"><button class="icon hide" data-act="qtog" id="mq"></button><div class="qw"><span id="qi2"></span><input id="q2" autocomplete="off"><button class="icon" data-act="qtog" id="mqx"></button></div><span class="sp hide"></span><span class="hide" id="mact"></span></div>
+<div id="mtop"><button class="icon hide" data-act="qtog" id="mq"></button><div class="qw"><span id="qi2"></span><input id="q2" autocomplete="off"><button class="icon" data-act="qtog" id="mqx"></button></div><span class="sp hide"></span><span class="hide" id="mact"></span><button class="icon hide" data-act="mtx" id="mtg"></button></div>
 <div id="app"></div>
 </main>
 </div>
@@ -713,6 +713,10 @@ html:not(.kb) .fabs,html:not(.kb) .cmp.tdc{transform:none!important}
 #vrec .vsp{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);border-top-color:var(--ac);animation:vspin .8s linear infinite}
 @keyframes vspin{to{transform:rotate(360deg)}}
 </style>
+<style>@media(max-width:899px){.sbar{margin:0 calc(50% - 50vw) 14px!important;width:100vw;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+#mtg{display:none}
+@media(max-width:899px){#mtop{width:max-content;max-width:100%;margin-left:auto;margin-right:0;padding:4px;border-radius:99px}#mtop.qo{width:auto;margin-left:0;border-radius:24px;padding:6px 8px}#mtg{display:inline-flex}#mtop:not(.mtx):not(.qo)>:not(#mtg){display:none!important}#mtop.mtx #mact{animation:mtin .22s ease-out}}
+@keyframes mtin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2940,6 +2944,7 @@ P.listr='<path d="M5 7h14M5 12h14M8 17h8"/>';
 (function(){var A={ru:{hub_in:'Войти или создать аккаунт',h_srch:'Поиск',h_dyn:'Как менялся прогресс по дням: зелёные дни — движение вперёд, провалы — откаты и пропуски.'},en:{hub_in:'Sign in or create an account',h_srch:'Search',h_dyn:'How progress changed day by day.'},uk:{hub_in:'Увійти або створити акаунт',h_srch:'Пошук',h_dyn:'Як змінювався прогрес по днях.'}};for(var l in A)Object.assign(D[l],A[l])})();
 var _sh41=setHtml;setHtml=function(){var h=_sh41.apply(this,arguments);if(UI.hs)return h;
  var t=document.createElement('div');t.innerHTML=h;var kids=[].slice.call(t.children),grps=kids.filter(function(e){return e.classList.contains('sgrp')});if(!grps.length)return h;
+ try{var lg=t.querySelector('[data-act="lang"]'),ls=lg&&lg.closest('.sub'),g3=grps[grps.length-1];if(ls&&g3&&ls.parentNode!==g3){g3.insertBefore(ls,g3.children[1]||null)}}catch(e){}
  var pt=kids.find(function(e){return e.classList.contains('pt')}),others=kids.filter(function(e){return e!==pt&&!e.classList.contains('sgrp')});
  if(UI.sgp!=null&&grps[UI.sgp]){var g=grps[UI.sgp],tt=g.querySelector('.sgh'),ttl=tt?tt.textContent:'';var subs=[].slice.call(g.children).filter(function(e){return e.classList.contains('sub')});return'<div class="top sbar">'+ib('sgback','back','',T('settings'))+'<b>'+esc(ttl)+'</b><span style="width:44px"></span></div>'+subs.map(function(e){if(e.classList.contains('mt'))return'<div class="hubn">'+e.innerHTML+'</div>';var k=[].slice.call(e.children);if(k.length<7)return'<div class="card">'+e.innerHTML+'</div>';var ch=[],cu=null,kd='',nc=0;k.forEach(function(x){var t=x.classList.contains('prev')?'p':x.classList.contains('setcol')?'c':x.classList.contains('setrow')?'r':'h';if(!cu||t!==kd||t==='p'||(t==='c'&&nc>=2)){cu=[];ch.push(cu);kd=t;nc=0}if(t==='c')nc++;cu.push(x.outerHTML)});return ch.map(function(c,i){return c.length===1&&(c[0].indexOf('class="prev')>-1||c[0].indexOf('<h2')===0)?(c[0].indexOf('<h2')===0?c[0].replace('<h2','<h2 class="hubh"'):c[0]):'<div class="card">'+c.join('')+'</div>'}).join('')}).join('')}
  var u=PR.user,row=function(act,attr,ic,title,sub){return'<div class="hubr" data-act="'+act+'" '+attr+'><span class="hubi">'+ic+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+esc(title)+'</b>'+(sub?'<span class="muted small" style="display:block">'+esc(sub)+'</span>':'')+'</span>'+I('cr',18)+'</div>'};
@@ -2985,10 +2990,10 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.7',BLD=24,REV=12,VDT='2026-12-03';
+var VER='1.7',BLD=24,REV=13,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: в настройках «Бета-тест» — патчи раньше всех, иначе только готовые версии','Новое: при перетаскивании экран сам прокручивается за задачей, а место вставки подсвечено','Новое: кнопка «Назад» вверху слева — возвращает на прошлый экран','Исправлено: уведомление о времени задачи ведёт в «Сегодня» и подсвечивает её','Новое: напоминание о времени задачи приходит на телефон, даже если приложение открыто на компьютере','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
+{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: в настройках «Бета-тест» — патчи раньше всех, иначе только готовые версии','Новое: при перетаскивании экран сам прокручивается за задачей, а место вставки подсвечено','Исправлено: язык перенесён в «Аккаунт и помощь»; верхняя плашка в настройках на всю ширину','Новое: верхнее меню — маленькая кнопка, раскрывается влево','Новое: кнопка «Назад» вверху слева — возвращает на прошлый экран','Исправлено: уведомление о времени задачи ведёт в «Сегодня» и подсвечивает её','Новое: напоминание о времени задачи приходит на телефон, даже если приложение открыто на компьютере','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
 {v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения, список «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡','Новое: новичку сразу предлагают создать аккаунт','Новое: уведомления появляются внутри приложения','Исправлено: верхнее меню не перекрывает содержимое']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
@@ -3052,4 +3057,8 @@ var _xbk=xAct;xAct=function(a,D2,b){
  var r=_xbk.apply(this,arguments);if(r)bkNote(s0,top);else setTimeout(function(){bkNote(s0,top)},0);return r};
 var _nbk=nfNav;nfNav=function(g){var s0=bkSnap();var r=_nbk.apply(this,arguments);bkNote(s0,false);return r};
 var _rbk=render;render=function(){var r=_rbk.apply(this,arguments);try{bkChip()}catch(e){}return r};
+
+function mtgIc(){var g=$('mtg'),m=$('mtop');if(g&&m)g.innerHTML=I(m.classList.contains('mtx')?'cr':'more',22)}
+var _xmt=xAct;xAct=function(a,D2,b){if(a==='mtx'){var m=$('mtop');m.classList.toggle('mtx');mtgIc();return 1}return _xmt.apply(this,arguments)};
+var _rmt=render;render=function(){var r=_rmt.apply(this,arguments);try{mtgIc()}catch(e){}return r};
 </script></body></html>

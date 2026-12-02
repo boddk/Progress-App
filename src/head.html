@@ -510,7 +510,7 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 <aside id="side"></aside>
 <div id="rsz" title="⟷"></div>
 <main>
-<div id="mtop"><button class="icon hide" data-act="qtog" id="mq"></button><div class="qw"><span id="qi2"></span><input id="q2" autocomplete="off"><button class="icon" data-act="qtog" id="mqx"></button></div><span class="sp hide"></span><span class="hide" id="mact"></span></div>
+<div id="mtop"><button class="icon hide" data-act="qtog" id="mq"></button><div class="qw"><span id="qi2"></span><input id="q2" autocomplete="off"><button class="icon" data-act="qtog" id="mqx"></button></div><span class="sp hide"></span><span class="hide" id="mact"></span><button class="icon hide" data-act="mtx" id="mtg"></button></div>
 <div id="app"></div>
 </main>
 </div>
@@ -713,3 +713,7 @@ html:not(.kb) .fabs,html:not(.kb) .cmp.tdc{transform:none!important}
 #vrec .vsp{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);border-top-color:var(--ac);animation:vspin .8s linear infinite}
 @keyframes vspin{to{transform:rotate(360deg)}}
 </style>
+<style>@media(max-width:899px){.sbar{margin:0 calc(50% - 50vw) 14px!important;width:100vw;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+#mtg{display:none}
+@media(max-width:899px){#mtop{width:max-content;max-width:100%;margin-left:auto;margin-right:0;padding:4px;border-radius:99px}#mtop.qo{width:auto;margin-left:0;border-radius:24px;padding:6px 8px}#mtg{display:inline-flex}#mtop:not(.mtx):not(.qo)>:not(#mtg){display:none!important}#mtop.mtx #mact{animation:mtin .22s ease-out}}
+@keyframes mtin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}</style>

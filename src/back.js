@@ -13,3 +13,7 @@ var _xbk=xAct;xAct=function(a,D2,b){
  var r=_xbk.apply(this,arguments);if(r)bkNote(s0,top);else setTimeout(function(){bkNote(s0,top)},0);return r};
 var _nbk=nfNav;nfNav=function(g){var s0=bkSnap();var r=_nbk.apply(this,arguments);bkNote(s0,false);return r};
 var _rbk=render;render=function(){var r=_rbk.apply(this,arguments);try{bkChip()}catch(e){}return r};
+
+function mtgIc(){var g=$('mtg'),m=$('mtop');if(g&&m)g.innerHTML=I(m.classList.contains('mtx')?'cr':'more',22)}
+var _xmt=xAct;xAct=function(a,D2,b){if(a==='mtx'){var m=$('mtop');m.classList.toggle('mtx');mtgIc();return 1}return _xmt.apply(this,arguments)};
+var _rmt=render;render=function(){var r=_rmt.apply(this,arguments);try{mtgIc()}catch(e){}return r};
