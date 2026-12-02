@@ -32,7 +32,7 @@ var _rd2=render;render=function(){if(PR.dev)try{devInject()}catch(e){}return _rd
 function devOff(){PR.dev=0;if(PR.user&&PR.user.dev)PR.user=null;S.projects=S.projects.filter(function(p){return!p.dev});FU=FU.filter(function(u){return!u.dev});delete FDm.dev1;delete FDm.dev2;delete FTd.dev1;delete FTd.dev2;save();sp();render()}
 var _xdv=xAct;xAct=function(a,D2,b){
  if(a==='devtog'){if(PR.dev){devOff()}else{modal('<h2 style="margin:0 30px 10px 0">'+T('dev_t')+'</h2><input id="dvp" type="password" inputmode="numeric" class="fi" style="width:100%" placeholder="'+T('dev_pw')+'" autocomplete="off"><div class="row"><button class="btn pri" data-act="devok">'+T('dev_ok')+'</button></div>');setTimeout(function(){var x=$('dvp');if(x)x.focus()},60)}return 1}
- if(a==='devok'){var v=($('dvp')||{}).value;if(v==='2410'){closeM();(async function(){try{if(ME&&typeof logout==='function')await logout()}catch(e){}ME=null;PR.dev=1;PR.user={id:'dev0',un:'developer',name:'Разработчик',dev:1};PR.prof=PR.prof||{};PR.prof.name='Разработчик';sp();devOwn();render()})()}else toast(T('dev_bad'));return 1}
+ if(a==='devok'){var v=($('dvp')||{}).value;if(v==='2410'){closeM();PR.dev=1;if(!PR.user){PR.user={id:'dev0',un:'developer',name:'Разработчик',dev:1};PR.prof=PR.prof||{};PR.prof.name='Разработчик'}sp();devOwn();render()}else toast(T('dev_bad'));return 1}
  return _xdv(a,D2,b)};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='dvp')xAct('devok',{})});
 var _sh6=setHtml;setHtml=function(){var h=_sh6(),c='<div class="card"><div class="setrow"><span style="flex:1">'+T('dev_t')+'<div class="muted small">'+T('dev_d')+'</div></span>'+swx('devtog',!!PR.dev)+'</div></div>',i=h.lastIndexOf('</div>');return h+c};
