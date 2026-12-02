@@ -17,7 +17,7 @@ var FR=!PR.mode&&!PR.pal&&!PR.acc;if(FR){PR.mode='auto';PR.pal='pure';PR.acc='#0
 if(!PR.v7){PR.font='geo';PR.v7=1;sp0()}
 if(!PR.v6){PR.font='sans';if(PR.acc==='#4d4d52')PR.acc=ACC[0];PR.v6=1;sp0()}
 function sp0(){try{localStorage.setItem('prog_prefs',JSON.stringify(PR))}catch(e){}}
-function sp(){LS('prog_prefs',JSON.stringify(PR))}
+function sp(){if(/^#v=/.test(location.hash))return;LS('prog_prefs',JSON.stringify(PR))}
 function $(i){return document.getElementById(i)}
 function T(k){if(k==='name')return 'Progress';var s=(D[PR.lang]||D.en)[k];if(s===undefined)s=D.en[k]||k;for(var i=1;i<arguments.length;i++)s=s.replace('{'+(i-1)+'}',arguments[i]);return s}
 function uid(){return Math.random().toString(36).slice(2,8)}
