@@ -8,18 +8,18 @@ function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
 function tmChip(it){if(!it.at)return'';return'<span class="tmc">'+I('clock',13)+' '+it.at+(it.to?'–'+it.to:'')+'</span>'}
 function tmEdit(it,A){return'<div class="acts tmr" style="margin:2px 0 4px 34px;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+I('clock',16)+'<input type="time" class="fi tmi" data-act="tdat" '+A+' value="'+(it.at||'')+'"><span class="muted small">'+T('tm_to')+'</span><input type="time" class="fi tmi" data-act="tdto" '+A+' value="'+(it.to||'')+'">'+(it.at?ib('tdtx','x',A,T('tm_clr')):'')+'</div>'}
 function dur(m){m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+T('tm_h')+(m%60?' '+m%60+T('tm_min'):''):m+T('tm_min')}
-function tmList(){var dk=dayKey();return S.today.filter(function(x){return x.day===dk&&x.at}).sort(function(a,b){return m2(a.at)-m2(b.at)})}
+function tmList(dk){dk=dk||dayKey();return S.today.filter(function(x){return x.day===dk&&x.at}).sort(function(a,b){return m2(a.at)-m2(b.at)})}
 function nowNext(){var l=tmList().filter(function(x){return tpr(x)<100}),n=nowM(),cur=l.filter(function(x){return m2(x.at)<=n&&tEnd(x)>n}),nx=l.filter(function(x){return m2(x.at)>n})[0];if(!cur.length&&!nx)return'';
  var h='<div class="card nn" style="padding:14px 18px">';
  cur.forEach(function(x){h+='<div class="vrw"><span class="nl">'+T('tm_now')+'</span><b>'+esc(x.name)+'</b><span class="muted">'+T('tm_to')+' '+mh(tEnd(x))+' · '+dur(tEnd(x)-n)+'</span></div>'});
  if(nx)h+='<div class="vrw"><span class="nl dim">'+T('tm_next')+'</span><b>'+esc(nx.name)+'</b><span class="muted">'+nx.at+' · '+T('tm_in')+' '+dur(m2(nx.at)-n)+'</span></div>';
  return h+'</div>'}
-function tlHtml(){var l=tmList();if(!l.length)return'<div class="card muted small">'+I('clock',16)+' '+T('tm_clr').replace(T('tm_clr'),T('tm_set'))+'…</div>';
- var n=nowM(),a=Math.max(0,Math.floor(Math.min(m2(l[0].at),n)/60)-1),b=Math.min(24,Math.max(a+4,Math.ceil(Math.max.apply(0,l.map(tEnd).concat(n))/60)+1)),HP=52,h='<div class="card hrc" style="padding:14px 14px 14px 14px"><div class="hrw" style="height:'+((b-a)*HP)+'px">',i;
+function tlHtml(dk){var l=tmList(dk),isT=!dk||dk===dayKey();if(!l.length&&dk)return'';if(!l.length)return'<div class="card muted small">'+I('clock',16)+' '+T('tm_clr').replace(T('tm_clr'),T('tm_set'))+'…</div>';
+ var n=isT?nowM():-1,a=Math.max(0,Math.floor((isT?Math.min(m2(l[0].at),n):m2(l[0].at))/60)-1),b=Math.min(24,Math.max(a+4,Math.ceil(Math.max.apply(0,l.map(tEnd).concat(isT?[n]:[]))/60)+1)),HP=52,h='<div class="card hrc" style="padding:14px 14px 14px 14px"><div class="hrw" style="height:'+((b-a)*HP)+'px">',i;
  for(i=a;i<=b;i++)h+='<div class="hrh" style="top:'+((i-a)*HP)+'px"><span>'+p2(i)+':00</span></div>';
  var cols=[];l.forEach(function(x,k){var s=m2(x.at),e=tEnd(x),c=0;while(cols[c]&&cols[c]>s)c++;cols[c]=e;x._c=c});var mc=Math.max.apply(0,l.map(function(x){return x._c}))+1;
  l.forEach(function(x,k){var s=m2(x.at),e=tEnd(x),d=tpr(x)>=100;h+='<div class="hrb'+(d?' dn':'')+((e-s)/60*HP<46?' sm':'')+'" style="top:'+((s/60-a)*HP)+'px;height:'+Math.max(26,(e-s)/60*HP-3)+'px;left:calc(50px + (100% - 50px)*'+(x._c/mc)+');width:calc((100% - 50px)/'+mc+' - 4px);--c:'+COL[k%8]+'"><em>'+esc(x.name)+'</em><span>'+x.at+'–'+mh(e)+'</span></div>'});
- if(n/60>=a&&n/60<=b)h+='<div class="hrn" style="top:'+((n/60-a)*HP)+'px"><i></i></div>';
+ if(isT&&n/60>=a&&n/60<=b)h+='<div class="hrn" style="top:'+((n/60-a)*HP)+'px"><i></i></div>';
  return h+'</div></div>'}
 /* wrap todayHtml: strip + timeline after the progress card */
 var _th=todayHtml;todayHtml=function(){var h=_th(),i=h.indexOf('<div class="card"><div class="pgh">'),ins=nowNext()+(UI.tl?tlHtml():'');if(!ins)return h;var c=['<div class="card"><div class="pgh">','<div class="cmp">','<div class="empty">','<div class="grp"'].map(function(m){return h.indexOf(m)}).filter(function(x){return x>=0}),t=c.length?Math.min.apply(0,c):h.length;return h.slice(0,t)+ins+h.slice(t)};
