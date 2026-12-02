@@ -638,6 +638,14 @@ svg.spk{touch-action:pan-y;cursor:crosshair}
 #bellfix .ibx>.icon{width:40px;height:40px}
 }
 </style>
+<style>
+.hubr{display:flex;align-items:center;gap:12px;padding:10px 4px;min-height:54px;cursor:pointer}.hubr+.hubr{border-top:1px solid var(--bd)}.hubi{width:34px;display:inline-flex;justify-content:center;flex:none}.hubr .av{flex:none}
+@media(max-width:899px){
+body{--mto:calc(env(safe-area-inset-top,0px) + 72px)}body.mth{--mto:env(safe-area-inset-top,0px)}
+.prev,.fsb,.stoc,.duotop,.stk{top:calc(var(--mto) + 4px)!important;transition:top .25s ease}
+.seg>button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:min(15px,3.4vw)}
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -1060,7 +1068,7 @@ function render(){
  applyTheme();
  if(cur&&!S.projects.some(function(p){return p.id===cur&&!p.arch}))cur=null;
  $('sbt').innerHTML=I('side');$('mact').innerHTML=mact();$('mq').innerHTML=I('search');$('mqx').innerHTML=I('x');$('qi2').innerHTML=I('search',18);$('q2').placeholder=T('search_ph');
- $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(x[0]==='friends'&&sec==='me');return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],22)+'</button>'}).join('');
+ $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(sec==='me'&&(x[0]==='friends'||(x[0]==='set'&&!NAVM.some(function(y){return y[0]==='friends'}))));return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],22)+'</button>'}).join('');
  renderSide();renderApp();
  document.querySelectorAll('[data-act=undo]').forEach(function(b){if(b.id!=='sundo')b.disabled=!US.length});document.querySelectorAll('[data-act=redo]').forEach(function(b){b.disabled=!RS.length})}
 function fitTA(){document.querySelectorAll('textarea').forEach(function(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,t.classList.contains('ain')?180:99999)+'px'})}
@@ -2704,7 +2712,7 @@ P.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c
 function idList(){S.ideas=Array.isArray(S.ideas)?S.ideas:[];return S.ideas}
 function idById(i){return idList().find(function(y){return y.id===i})}
 function idTab(){var on=!!PR.dev,i=SECS.findIndex(function(x){return x[0]==='ideas'});if(on&&i<0){SECS.splice(SECS.length-1,0,['ideas','bulb','ideas'])}else if(!on&&i>-1){SECS.splice(i,1)}
- var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=[g('friends'),g('cal'),g('today'),g('proj')].concat(on?[g('ideas')]:[],[g('set')]);if(!on&&sec==='ideas')sec='today'}
+ var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=[on?g('ideas'):g('friends'),g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']];if(!on&&sec==='ideas')sec='today'}
 var _rd33=render;render=function(){idTab();return _rd33.apply(this,arguments)};
 function idToday(id){var dk=dayKey();return S.today.find(function(x){return x.idea===id&&x.day===dk})}
 function idDate(t){return new Date(t).toLocaleDateString(PR.lang==='en'?'en-GB':PR.lang==='uk'?'uk-UA':'ru-RU',{day:'numeric',month:'short'})}
@@ -2808,11 +2816,29 @@ var _sk38=spark;spark=function(a,w,h,c){var s=_sk38.apply(this,arguments);var d=
  if(d[i]){try{ds=new Date(String(d[i]).slice(0,10)+'T12:00:00').toLocaleDateString(PR.lang==='en'?'en-GB':PR.lang==='uk'?'uk-UA':'ru-RU',{day:'numeric',month:'short'})+' · '}catch(x){ds=''}}
  if(!tip){tip=document.createElement('div');tip.id='spt';document.body.appendChild(tip)}tip.textContent=ds+v[i]+'%';tip.style.display='block';var x=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX+12));tip.style.left=x+'px';tip.style.top=Math.max(8,e.clientY-40)+'px'}
  document.addEventListener('pointermove',f);document.addEventListener('pointerdown',f);document.addEventListener('pointerup',function(e){if(e.pointerType==='touch'&&tip)setTimeout(function(){tip.style.display='none'},900)})})();
+/* ---- settings hub (account on top, groups as pages with a back button) ---- */
+P.listr='<path d="M5 7h14M5 12h14M10 17h9"/>';
+(function(){var A={ru:{hub_in:'Войти или создать аккаунт'},en:{hub_in:'Sign in or create an account'},uk:{hub_in:'Увійти або створити акаунт'}};for(var l in A)Object.assign(D[l],A[l])})();
+var _sh41=setHtml;setHtml=function(){var h=_sh41.apply(this,arguments);if(UI.hs)return h;
+ var t=document.createElement('div');t.innerHTML=h;var kids=[].slice.call(t.children),grps=kids.filter(function(e){return e.classList.contains('sgrp')});if(!grps.length)return h;
+ var pt=kids.find(function(e){return e.classList.contains('pt')}),others=kids.filter(function(e){return e!==pt&&!e.classList.contains('sgrp')});
+ if(UI.sgp!=null&&grps[UI.sgp]){var g=grps[UI.sgp],tt=g.querySelector('.sgh'),ttl=tt?tt.textContent:'';if(tt)tt.remove();return'<div class="top">'+ib('sgback','back','',T('back'))+'<span class="sp"></span></div><h2 class="pt">'+esc(ttl)+'</h2>'+g.outerHTML}
+ var u=PR.user,row=function(act,attr,ic,title,sub){return'<div class="hubr" data-act="'+act+'" '+attr+'><span class="hubi">'+ic+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+esc(title)+'</b>'+(sub?'<span class="muted small" style="display:block">'+esc(sub)+'</span>':'')+'</span>'+I('cr',18)+'</div>'};
+ var out=pt?pt.outerHTML:'<h2 class="pt">'+T('settings')+'</h2>';
+ out+='<div class="card">'+row('sec','data-v="me"',meAv(1),u?myName():T('hub_in'),u?'@'+(u.un||''):'')+(u?row('sec','data-v="friends"',I('users',22),T('friends'),''):'')+'</div>';
+ var ic=['theme','bell','dl','info'];
+ out+='<div class="card">'+grps.map(function(e,i){var tt=e.querySelector('.sgh');return row('sgo','data-i="'+i+'"',I(ic[i]||'gear',22),tt?tt.textContent:'','')}).join('')+'</div>';
+ return out+others.map(function(e){return e.outerHTML}).join('')};
+var _ss41=setSec;setSec=function(){UI.sgp=null;return _ss41.apply(this,arguments)};
+var _xv41=xAct;xAct=function(a,D2,b){
+ if(a==='sgo'){UI.sgp=+D2.i;render();scrollTo(0,0);return 1}
+ if(a==='sgback'){UI.sgp=null;render();scrollTo(0,0);return 1}
+ return _xv41.apply(this,arguments)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.6',BLD=23,REV=8,VDT='2026-12-02';
+var VER='1.6',BLD=23,REV=9,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
+{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: настройки как в ChatGPT: сверху аккаунт и друзья, ниже разделы по страницам с кнопкой «Назад»; в нижнем меню пять вкладок','Исправлено: закреплённые блоки не прячутся под верхним меню, тексты в плитках градиента помещаются','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
 {v:'1.4',b:21,d:'2026-12-02',s:'работа без интернета, крупный колокольчик',i:['Первый запуск: иконки в верхней панели «Сегодня» появляются сразу; на стартовой плашке маленькая строка «Режим разработчика» с полем пароля','В режиме разработчика (в разделе «Аккаунт и помощь») есть кнопка «Сбросить как нового»: очищает данные устройства и открывает приложение как впервые','Чат: новые сообщения появляются сразу, даже пока набираешь ответ; свои сообщения в светлой теме не сливаются с фоном','Нижнее меню теперь выше всех панелей; по умолчанию тема «Авто»','Правка задачи в «Сегодня»: кнопка времени теперь в одной строке с иконками, лишних пустых мест нет; плитка «Українська» больше не вылезает','На стартовой плашке есть кнопка входа в режим разработчика (в песочнице без пароля)','Колокольчик на телефоне крупнее, между кнопками больше места','Нажатие на «Progress» вверху ведёт в [[Сегодня|sec:today]]','Работа без интернета: приложение открывается из сохранённой копии даже при плохой связи, изменения сохраняются на устройстве и отправляются, когда сеть вернётся','«Что нового»: сверху описан только текущий патч, а все версии свёрнуты строками; по стрелке раскрываются со всеми своими патчами']},
