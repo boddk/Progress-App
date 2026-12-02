@@ -2895,14 +2895,12 @@ var _xv37=xAct;xAct=function(a,D2,b){
  if(a==='vcgo'){closeM();setSec('me');return 1}
  return _xv37.apply(this,arguments)};
 
-async function vcUsage(){
- modal('<h2>'+T('vc_use')+'</h2><div id="vcu" class="muted" style="margin:14px 0">…</div>');
- try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}}),d=o.data;if(!d||d.left==null)throw 0;VQ=d;
-  var el=document.getElementById('vcu');if(!el)return;
-  var big=function(t){return'<div style="font-size:38px;font-weight:600;color:var(--tx);line-height:1.1">'+t+'</div>'};
-  el.innerHTML=d.owner?'<div class="small">'+T('vc_us3')+'</div>'+big(vcFmt(d.key_left))+'<div class="small" style="margin-top:6px">'+T('vc_us4')+'</div>':'<div class="small">'+T('vc_us1')+'</div>'+big(vcFmt(d.left))+'<div class="small" style="margin-top:6px">'+T('vc_us2',vcFmt(d.per))+'</div>'}
- catch(e){var el2=document.getElementById('vcu');if(el2)el2.textContent=T('vc_err')}}
-var _xu37=xAct;xAct=function(a,D2,b){if(a==='vcuse'){if(!ME||!sb){vcLogin();return 1}vcUsage();return 1}return _xu37.apply(this,arguments)};
+(function(){var A={ru:{vc_sp:'Потрачено',vc_of:'из',vc_mn:'мин',vc_key:'Голос · ключ нейросети',vc_rs:'Обновится в полночь по Москве'},en:{vc_sp:'Used',vc_of:'of',vc_mn:'min',vc_key:'Voice · AI key',vc_rs:'Resets at midnight Moscow time'},uk:{vc_sp:'Витрачено',vc_of:'з',vc_mn:'хв',vc_key:'Голос · ключ нейромережі',vc_rs:'Оновиться опівночі за Москвою'}};for(var l in A)Object.assign(D[l],A[l])})();
+var VQT=0;
+function vcCardIn(){var q=VQ,tot=q?(q.owner?q.key_total:q.per):0,lf=q?(q.owner?q.key_left:q.left):0,us=Math.max(0,tot-lf),pc=tot?Math.min(100,Math.round(us/tot*100)):0,m=function(x){return Math.round(x/60)};
+ return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="display:flex">'+I('mic',22)+'</span><b style="font-weight:500;flex:1">'+(q&&q.owner?T('vc_key'):T('vc_use'))+'</b><span class="muted small">'+(q?T('vc_sp')+' '+m(us)+' '+T('vc_of')+' '+m(tot)+' '+T('vc_mn'):'')+'</span></div><div style="height:8px;border-radius:8px;background:rgba(128,128,128,.28);overflow:hidden"><div style="height:100%;width:'+pc+'%;background:var(--ac);border-radius:8px"></div></div><div class="muted small" style="margin-top:9px">'+(q?T('vc_left',vcFmt(lf))+' · ':'')+T('vc_rs')+'</div>'}
+function vcCard(){if(!ME||!sb)return'';if(Date.now()-VQT>20000){VQT=Date.now();sb.functions.invoke('voice-ai',{body:{quota:1}}).then(function(o){var d=o.data;if(d&&d.left!=null){VQ=d;var e=document.getElementById('vcc');if(e)e.innerHTML=vcCardIn()}}).catch(function(){})}
+ return'<div class="card" id="vcc" style="padding:16px 18px">'+vcCardIn()+'</div>'}
 /* ---- patch 8: focus keeper, back chip, in-app banners, chart tooltip ---- */
 var NB=null,nbT=0;
 var _rd38=render;render=function(){var a=document.activeElement,key=null,sel='';if(a&&a.tagName==='TEXTAREA'&&a.classList&&a.classList.contains('ain')){key=a.dataset.act;sel='.ain[data-act="'+key+'"]';['p','s','id'].forEach(function(k){if(a.dataset[k])sel+='[data-'+k+'="'+a.dataset[k]+'"]'})}
@@ -2942,7 +2940,7 @@ var _sh41=setHtml;setHtml=function(){var h=_sh41.apply(this,arguments);if(UI.hs)
  var nU=0;try{nU=nfUnread()}catch(e){}var cU=0;try{cU=chUn()}catch(e){}var bd=function(n){return n?'<i class="bdg2">'+(n>9?'9+':n)+'</i>':''};
  if(!wide())out+='<div class="card">'+(u?row('sec','data-v="friends"',I('users',22),T('friends'),'')+row('hchat','',I('chat',22),T('ch_t'),'')+bd(0):'')+row('inbox','',I('bell',22),T('inbox'),'').replace('</span>'+I('cr',18)+'</div>',bd(nU)+'</span>'+I('cr',18)+'</div>')+row('hsrch','',I('search',22),T('h_srch'),'')+row('dndq','',I('bellz',22),T('dnd_t'),'').replace('</span>'+I('cr',18)+'</div>','</span><span class="sw'+(PR.dndm?' on':'')+'"></span></div>')+'</div>';
  var ic=['theme','bell','dl','info'];
- out+='<div class="card">'+row('vcuse','',I('mic',22),T('vc_use'),'')+'</div>';
+ out+=vcCard();
  out+='<div class="card">'+grps.map(function(e,i){var tt=e.querySelector('.sgh');return row('sgo','data-i="'+i+'"',I(ic[i]||'gear',22),tt?tt.textContent:'','')}).join('')+'</div>';
  return out+others.map(function(e){return e.outerHTML}).join('')};
 var _ss41=setSec;setSec=function(v){if(v==='set'&&(sec==='set'||sec==='me'||sec==='friends'))UI.sgp=null;return _ss41.apply(this,arguments)};
@@ -2979,10 +2977,10 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.7',BLD=24,REV=6,VDT='2026-12-03';
+var VER='1.7',BLD=24,REV=7,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках раздел «Голос» — сколько минут осталось','Исправлено: лимит голоса считается в минутах','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
+{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
 {v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения, список «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡','Новое: новичку сразу предлагают создать аккаунт','Новое: уведомления появляются внутри приложения','Исправлено: верхнее меню не перекрывает содержимое']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 

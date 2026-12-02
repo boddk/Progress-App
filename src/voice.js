@@ -59,11 +59,9 @@ var _xv37=xAct;xAct=function(a,D2,b){
  if(a==='vcgo'){closeM();setSec('me');return 1}
  return _xv37.apply(this,arguments)};
 
-async function vcUsage(){
- modal('<h2>'+T('vc_use')+'</h2><div id="vcu" class="muted" style="margin:14px 0">…</div>');
- try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}}),d=o.data;if(!d||d.left==null)throw 0;VQ=d;
-  var el=document.getElementById('vcu');if(!el)return;
-  var big=function(t){return'<div style="font-size:38px;font-weight:600;color:var(--tx);line-height:1.1">'+t+'</div>'};
-  el.innerHTML=d.owner?'<div class="small">'+T('vc_us3')+'</div>'+big(vcFmt(d.key_left))+'<div class="small" style="margin-top:6px">'+T('vc_us4')+'</div>':'<div class="small">'+T('vc_us1')+'</div>'+big(vcFmt(d.left))+'<div class="small" style="margin-top:6px">'+T('vc_us2',vcFmt(d.per))+'</div>'}
- catch(e){var el2=document.getElementById('vcu');if(el2)el2.textContent=T('vc_err')}}
-var _xu37=xAct;xAct=function(a,D2,b){if(a==='vcuse'){if(!ME||!sb){vcLogin();return 1}vcUsage();return 1}return _xu37.apply(this,arguments)};
+(function(){var A={ru:{vc_sp:'Потрачено',vc_of:'из',vc_mn:'мин',vc_key:'Голос · ключ нейросети',vc_rs:'Обновится в полночь по Москве'},en:{vc_sp:'Used',vc_of:'of',vc_mn:'min',vc_key:'Voice · AI key',vc_rs:'Resets at midnight Moscow time'},uk:{vc_sp:'Витрачено',vc_of:'з',vc_mn:'хв',vc_key:'Голос · ключ нейромережі',vc_rs:'Оновиться опівночі за Москвою'}};for(var l in A)Object.assign(D[l],A[l])})();
+var VQT=0;
+function vcCardIn(){var q=VQ,tot=q?(q.owner?q.key_total:q.per):0,lf=q?(q.owner?q.key_left:q.left):0,us=Math.max(0,tot-lf),pc=tot?Math.min(100,Math.round(us/tot*100)):0,m=function(x){return Math.round(x/60)};
+ return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="display:flex">'+I('mic',22)+'</span><b style="font-weight:500;flex:1">'+(q&&q.owner?T('vc_key'):T('vc_use'))+'</b><span class="muted small">'+(q?T('vc_sp')+' '+m(us)+' '+T('vc_of')+' '+m(tot)+' '+T('vc_mn'):'')+'</span></div><div style="height:8px;border-radius:8px;background:rgba(128,128,128,.28);overflow:hidden"><div style="height:100%;width:'+pc+'%;background:var(--ac);border-radius:8px"></div></div><div class="muted small" style="margin-top:9px">'+(q?T('vc_left',vcFmt(lf))+' · ':'')+T('vc_rs')+'</div>'}
+function vcCard(){if(!ME||!sb)return'';if(Date.now()-VQT>20000){VQT=Date.now();sb.functions.invoke('voice-ai',{body:{quota:1}}).then(function(o){var d=o.data;if(d&&d.left!=null){VQ=d;var e=document.getElementById('vcc');if(e)e.innerHTML=vcCardIn()}}).catch(function(){})}
+ return'<div class="card" id="vcc" style="padding:16px 18px">'+vcCardIn()+'</div>'}
