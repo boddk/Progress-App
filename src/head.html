@@ -736,3 +736,14 @@ textarea.ain{min-height:calc(1.35em + 16px)!important}
 body.hasbk #app{margin-top:56px}
 @media(min-width:900px){#bkc{top:14px!important}body.hasbk #app{margin-top:50px}}
 </style>
+<style>
+.top.stk [data-act=chb]{display:none!important}
+.btrow{border-top:1px solid var(--bd);margin-top:14px!important;padding-top:14px!important}
+.sbar{background:color-mix(in srgb,var(--bg) 94%,transparent)!important;position:sticky}
+.sbar::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body[data-sec=set] .prev{top:calc(env(safe-area-inset-top,0px) + 70px)!important}
+#bkc{top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+@media(max-width:899px){#mtop{top:calc(env(safe-area-inset-top,0px) + 14px)!important}}
+body.hasbk #app{margin-top:66px}
+@media(min-width:900px){#bkc{top:14px!important}body.hasbk #app{margin-top:50px}}
+</style>

@@ -7,9 +7,9 @@ function btSet(on,go){try{localStorage.setItem('pr_beta',on?'1':'0')}catch(e){}P
  var st=/\/stable\/(index\.html)?$/.test(location.pathname);
  if(location.protocol!=='file:'){if(on&&st){location.replace(btBase()+location.search+location.hash);return}if(!on&&!st){location.replace(btBase()+'stable/'+location.search+location.hash);return}}
  if(go!==false){render();toast(T(on?'bt_on':'bt_off'))}}
-var _sb44=setHtml;setHtml=function(){var h=_sb44.apply(this,arguments),mk='<div class="muted small" style="text-align:center;padding:6px 0 18px';if(UI.sgp!=null||h.indexOf(mk)<0)return h;
- var c='<div class="card"><div class="hubr" data-act="betatog"><span class="hubi">'+I('flask',22)+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+T('bt_t')+'</b><span class="muted small" style="display:block">'+T('bt_s')+'</span></span><span class="sw'+(btOn()?' on':'')+'"></span></div></div>';
- return h.replace(mk,c+mk)};
+var _sb44=setHtml;setHtml=function(){var h=_sb44.apply(this,arguments);if(h.indexOf('data-act="devtog"')<0)return h;
+ var t=document.createElement('div');t.innerHTML=h;var dv=t.querySelector('[data-act="devtog"]'),rw=dv&&dv.closest('.setrow');if(!rw||t.querySelector('[data-act="betatog"]'))return h;
+ rw.insertAdjacentHTML('afterend','<div class="setrow btrow" data-act="betatog" style="cursor:pointer"><span style="flex:1">'+T('bt_t')+'<div class="muted small">'+T('bt_s')+'</div></span><span class="sw'+(btOn()?' on':'')+'"></span></div>');return t.innerHTML};
 function btAsk(){modal('<h2>'+T('bt_t')+'</h2><p class="muted" style="margin:10px 28px 16px 0">'+T('bt_q')+'</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn pri" data-act="bty">'+I('flask',18)+' '+T('bt_y')+'</button><button class="btn" data-act="btn">'+T('bt_n')+'</button></div>')}
 var _xb44=xAct;xAct=function(a,D2,b){
  if(a==='betatog'){btSet(!btOn());return 1}
