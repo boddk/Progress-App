@@ -35,7 +35,7 @@ function doAdd(inp){var v=inp.value.trim();if(!v)return;var a=inp.dataset.act;UI
  var f=find(inp);if(a==='sadd'&&f.p){mut(function(){f.p.stages.push({id:uid(),name:v,m:UI.nm,v:0,d:false,open:true,dl:'',c:Date.now(),tasks:[]});f.p.lc=Date.now()},'h_st',[v])}
  else if(a==='tadd'&&f.s){mut(function(){f.s.tasks.push({id:uid(),name:v,m:UI.nm,v:0,d:false,dl:''});f.p.lc=Date.now()},'h_st',[v])}
  focusAdd()}
-function doToday(){var i=document.querySelector('[data-act=tdadd]');if(!i||!i.value.trim()){if(innerWidth<900&&UI.cmo){UI.cmo=false;document.documentElement.classList.remove('kb');render()}return}var v=i.value.trim();UI.dr.tdadd='';var mb=innerWidth<900;if(mb)UI.cmo=false;mut(function(){newItem({id:uid(),name:v,done:false,m:UI.tnm,grp:PR.tod===false?'':UI.tg,day:dayKey()})},'h_td',[v]);if(!mb)focusAdd()}
+function doToday(){var i=document.querySelector('[data-act=tdadd]');if(!i||!i.value.trim()){if(innerWidth<900&&UI.cmo){UI.cmo=false;document.documentElement.classList.remove('kb');render()}return}var v=i.value.trim();UI.dr.tdadd='';mut(function(){newItem({id:uid(),name:v,done:false,m:UI.tnm,grp:PR.tod===false?'':UI.tg,day:dayKey()})},'h_td',[v]);focusAdd()}
 function openShare(p){SHR.pid=p.id;modal(shareHtml(p));if(SHR.tab==='i')drawShare()}
 function introShow(){UI.intro=true;modal(introHtml())}
 function modalUpd(h){var d=document.querySelector('#modal .dlg');if(d)d.innerHTML='<button class="icon cl" data-act="no" title="'+T('close')+'">'+I('x')+'</button>'+h;else modal(h)}
@@ -141,7 +141,7 @@ document.addEventListener('click',function(e){
  case'yes':var fn=MF;closeM();if(fn)fn();break;
  case'zen':UI.zenF=(sec==='friends'&&FV)?FV.f:null;UI.zen=D2.p==='today'?'today':D2.p;render();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(x){}break;
  case'zenx':UI.zen=null;UI.zenF=null;$('zen').hidden=true;$('zen').innerHTML='';break;
- case'ok':var inp=b.parentNode.querySelector('.ain');if(inp){if(inp.dataset.act==='tdadd')doToday();else{doAdd(inp);var k0=inp.dataset.act;if(k0==='sadd'||k0==='tadd'){UI.add=null;render()}}}break;
+ case'ok':var inp=b.parentNode.querySelector('.ain');if(inp){if(inp.dataset.act==='tdadd')doToday();else{doAdd(inp);var k0=inp.dataset.act;}}break;
  case'tdok':doToday();break;
  case'nm':UI.nm=D2.m;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',c===b)});break;
  case'tg':UI.tg=D2.g;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',c===b)});var ta1=document.querySelector('.cmp .ain');if(ta1)ta1.focus();break;
