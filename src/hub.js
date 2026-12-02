@@ -35,3 +35,8 @@ var _sd41=sideHtml;sideHtml=function(){var h=_sd41.apply(this,arguments);if(!PR.
  document.addEventListener('touchend',up);document.addEventListener('touchcancel',up);
  document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('#ubar'))dn(e)});
  document.addEventListener('mousemove',function(e){if(y0!==null)mv(e)});document.addEventListener('mouseup',up)})();
+/* ---- уведомление «друг выполнил»: перейти к задаче и подсветить ---- */
+var _ng47=nfGuess;nfGuess=function(t,k,ti,b){var g=_ng47.apply(this,arguments);if(g&&t==='friend'&&b)g.n=b;return g};
+function hnFind(g){var sc=document.getElementById('app');if(!sc)return null;var all=sc.querySelectorAll('*');for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length<3&&e.tagName!=='H2'&&e.tagName!=='SCRIPT'&&e.textContent.trim()===g.n)return e}return null}
+function hnGo(g){var n=0,iv=setInterval(function(){n++;var el=hnFind(g);if(el){clearInterval(iv);var t=el.closest('.setrow,.stg,.task,.ti,.titem,.fti')||el.parentElement||el;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}t.classList.remove('hlf');void t.offsetWidth;t.classList.add('hlf');setTimeout(function(){t.classList.remove('hlf')},2800)}else if(n>20)clearInterval(iv)},200)}
+var _nn47=nfNav;nfNav=function(g){var r=_nn47.apply(this,arguments);if(g&&g.n&&(g.a==='ftd'||g.a==='fpj')){if(g.a==='ftd'){PR.fcol=PR.fcol||{};if(PR.fcol[g.f]){PR.fcol[g.f]=false;render()}}hnGo(g)}return r};
