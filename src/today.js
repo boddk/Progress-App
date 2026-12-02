@@ -47,7 +47,7 @@ function tdCanvas(){
  x.textAlign='center';x.fillStyle=C.mu;x.font='400 28px '+ff;x.fillText(T('name'),W/2,H-80);return c}
 function drawTd(){var im=$('shimg');if(!im)return;try{UI.tdurl=tdCanvas().toDataURL('image/png');im.src=UI.tdurl}catch(e){}}
 function ftdHead(u,f,pcs,col){var dt=new Date(Date.now()-6*36e5).toLocaleDateString(PR.lang,{day:'numeric',month:'short'});
- return'<div class="pgh"><span style="display:flex;align-items:center;gap:10px;min-width:0">'+av(u.name,1,u.photo)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(u.name)+'</b></span>'+(pcs!==''?'<span class="bigpct" style="font-size:34px;margin-left:auto">'+pcs+'%</span>':'')+'</div>'
+ return'<div class="pgh"><'+(UI.fp===u.id?'span':'button')+' class="fpl" data-act="fprof" data-id="'+u.id+'" style="display:flex;align-items:center;gap:10px;min-width:0;text-align:left;color:inherit;padding:0">'+av(u.name,1,u.photo)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(u.name)+'</b></'+(UI.fp===u.id?'span':'button')+'>'+(pcs!==''?'<span class="bigpct" style="font-size:34px;margin-left:auto">'+pcs+'%</span>':'')+'</div>'
  +'<div class="tdsub"><span class="muted small">'+I('today',14)+' '+T('today')+' · '+dt+'</span><span class="sp"></span>'+(typeof dmBtn==='function'?dmBtn(u.id):'')+(f?ib('fcol',col?'cd':'cu','data-id="'+u.id+'"',T(col?'fc_open':'fc_fold')):'')+'</div>'}
 function ftdHtml(fr){
  var h='';fr.forEach(function(u){var f=FTd[u.id],dm=typeof dmBox==='function'?dmBox(u.id):'';

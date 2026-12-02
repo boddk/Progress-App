@@ -39,7 +39,7 @@ function chBtn(){var n=chUn();return'<span class="cbx">'+ib('chats','chat','',T(
 function chPage(){
  var fr=FU.filter(function(u){return u.st==='friend'}),th=UI.chl&&UI.chl!=='list'?FU.find(function(u){return u.id===UI.chl}):null,h;
  if(th){
-  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
+  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
  h='<div class="top stk">'+ib('chb','back','',T('friends'))+'<h2 class="pt" style="margin:0;flex:1">'+T('ch_t')+'</h2></div>';
  if(!fr.length)return h+'<div class="empty">'+T('ch_none')+'</div>';
  var rows=fr.map(function(u){var l=dmTh(u.id),c=l[l.length-1];return{u:u,c:c,t:c?c.created_at:'',un:dmUn(u.id)}});

@@ -718,6 +718,12 @@ html:not(.kb) .fabs,html:not(.kb) .cmp.tdc{transform:none!important}
 @media(max-width:899px){#mtop{width:max-content;max-width:100%;margin-left:auto;margin-right:0;padding:4px;border-radius:99px}#mtop.qo{width:auto;margin-left:0;border-radius:24px;padding:6px 8px}#mtg{display:inline-flex}#mtop:not(.mtx):not(.qo)>:not(#mtg){display:none!important}#mtop.mtx #mact{animation:mtin .22s ease-out}}
 @keyframes mtin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}</style>
 <style>@media(max-width:899px){#mtop{margin:2px 0 0 auto!important;padding:3px!important;top:calc(env(safe-area-inset-top,0px) + 4px)!important}#mtop .icon,#mtop .ibx>.icon,#mtg{width:40px!important;height:40px!important}#mtg{order:20}#app>.pt:first-child,#app>.pt:first-of-type{margin-top:4px!important}.stk{top:calc(env(safe-area-inset-top,0px) + 74px)}}</style>
+<style>
+.fpbig .av{width:64px;height:64px;font-size:28px}
+.fpl{cursor:pointer;background:none;border:0;font:inherit}
+.fpl:active{opacity:.6}
+.duop.fpp .icon.on{box-shadow:inset 0 0 0 1.5px var(--ac)}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -1047,7 +1053,7 @@ function friendsHtml(){
  return h}
 function meHtml(){
  var q=UI.fq.trim().toLowerCase(),fr=FU.filter(function(u){return u.st==='friend'});
- function urow(u,btns){return'<div class="setrow">'+av(u.name,1,u.photo)+'<div style="flex:1;min-width:0;margin-left:10px"><div>'+esc(u.name)+'</div><div class="muted small">@'+esc(u.un||u.id)+' · '+T('st_'+u.st)+'</div></div><span style="display:flex">'+btns+'</span></div>'}
+ function urow(u,btns){return'<div class="setrow"><span '+(u.st==='friend'?'data-act="fprof" data-id="'+u.id+'" style="display:flex;align-items:center;flex:1;min-width:0;cursor:pointer"':'style="display:flex;align-items:center;flex:1;min-width:0"')+'>'+av(u.name,1,u.photo)+'<div style="flex:1;min-width:0;margin-left:10px"><div>'+esc(u.name)+'</div><div class="muted small">@'+esc(u.un||u.id)+' · '+T('st_'+u.st)+'</div></div></span><span style="display:flex">'+btns+'</span></div>'}
  if(!PR.user)return'<h2 class="pt">'+T('me')+'</h2>'+authHtml();
  var h='<h2 class="pt">'+T('me')+'</h2><div class="card"><div style="display:flex;gap:14px;align-items:center"><button class="pfb" data-act="pfoto" title="'+T('photo')+'">'+meAv()+'<span class="pfe">'+I('pen',14)+'</span></button><div style="flex:1;min-width:0"><input class="fi" data-act="pfname" value="'+esc(PR.prof.name||(PR.user&&PR.user.name)||'')+'" placeholder="'+esc(T('name_ph'))+'" style="margin-bottom:8px" autocomplete="off"><div class="fi" style="display:flex;align-items:center;gap:6px;padding-right:4px"><span class="muted">@</span><input style="flex:1" readonly value="'+esc(PR.user.un)+'">'+ib('cpid','copy','',T('copy'))+ib('logout','out','',T('logout'))+'</div></div></div></div>';
  h+='<div class="seg" style="margin-bottom:14px">'+[['f','fr_f'],['a','fr_a'],['r','fr_r'],['u','fr_u']].map(function(x){return'<button class="rel'+(UI.fsec===x[0]?' on':'')+'" data-act="fsec" data-v="'+x[0]+'">'+T(x[1])+(x[0]==='r'&&FU.some(function(u){return u.st==='in'})?'<i class="dotb"></i>':'')+'</button>'}).join('')+'</div>';
@@ -1471,7 +1477,7 @@ function tdCanvas(){
  x.textAlign='center';x.fillStyle=C.mu;x.font='400 28px '+ff;x.fillText(T('name'),W/2,H-80);return c}
 function drawTd(){var im=$('shimg');if(!im)return;try{UI.tdurl=tdCanvas().toDataURL('image/png');im.src=UI.tdurl}catch(e){}}
 function ftdHead(u,f,pcs,col){var dt=new Date(Date.now()-6*36e5).toLocaleDateString(PR.lang,{day:'numeric',month:'short'});
- return'<div class="pgh"><span style="display:flex;align-items:center;gap:10px;min-width:0">'+av(u.name,1,u.photo)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(u.name)+'</b></span>'+(pcs!==''?'<span class="bigpct" style="font-size:34px;margin-left:auto">'+pcs+'%</span>':'')+'</div>'
+ return'<div class="pgh"><'+(UI.fp===u.id?'span':'button')+' class="fpl" data-act="fprof" data-id="'+u.id+'" style="display:flex;align-items:center;gap:10px;min-width:0;text-align:left;color:inherit;padding:0">'+av(u.name,1,u.photo)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(u.name)+'</b></'+(UI.fp===u.id?'span':'button')+'>'+(pcs!==''?'<span class="bigpct" style="font-size:34px;margin-left:auto">'+pcs+'%</span>':'')+'</div>'
  +'<div class="tdsub"><span class="muted small">'+I('today',14)+' '+T('today')+' · '+dt+'</span><span class="sp"></span>'+(typeof dmBtn==='function'?dmBtn(u.id):'')+(f?ib('fcol',col?'cd':'cu','data-id="'+u.id+'"',T(col?'fc_open':'fc_fold')):'')+'</div>'}
 function ftdHtml(fr){
  var h='';fr.forEach(function(u){var f=FTd[u.id],dm=typeof dmBox==='function'?dmBox(u.id):'';
@@ -1717,7 +1723,7 @@ function fsx(){var o=PR.fs||{};return{v:o.v||'pie',st:o.st!==false,tk:o.tk!==fal
 function sumCard(u,p){var o=fsx(),n=p.stages.length,nt=p.stages.reduce(function(a,s){return a+(s.tasks||[]).length},0),big=o.st&&(n+(o.tk?nt:0))>9,
  lg=o.st?'<div class="legend col'+(big?' two':'')+'" style="margin-top:8px">'+p.stages.map(function(s,i){var h=legStage(s,i);if(!o.tk)h=h.replace(/<span class="lt[^"]*">.*?<\/span>/g,'');return h}).join('')+'</div>':'',
  inf='<div style="min-width:0;flex:1"><div style="font-size:19px;font-weight:500">'+esc(p.name)+'</div>'+(p.dl?'<div style="margin:4px 0">'+chip(p.dl,ppct(p)>=100,'',false)+'</div>':'')+(o.v==='bar'?'<div class="bigpct" style="font-size:30px;margin:6px 0 4px">'+ppct(p)+'%</div>'+barP(p):'')+lg+'<div class="muted small" style="margin-top:8px">'+T('changed',relT(p.lc||Date.now()))+'</div></div>';
- return'<button class="fc'+(big?' w':'')+'" data-act="fopen" data-f="'+u.id+'" data-p="'+p.id+'"><div class="hd">'+av(u.name,0,u.photo)+'<div style="min-width:0"><div>'+esc(u.name)+'</div><div class="muted small">@'+esc(u.un||u.id)+'</div></div></div><div class="bd'+(o.v==='bar'?' bv':'')+'">'+(o.v==='pie'?pieEl(p,'',0):'')+inf+'</div></button>'}
+ return'<button class="fc'+(big?' w':'')+'" data-act="fopen" data-f="'+u.id+'" data-p="'+p.id+'"><div class="hd"><span class="fpl" data-act="fprof" data-id="'+u.id+'" style="display:flex;gap:10px;align-items:center;min-width:0">'+av(u.name,0,u.photo)+'<span style="min-width:0;display:block"><div>'+esc(u.name)+'</div><div class="muted small">@'+esc(u.un||u.id)+'</div></span></span></div><div class="bd'+(o.v==='bar'?' bv':'')+'">'+(o.v==='pie'?pieEl(p,'',0):'')+inf+'</div></button>'}
 function fsBar(){var o=fsx();return'<div class="fsb"><span class="pill">'+ib('fsv','pie','data-v="pie"',T('fs_pie'),o.v==='pie'?'on':'')+ib('fsv','bar','data-v="bar"',T('fs_bar'),o.v==='bar'?'on':'')+'<span class="sep"></span>'+ib('fsst','seg','',T('with_st'),o.st?'on':'')+ib('fstk','ck','',T('sh_tk'),o.tk?'on':'')+'</span></div>';}
 var _fh=friendsHtml;friendsHtml=function(){var h=_fh();if(FV)return h;var o=fsx(),i=h.indexOf('<div class="card tdf"');if(i<0)i=h.indexOf('<div class="fgrid">');if(i<0)return h;
  var bar=fsBar();
@@ -2507,7 +2513,7 @@ function chBtn(){var n=chUn();return'<span class="cbx">'+ib('chats','chat','',T(
 function chPage(){
  var fr=FU.filter(function(u){return u.st==='friend'}),th=UI.chl&&UI.chl!=='list'?FU.find(function(u){return u.id===UI.chl}):null,h;
  if(th){
-  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
+  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
  h='<div class="top stk">'+ib('chb','back','',T('friends'))+'<h2 class="pt" style="margin:0;flex:1">'+T('ch_t')+'</h2></div>';
  if(!fr.length)return h+'<div class="empty">'+T('ch_none')+'</div>';
  var rows=fr.map(function(u){var l=dmTh(u.id),c=l[l.length-1];return{u:u,c:c,t:c?c.created_at:'',un:dmUn(u.id)}});
@@ -3001,10 +3007,10 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.7',BLD=24,REV=15,VDT='2026-12-03';
+var VER='1.7',BLD=24,REV=16,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: в настройках «Бета-тест» — патчи раньше всех, иначе только готовые версии','Новое: при перетаскивании экран сам прокручивается за задачей, а место вставки подсвечено','Новое: голос в идее — диктовка в описание; в проекте можно сказать «в этап … добавь …»','Новое: при первом нажатии на микрофон — подсказка с примерами, что говорить','Исправлено: язык перенесён в «Аккаунт и помощь»; верхняя плашка в настройках на всю ширину','Новое: верхнее меню — маленькая кнопка, раскрывается влево','Новое: кнопка «Назад» вверху слева — возвращает на прошлый экран','Исправлено: уведомление о времени задачи ведёт в «Сегодня» и подсвечивает её','Новое: напоминание о времени задачи приходит на телефон, даже если приложение открыто на компьютере','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
+{v:'1.7',b:24,d:'2026-12-03',big:1,s:'голос, профиль, идеи',i:['Новое: профили друзей — нажми на имя или аватарку; в «Друзьях» можно выбрать одного друга','Новое: голосовой ввод — сам создаёт задачи, до 5 минут','Новое: в настройках шкала «Голос» — сколько минут потрачено','Исправлено: лимит голоса считается в минутах','Новое: в настройках «Бета-тест» — патчи раньше всех, иначе только готовые версии','Новое: при перетаскивании экран сам прокручивается за задачей, а место вставки подсвечено','Новое: голос в идее — диктовка в описание; в проекте можно сказать «в этап … добавь …»','Новое: при первом нажатии на микрофон — подсказка с примерами, что говорить','Исправлено: язык перенесён в «Аккаунт и помощь»; верхняя плашка в настройках на всю ширину','Новое: верхнее меню — маленькая кнопка, раскрывается влево','Новое: кнопка «Назад» вверху слева — возвращает на прошлый экран','Исправлено: уведомление о времени задачи ведёт в «Сегодня» и подсвечивает её','Новое: напоминание о времени задачи приходит на телефон, даже если приложение открыто на компьютере','Новое: в календаре у выбранного дня — задачи по времени','Новое: вкладка «Профиль» — аккаунт, друзья, чаты, настройки','Новое: смайлики в чате отправляются одним нажатием','Новое: вкладка «Идеи» — звёздочка, перетаскивание, теги списком','Новое: голос понимает время («в 2 часа ночи», «вечером») и сроки; точнее с украинским','Исправлено: голос — после записи поле ввода не прыгает вверх; большой плюс скрывается, пока открыто поле','Исправлено: боковая панель — логотип между колокольчиком и поиском, кнопки одного размера','Исправлено: поле добавления задачи всегда внизу экрана','Исправлено: чат на всю высоту экрана'],},
 {v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения, список «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡','Новое: новичку сразу предлагают создать аккаунт','Новое: уведомления появляются внутри приложения','Исправлено: верхнее меню не перекрывает содержимое']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
@@ -3055,10 +3061,10 @@ setTimeout(function(){try{if(!PR.betaAsk&&!/^#v=/.test(location.hash)&&!document
 setInterval(function(){try{if(typeof PR.beta==='boolean'&&PR.beta!==btOn()&&!sessionStorage.getItem('pr_bsw')){sessionStorage.setItem('pr_bsw','1');btSet(PR.beta,false)}}catch(e){}},4000);
 /* ---- кнопка «Назад» сверху: история переходов внутри приложения ---- */
 var HS=[];
-function bkSnap(){return{sec:sec,cur:cur,fv:FV?JSON.stringify(FV):'',fvo:FV,chl:!!UI.chl,lk:UI.lk||null,y:window.scrollY}}
-function bkSame(a,b){return a&&b&&a.sec===b.sec&&a.cur===b.cur&&a.fv===b.fv&&a.chl===b.chl&&a.lk===b.lk}
+function bkSnap(){return{sec:sec,cur:cur,fv:FV?JSON.stringify(FV):'',fvo:FV,chl:!!UI.chl,lk:UI.lk||null,fp:UI.fp||null,y:window.scrollY}}
+function bkSame(a,b){return a&&b&&a.sec===b.sec&&a.cur===b.cur&&a.fv===b.fv&&a.chl===b.chl&&a.lk===b.lk&&a.fp===b.fp}
 function bkNote(s0,top){try{var s1=bkSnap();if(!bkSame(s0,s1)){if(top)HS=[];else if(HS.length&&bkSame(HS[HS.length-1],s1))HS.pop();else if(!HS.length||!bkSame(HS[HS.length-1],s0)){HS.push(s0);if(HS.length>30)HS.shift()}}bkChip()}catch(e){}}
-function bkPop(){var s=HS.pop();if(!s){bkChip();return 1}closeM();UI.lk=s.lk;sec=s.sec;cur=s.cur;FV=s.fvo;UI.chl=s.chl;render();scrollTo(0,s.y||0);bkChip();return 1}
+function bkPop(){var s=HS.pop();if(!s){bkChip();return 1}closeM();UI.lk=s.lk;sec=s.sec;cur=s.cur;FV=s.fvo;UI.chl=s.chl;UI.fp=s.fp||null;render();scrollTo(0,s.y||0);bkChip();return 1}
 function bkChip(){var el=$('bkc');if(!el){el=document.createElement('div');el.id='bkc';document.body.appendChild(el)}
  el.innerHTML=HS.length?'<button class="bkb" data-act="nbback" title="'+esc(T('back'))+'">'+I('back',22)+'</button>':'';
  if(HS.length&&wide()){var a=$('app'),r=a&&a.getBoundingClientRect();if(r)el.style.left=Math.max(12,r.left+6)+'px'}else el.style.left=''}
@@ -3072,4 +3078,30 @@ var _rbk=render;render=function(){var r=_rbk.apply(this,arguments);try{bkChip()}
 function mtgIc(){var g=$('mtg'),m=$('mtop');if(g&&m)g.innerHTML=I(m.classList.contains('mtx')?'cr':'more',22)}
 var _xmt=xAct;xAct=function(a,D2,b){if(a==='mtx'){var m=$('mtop');m.classList.toggle('mtx');mtgIc();return 1}return _xmt.apply(this,arguments)};
 var _rmt=render;render=function(){var r=_rmt.apply(this,arguments);try{mtgIc()}catch(e){}return r};
+/* ---- профиль друга + выбор друга во вкладке «Друзья» ---- */
+function fpFr(){return FU.filter(function(u){return u.st==='friend'})}
+function fpHtml(id){
+ var u=FU.find(function(x){return x.id===id&&x.st==='friend'});if(!u){UI.fp=null;return null}
+ var h='<div class="card fpc" style="display:flex;gap:14px;align-items:center"><span class="fpbig">'+av(u.name,0,u.photo)+'</span><div style="min-width:0;flex:1"><h2 class="pt" style="margin:0;overflow-wrap:anywhere">'+esc(u.name)+'</h2><div class="muted small">@'+esc(u.un||u.id)+'</div></div></div>';
+ var td=ftdHtml([u]);h+=fsBar()+(td||'<div class="card"><div class="muted" style="padding:6px 0">'+T('td_none')+'</div></div>');
+ var f=FDm[u.id],c=[];if(f)f.projects.forEach(function(p){if(p.sh&&p.sh.indexOf('me')>-1)c.push([u,p])});
+ h+=c.length?fgridHtml(c):'<div class="empty">'+T('no_shared')+'</div>';return h}
+function fpPick(fr){
+ return'<div class="duop fpp" style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px">'+ib('fpick','users','data-id=""',T('friends'),UI.ffil?'':'on')+fr.map(function(u){var on=UI.ffil===u.id;return'<button class="icon'+(on?' on':'')+'" style="width:auto;padding:4px 12px 4px 4px;gap:8px;display:inline-flex;align-items:center" data-act="fpick" data-id="'+u.id+'" title="'+esc(u.name)+'">'+av(u.name,1,u.photo)+'<span class="small">'+esc(u.name)+'</span></button>'}).join('')+'</div>'}
+var _fpH=friendsHtml;friendsHtml=function(){
+ if(!FV&&UI.fp&&!UI.chl&&PR.user){var p=fpHtml(UI.fp);if(p!==null)return p}
+ if(FV||UI.chl||UI.ffp||!PR.user)return _fpH.apply(this,arguments);
+ var fr=fpFr(),o=FU,h;
+ if(UI.ffil&&!fr.some(function(u){return u.id===UI.ffil}))UI.ffil=null;
+ if(UI.ffil&&!UI.facc){FU=FU.filter(function(u){return u.id===UI.ffil})}
+ try{h=_fpH.apply(this,arguments)}finally{FU=o}
+ if(fr.length>1&&!UI.facc){var i=h.indexOf('<div class="top">');if(i>-1){var j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+fpPick(fr)+h.slice(j)}}
+ return h};
+var _fpX=xAct;xAct=function(a,D2,b){
+ if(a==='fprof'){var id=D2.id;if(UI.fp===id&&sec==='friends'&&!FV&&!UI.chl)return 1;var s0=bkSnap();closeM();UI.menu=null;UI.chl=false;UI.dm=null;FV=null;UI.fp=id;sec='friends';render();anim();scrollTo(0,0);bkNote(s0,false);return 1}
+ if(a==='fpick'){UI.ffil=D2.id||null;render();return 1}
+ return _fpX(a,D2,b)};
+var _fpS=setSec;setSec=function(v){UI.fp=null;return _fpS.apply(this,arguments)};
+var _fpN=nfNav;nfNav=function(g){UI.fp=null;return _fpN.apply(this,arguments)};
+var _fpG=goP;goP=function(){UI.fp=null;return _fpG.apply(this,arguments)};
 </script></body></html>
