@@ -10,6 +10,9 @@ function paintBg(x,W,H,C,ac,th){x.fillStyle=C.bg;x.fillRect(0,0,W,H);if(!th)retu
  if(BGI&&im){var r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(0,0,0,'+((PR.bgdim||0)/100)+')';x.fillRect(0,0,W,H)}
  else if(PR.grad===1){g=x.createLinearGradient(0,0,W*.5,H);g.addColorStop(0,hexA(ac,.2));g.addColorStop(.62,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
  else if(PR.grad===2){g=x.createRadialGradient(W*.08,0,0,W*.08,0,W*.95);g.addColorStop(0,hexA(ac,.42));g.addColorStop(1,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H);g=x.createRadialGradient(W,H,0,W,H,W*.85);g.addColorStop(0,hexA(ac,.32));g.addColorStop(1,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
+ else if(PR.grad===3){var R=W*.7,q=[[.15,.1,ac,.34],[.85,.4,'#6a5cff',.26],[.4,1,'#ff4d8d',.2]];q.forEach(function(c){g=x.createRadialGradient(W*c[0],H*c[1],0,W*c[0],H*c[1],R);g.addColorStop(0,hexA(c[2],c[3]));g.addColorStop(1,hexA(c[2],0));x.fillStyle=g;x.fillRect(0,0,W,H)})}
+ else if(PR.grad===4){g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,hexA(ac,.26));g.addColorStop(.7,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
+ else if(PR.grad===5){g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,hexA(ac,.3));g.addColorStop(.45,hexA(ac,0));g.addColorStop(1,hexA('#6a5cff',.22));x.fillStyle=g;x.fillRect(0,0,W,H)}
  if(PR.grain){x.fillStyle=x.createPattern(grainTile(),'repeat');x.fillRect(0,0,W,H)}}
 function shareBack(x,W,H,C,ac,o){paintBg(x,W,H,C,ac,o.bg);
  if(o.gl){try{x.save();rr(x,40,40,W-80,H-80,56);x.clip();x.filter='blur(22px)';paintBg(x,W,H,C,ac,o.bg);x.filter='none';x.restore()}catch(e){}

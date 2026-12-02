@@ -1230,6 +1230,9 @@ function paintBg(x,W,H,C,ac,th){x.fillStyle=C.bg;x.fillRect(0,0,W,H);if(!th)retu
  if(BGI&&im){var r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(0,0,0,'+((PR.bgdim||0)/100)+')';x.fillRect(0,0,W,H)}
  else if(PR.grad===1){g=x.createLinearGradient(0,0,W*.5,H);g.addColorStop(0,hexA(ac,.2));g.addColorStop(.62,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
  else if(PR.grad===2){g=x.createRadialGradient(W*.08,0,0,W*.08,0,W*.95);g.addColorStop(0,hexA(ac,.42));g.addColorStop(1,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H);g=x.createRadialGradient(W,H,0,W,H,W*.85);g.addColorStop(0,hexA(ac,.32));g.addColorStop(1,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
+ else if(PR.grad===3){var R=W*.7,q=[[.15,.1,ac,.34],[.85,.4,'#6a5cff',.26],[.4,1,'#ff4d8d',.2]];q.forEach(function(c){g=x.createRadialGradient(W*c[0],H*c[1],0,W*c[0],H*c[1],R);g.addColorStop(0,hexA(c[2],c[3]));g.addColorStop(1,hexA(c[2],0));x.fillStyle=g;x.fillRect(0,0,W,H)})}
+ else if(PR.grad===4){g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,hexA(ac,.26));g.addColorStop(.7,hexA(ac,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
+ else if(PR.grad===5){g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,hexA(ac,.3));g.addColorStop(.45,hexA(ac,0));g.addColorStop(1,hexA('#6a5cff',.22));x.fillStyle=g;x.fillRect(0,0,W,H)}
  if(PR.grain){x.fillStyle=x.createPattern(grainTile(),'repeat');x.fillRect(0,0,W,H)}}
 function shareBack(x,W,H,C,ac,o){paintBg(x,W,H,C,ac,o.bg);
  if(o.gl){try{x.save();rr(x,40,40,W-80,H-80,56);x.clip();x.filter='blur(22px)';paintBg(x,W,H,C,ac,o.bg);x.filter='none';x.restore()}catch(e){}
@@ -2328,9 +2331,10 @@ document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&
 var _rd22=render;render=function(){var l=document.querySelector('.dml'),dist=l?l.scrollHeight-l.scrollTop-l.clientHeight:0,keep=l&&dist>140&&!UI.dmb;var r=_rd22.apply(this,arguments);try{var n=document.querySelector('.dml');if(n){if(keep)n.scrollTop=Math.max(0,n.scrollHeight-n.clientHeight-dist);dmBtnUpd(n)}UI.dmb=0}catch(e){}return r};
 var _xv22=xAct;xAct=function(a,D2,b){if(a==='dmdn'){UI.dmb=1;var l=document.querySelector('.dml');if(l){l.scrollTop=l.scrollHeight;dmBtnUpd(l)}return 1}if(a==='dmsend'||a==='dmi'||a==='chto'||a==='dmo')UI.dmb=1;return _xv22(a,D2,b)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.3.1',BLD=16,VDT='2026-12-02';
+var VER='1.3.1',BLD=17,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.3.1',b:17,d:'2026-12-02',s:'фон в картинке «Поделиться»',i:['Исправлено: «Фон как в приложении» в «Поделиться → Картинка» не рисовал градиенты «Северное сияние», «Вертикальный» и «Диагональный» — теперь рисует все']},
 {v:'1.3.1',b:16,d:'2026-12-02',s:'исправлена кнопка «вниз» в чате',i:['Исправлено: кнопка «вниз» в чате уезжала в сторону и не прокручивала чат','В чате показываются последние 100 сообщений, остальные остаются в базе']},
 {v:'1.3',b:15,d:'2026-12-02',s:'чат: даты и кнопка «вниз»',i:['Чат: если сообщению больше суток, пишется дата и время, а не «сколько назад»','Чат: разделители по дням (Сегодня, Вчера, дата)','Чат: когда прокрутил вверх, внизу по центру появляется кнопка-стрелка «вниз»','Исправлено: чат иногда сам прыгал в начало, теперь место прокрутки сохраняется']},
 {v:'1.3',b:14,d:'2026-12-02',s:'вкладка «Чаты» у друзей',i:['Друзья: кнопка «Чаты» (со счётчиком непрочитанных) — список чатов с последним сообщением и отдельная страница переписки','Чат с другом по-прежнему открывается и из «Сегодня», и с карточки друга','«Сегодня» в режиме правки: подзадачи можно менять местами (за ручку слева)','Время задачи в режиме правки: поля «с — до» появляются по нажатию на часы']},
