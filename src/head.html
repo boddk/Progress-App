@@ -580,11 +580,24 @@ html.fw1 *{font-weight:600!important}html.fw2 *{font-weight:800!important}
 #shell.unp #side .sbtop .brand{font-size:17px;padding-left:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #side .sbtop{min-width:0}
 #side .sbtop .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,calc(var(--sw,288px)/16),22px)}
-#side .sbtop .icon{flex:none;width:38px;height:38px}
-#side .sl{flex-wrap:nowrap;gap:4px;padding-left:8px}#side .sl>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#side .sl>span:last-child{display:flex;flex:none}#side .sl .icon{width:34px;height:34px}
-#side .sbfoot .pill{gap:0;padding:3px}#side .sbfoot .pill>.icon,#side .sbfoot .pill>.ibx{flex:1 1 0;min-width:0;width:auto}#side .sbfoot .pill>.icon,#side .sbfoot .pill .ibx>.icon{width:100%;height:36px}
+
+
+
 #side .sbfoot .ni span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbn #side .rowc .chip,.sbn #side .rowc .dlc{display:none}
 }</style>
-<style>@media(min-width:900px){#side .sbfoot .pill .ibx{display:flex}#side .sbfoot .pill .ibx>.icon,#side .sbfoot .pill>.icon{min-width:0;padding:0;border-radius:12px}#side .sbfoot .pill .ibx>.icon svg,#side .sbfoot .pill>.icon svg{width:20px;height:20px}.sbn #side .rowc .dchip{display:none}}</style>
-<style>@media(min-width:900px){#side .sbfoot .pill{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:stretch}#side .sbfoot .pill>.icon,#side .sbfoot .pill .ibx>.icon{width:100%!important;height:38px}#side .sbfoot .pill .ibx{display:block;position:relative;min-width:0}}</style>
+<style>@media(min-width:900px){.sbn #side .rowc .dchip{display:none}}</style>
+
+<style>
+.fabs{flex-direction:column-reverse}
+.idr{display:flex;align-items:center;gap:6px;cursor:pointer}.idr .lkt{flex:1;min-width:0}
+@media(min-width:900px){
+.sbn #side .sbtop .icon{width:34px;height:34px;flex:none}
+.sbn #side .sl{flex-wrap:nowrap;gap:2px;padding-left:6px}.sbn #side .sl>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbn #side .sl>span:last-child{display:flex;flex:none}.sbn #side .sl .icon{width:30px;height:30px}
+.sbn #side .sbfoot .pill{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:2px}.sbn #side .sbfoot .pill>.icon,.sbn #side .sbfoot .pill .ibx>.icon{width:100%;min-width:0;padding:0;height:34px}.sbn #side .sbfoot .pill .ibx{display:block;min-width:0}.sbn #side .sbfoot .pill svg{width:18px;height:18px}
+#shell.unp #side .sbtop .brand{display:none}#shell.unp #side .sbtop{padding-left:4px;justify-content:flex-end;padding-bottom:6px}#shell.unp #side{padding-top:14px}
+#bellfix .bfb{display:inline-flex;align-items:center;font-size:17px;font-weight:600;padding:0 8px;white-space:nowrap}
+}
+.arow:has(textarea){align-items:flex-end}
+</style>
+<style>.fabs.hi{bottom:calc(248px + env(safe-area-inset-bottom))}@media(min-width:900px){.fabs.hi{bottom:96px}}</style>
