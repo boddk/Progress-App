@@ -663,3 +663,11 @@ body:not([data-sec=today]):not([data-sec=ideas]):not([data-sec=proj]) #mtop{disp
 body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 }
 </style>
+<style>
+#vrec{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));z-index:120;background:color-mix(in srgb,var(--cd) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:26px;padding:8px 10px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#vrec #vcq{text-align:center;margin:0 0 4px;min-height:16px}
+#vrec .vrow{display:flex;align-items:center;gap:10px}
+#vrec canvas{flex:1;min-width:0;height:44px}
+#vrec #vct{font-variant-numeric:tabular-nums;color:var(--mu);font-size:14px;min-width:36px;text-align:right}
+#vrec .icon{width:48px;height:48px;flex:none}
+</style>

@@ -663,6 +663,14 @@ body:not([data-sec=today]):not([data-sec=ideas]):not([data-sec=proj]) #mtop{disp
 body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 }
 </style>
+<style>
+#vrec{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));z-index:120;background:color-mix(in srgb,var(--cd) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:26px;padding:8px 10px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#vrec #vcq{text-align:center;margin:0 0 4px;min-height:16px}
+#vrec .vrow{display:flex;align-items:center;gap:10px}
+#vrec canvas{flex:1;min-width:0;height:44px}
+#vrec #vct{font-variant-numeric:tabular-nums;color:var(--mu);font-size:14px;min-width:36px;text-align:right}
+#vrec .icon{width:48px;height:48px;flex:none}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2729,7 +2737,7 @@ P.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c
 function idList(){S.ideas=Array.isArray(S.ideas)?S.ideas:[];return S.ideas}
 function idById(i){return idList().find(function(y){return y.id===i})}
 function idTab(){var on=!!PR.dev,i=SECS.findIndex(function(x){return x[0]==='ideas'});if(on&&i<0){SECS.splice(SECS.length-1,0,['ideas','bulb','ideas'])}else if(!on&&i>-1){SECS.splice(i,1)}
- var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=[on?g('ideas'):g('friends'),g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']];if(!on&&sec==='ideas')sec='today'}
+ var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=(on?[g('ideas')]:[]).concat([g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']]);if(!on&&sec==='ideas')sec='today'}
 var _rd33=render;render=function(){idTab();return _rd33.apply(this,arguments)};
 function idToday(id){var dk=dayKey();return S.today.find(function(x){return x.idea===id&&x.day===dk})}
 function idDate(t){return new Date(t).toLocaleDateString(PR.lang==='en'?'en-GB':PR.lang==='uk'?'uk-UA':'ru-RU',{day:'numeric',month:'short'})}
@@ -2782,31 +2790,53 @@ setInterval(idRemTick,60000);setTimeout(idRemTick,6000);
 /* ---- voice input via Edge Function voice-ai (Groq), developer mode for now ---- */
 P.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 (function(){var A={ru:{vc_t:'Голос',vc_login:'Войди в аккаунт, чтобы пользоваться голосом',vc_mic:'Нет доступа к микрофону',vc_work:'Разбираю запись…',vc_nokey:'Голос ещё не подключён: нужен ключ нейросети',vc_err:'Не получилось разобрать запись',vc_n:'Добавлено: {0}',vc_lim:'Лимит записей на сегодня исчерпан'},en:{vc_t:'Voice',vc_login:'Sign in to use voice',vc_mic:'No access to the microphone',vc_work:'Processing the recording…',vc_nokey:'Voice is not connected yet: an AI key is needed',vc_err:'Could not process the recording',vc_n:'Added: {0}',vc_lim:'Daily voice limit reached'},uk:{vc_t:'Голос',vc_login:'Увійди в акаунт, щоб користуватися голосом',vc_mic:'Немає доступу до мікрофона',vc_work:'Розбираю запис…',vc_nokey:'Голос ще не підключено: потрібен ключ нейромережі',vc_err:'Не вдалося розібрати запис',vc_n:'Додано: {0}',vc_lim:'Ліміт записів на сьогодні вичерпано'}};for(var l in A)Object.assign(D[l],A[l])})();
-var VR=null;
-function vcAdd(h,act){return PR.dev?h.replace('<button class="icon on" data-act="'+act+'"',ib('vcrec','mic','',T('vc_t'))+'<button class="icon on" data-act="'+act+'"'):h}
+(function(){var A={ru:{vc_left:'Осталось записей: {0}',vc_own:'Без личного лимита',vc_gt:'Войти',vc_x:'Отменить',vc_ok:'Готово',vc_lt:'Голосовой ввод'},en:{vc_left:'Recordings left: {0}',vc_own:'No personal limit',vc_gt:'Sign in',vc_x:'Cancel',vc_ok:'Done',vc_lt:'Voice input'},uk:{vc_left:'Залишилось записів: {0}',vc_own:'Без особистого ліміту',vc_gt:'Увійти',vc_x:'Скасувати',vc_ok:'Готово',vc_lt:'Голосовий ввід'}};for(var l in A)Object.assign(D[l],A[l])})();
+var VR=null,VX=null;
+function vcAdd(h,act){return h.replace('<button class="icon on" data-act="'+act+'"',ib('vcrec','mic','',T('vc_t'))+'<button class="icon on" data-act="'+act+'"')}
 var _cm37=composer;composer=function(){return vcAdd(_cm37.apply(this,arguments),'tdok')};
 var _ia37=ideasHtml;ideasHtml=function(){return vcAdd(_ia37.apply(this,arguments),'idok')};
-var _ar37=arow;arow=function(k,p,s){var h=_ar37(k,p,s);return k==='sadd'?vcAdd(h,'ok'):h};
-async function vcSend(blob,mt,ctx,btn){toast(T('vc_work'));
+var _ar37=arow;arow=function(k,p,s){var h=_ar37(k,p,s);return(k==='sadd'||k==='tadd')?vcAdd(h,'ok'):h};
+function vcSubs(a,k){return(Array.isArray(a)?a:[]).filter(function(x){return x&&x.name}).slice(0,15).map(function(x){var o={id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',d:false,v:0};if(k)o.dl='';return o})}
+function vcLeft(n){var q=document.getElementById('vcq');if(q&&n!=null)q.textContent=n==='own'?T('vc_own'):T('vc_left',n)}
+async function vcQuota(){try{var o=await sb.functions.invoke('voice-ai',{body:{quota:1}});var d=o.data;if(d)vcLeft(d.owner?'own':d.left)}catch(e){}}
+async function vcSend(blob,mt,ctx){toast(T('vc_work'));
  var b64=await new Promise(function(res){var r=new FileReader();r.onloadend=function(){res(String(r.result).split(',')[1]||'')};r.readAsDataURL(blob)});
  var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode,lang:PR.lang==='uk'?'uk':PR.lang==='en'?'en':'ru'}})}catch(e){toast(T('vc_err'));return}
  var d=out.data,er=out.error;
  if(er){var m='';try{var j=await er.context.json();m=j.error}catch(e){}toast(T(m==='no_key'?'vc_nokey':m==='limit'?'vc_lim':'vc_err'));return}
  var it=(d&&d.items)||[];if(!it.length){toast(T('vc_err'));return}
- if(ctx.mode==='today'){mut(function(){it.forEach(function(x){if(x.name)newItem({id:uid(),name:String(x.name),done:false,grp:'',day:dayKey()})})},'h_td',[it[0].name]);toast(T('vc_n',it.length))}
- else if(ctx.mode==='idea'){var x=it[0];mut(function(){idList().unshift({id:uid(),t:String(x.name||d.text).slice(0,200),n:String(x.note||''),g:Array.isArray(x.tags)?x.tags.slice(0,3).map(String):[],c:Date.now()})},'h_new',[x.name||'']);toast(T('vc_n',1))}
- else if(ctx.mode==='stages'){var pr=S.projects.find(function(p){return p.id===ctx.p});if(pr){mut(function(){it.forEach(function(x){if(x.name)pr.stages.push({id:uid(),name:String(x.name),m:'check',v:0,d:false,open:true,dl:'',c:Date.now(),tasks:[]})});pr.lc=Date.now()},'h_st',[it[0].name]);toast(T('vc_n',it.length))}}}
-async function vcToggle(btn){
- if(VR){VR.stop();return}
- if(!ME||!sb){toast(T('vc_login'));return}
- var ain=btn.parentNode.querySelector('.ain'),a=ain&&ain.dataset.act,ctx={mode:a==='idin'?'idea':a==='sadd'?'stages':'today',p:ain&&ain.dataset.p};
+ var tl=d.left!=null?' · '+T('vc_left',d.left):'';
+ if(ctx.mode==='today'){mut(function(){it.forEach(function(x){if(x.name)newItem({id:uid(),name:String(x.name).slice(0,200),done:false,m:x.kind==='slider'?'slider':'check',tasks:vcSubs(x.sub),grp:'',day:dayKey()})})},'h_td',[it[0].name]);toast(T('vc_n',it.length)+tl)}
+ else if(ctx.mode==='idea'){var x=it[0];mut(function(){idList().unshift({id:uid(),t:String(x.name||d.text).slice(0,200),n:String(x.note||''),g:Array.isArray(x.tags)?x.tags.slice(0,3).map(String):[],c:Date.now()})},'h_new',[x.name||'']);toast(T('vc_n',1)+tl)}
+ else if(ctx.mode==='stages'){var pr=S.projects.find(function(p){return p.id===ctx.p});if(pr){mut(function(){it.forEach(function(x){if(x.name)pr.stages.push({id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',v:0,d:false,open:true,dl:'',c:Date.now(),tasks:vcSubs(x.sub,1)})});pr.lc=Date.now()},'h_st',[it[0].name]);toast(T('vc_n',it.length)+tl)}}
+ else if(ctx.mode==='tasks'){var f=find({dataset:{p:ctx.p,s:ctx.s}});if(f.p&&f.s){mut(function(){it.forEach(function(x){if(x.name)f.s.tasks.push({id:uid(),name:String(x.name).slice(0,200),m:x.kind==='slider'?'slider':'check',v:0,d:false,dl:''})});f.p.lc=Date.now()},'h_st',[it[0].name]);toast(T('vc_n',it.length)+tl)}}}
+function vcLogin(){modal('<h2>'+T('vc_lt')+'</h2><p class="muted" style="margin:8px 28px 14px 0">'+T('vc_login')+'</p><button class="icon on" data-act="vcgo" title="'+T('vc_gt')+'" style="width:auto;padding:0 18px">'+T('vc_gt')+'</button>')}
+function vcStop(send){if(!VX)return;VX.send=!!send;if(VR&&VR.state!=='inactive')VR.stop();else vcEnd()}
+function vcEnd(){var o=document.getElementById('vrec');if(o)o.remove();if(VX){clearInterval(VX.iv);clearTimeout(VX.to);try{VX.st.getTracks().forEach(function(t){t.stop()})}catch(e){}try{VX.ac.close()}catch(e){}}VX=null;VR=null}
+function vcDraw(){var c=document.getElementById('vcv');if(!c||!VX)return;var w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;if(c.width!==w*r){c.width=w*r;c.height=h*r}var g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);var col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#2dd4a0',mu=getComputedStyle(document.documentElement).getPropertyValue('--mu').trim()||'#888',step=6,n=Math.floor(w/step),L=VX.lv;while(L.length<n)L.unshift(0);if(L.length>n)L.splice(0,L.length-n);
+ for(var i=0;i<n;i++){var v=L[i],x=i*step+3;if(v<.06){g.fillStyle=mu;g.globalAlpha=.6;g.beginPath();g.arc(x,h/2,1.4,0,7);g.fill()}else{var bh=Math.max(4,Math.min(h-2,v*h*1.6));g.fillStyle=col;g.globalAlpha=1;g.fillRect(x-1.5,(h-bh)/2,3,bh)}}
+ var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct');if(t)t.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+async function vcStart(btn){
+ if(VX)return;
+ if(!ME||!sb){vcLogin();return}
+ var ain=btn.parentNode.querySelector('.ain'),a=ain&&ain.dataset.act,ctx={mode:a==='idin'?'idea':a==='sadd'?'stages':a==='tadd'?'tasks':'today',p:ain&&ain.dataset.p,s:ain&&ain.dataset.s};
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(T('vc_mic'));return}
  var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm',mr,ch=[];
  try{mr=new MediaRecorder(st,{mimeType:mt})}catch(e){mr=new MediaRecorder(st);mt=mr.mimeType||mt}
- VR=mr;mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
- mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});VR=null;btn.classList.remove('on');clearTimeout(vcT);var bl=new Blob(ch,{type:mt});if(bl.size>1500)vcSend(bl,mt,ctx,btn)};
- mr.start();btn.classList.add('on');var vcT=setTimeout(function(){if(VR)VR.stop()},60000)}
-var _xv37=xAct;xAct=function(a,D2,b){if(a==='vcrec'){var el=b&&b.closest?b.closest('[data-act=vcrec]'):null;vcToggle(el||document.querySelector('[data-act=vcrec]'));return 1}return _xv37.apply(this,arguments)};
+ var ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;try{ac.resume()}catch(e){}ac.createMediaStreamSource(st).connect(an);var buf=new Uint8Array(an.fftSize);
+ VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now()};
+ var o=document.createElement('div');o.id='vrec';o.innerHTML='<div id="vcq" class="muted small"></div><div class="vrow"><button class="icon" data-act="vcx" title="'+T('vc_x')+'">'+I('x')+'</button><canvas id="vcv"></canvas><span id="vct">0:00</span><button class="icon on" data-act="vcok" title="'+T('vc_ok')+'">'+I('check')+'</button></div>';document.body.appendChild(o);
+ vcQuota();
+ VX.iv=setInterval(function(){an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d}VX.lv.push(Math.min(1,Math.sqrt(m/buf.length)*5));vcDraw()},60);
+ mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+ mr.onstop=function(){var snd=VX&&VX.send;vcEnd();var bl=new Blob(ch,{type:mt});if(snd&&bl.size>1500)vcSend(bl,mt,ctx)};
+ mr.start();VX.to=setTimeout(function(){vcStop(true)},60000)}
+var _xv37=xAct;xAct=function(a,D2,b){
+ if(a==='vcrec'){var el=b&&b.closest?b.closest('[data-act=vcrec]'):null;vcStart(el||document.querySelector('[data-act=vcrec]'));return 1}
+ if(a==='vcx'){vcStop(false);return 1}
+ if(a==='vcok'){vcStop(true);return 1}
+ if(a==='vcgo'){closeM();setSec('me');return 1}
+ return _xv37.apply(this,arguments)};
 /* ---- patch 8: focus keeper, back chip, in-app banners, chart tooltip ---- */
 var NB=null,nbT=0;
 var _rd38=render;render=function(){var a=document.activeElement,key=null,sel='';if(a&&a.tagName==='TEXTAREA'&&a.classList&&a.classList.contains('ain')){key=a.dataset.act;sel='.ain[data-act="'+key+'"]';['p','s','id'].forEach(function(k){if(a.dataset[k])sel+='[data-'+k+'="'+a.dataset[k]+'"]'})}
@@ -2859,10 +2889,10 @@ var _xv41=xAct;xAct=function(a,D2,b){
 
 var _rd41=render;render=function(){document.body.setAttribute('data-sec',sec);return _rd41.apply(this,arguments)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.6',BLD=23,REV=10,VDT='2026-12-02';
+var VER='1.6',BLD=23,REV=11,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: нижнее меню крупнее; друзья, чаты, уведомления, поиск и «Не беспокоить» живут во вкладке профиля; верхняя плашка только в Идеях, Сегодня и Проектах; кнопки «Инфо» в Шкале сроков и Динамике','Новое: настройки как в ChatGPT: сверху аккаунт и друзья, ниже разделы по страницам с кнопкой «Назад»; в нижнем меню пять вкладок','Исправлено: закреплённые блоки не прячутся под верхним меню, тексты в плитках градиента помещаются','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
+{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: голос для всех в аккаунте: при записи внизу волна звука, крестик и галочка, видно остаток записей; без аккаунта предложит войти; «внутри добавь ползунок» теперь создаёт подзадачу','Исправлено: без режима разработчика в нижнем меню лишняя вкладка «Друзья»','Новое: нижнее меню крупнее; друзья, чаты, уведомления, поиск и «Не беспокоить» живут во вкладке профиля; верхняя плашка только в Идеях, Сегодня и Проектах; кнопки «Инфо» в Шкале сроков и Динамике','Новое: настройки как в ChatGPT: сверху аккаунт и друзья, ниже разделы по страницам с кнопкой «Назад»; в нижнем меню пять вкладок','Исправлено: закреплённые блоки не прячутся под верхним меню, тексты в плитках градиента помещаются','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
 {v:'1.4',b:21,d:'2026-12-02',s:'работа без интернета, крупный колокольчик',i:['Первый запуск: иконки в верхней панели «Сегодня» появляются сразу; на стартовой плашке маленькая строка «Режим разработчика» с полем пароля','В режиме разработчика (в разделе «Аккаунт и помощь») есть кнопка «Сбросить как нового»: очищает данные устройства и открывает приложение как впервые','Чат: новые сообщения появляются сразу, даже пока набираешь ответ; свои сообщения в светлой теме не сливаются с фоном','Нижнее меню теперь выше всех панелей; по умолчанию тема «Авто»','Правка задачи в «Сегодня»: кнопка времени теперь в одной строке с иконками, лишних пустых мест нет; плитка «Українська» больше не вылезает','На стартовой плашке есть кнопка входа в режим разработчика (в песочнице без пароля)','Колокольчик на телефоне крупнее, между кнопками больше места','Нажатие на «Progress» вверху ведёт в [[Сегодня|sec:today]]','Работа без интернета: приложение открывается из сохранённой копии даже при плохой связи, изменения сохраняются на устройстве и отправляются, когда сеть вернётся','«Что нового»: сверху описан только текущий патч, а все версии свёрнуты строками; по стрелке раскрываются со всеми своими патчами']},

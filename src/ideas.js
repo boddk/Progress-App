@@ -4,7 +4,7 @@ P.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c
 function idList(){S.ideas=Array.isArray(S.ideas)?S.ideas:[];return S.ideas}
 function idById(i){return idList().find(function(y){return y.id===i})}
 function idTab(){var on=!!PR.dev,i=SECS.findIndex(function(x){return x[0]==='ideas'});if(on&&i<0){SECS.splice(SECS.length-1,0,['ideas','bulb','ideas'])}else if(!on&&i>-1){SECS.splice(i,1)}
- var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=[on?g('ideas'):g('friends'),g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']];if(!on&&sec==='ideas')sec='today'}
+ var g=function(k){return SECS.find(function(x){return x[0]===k})};NAVM=(on?[g('ideas')]:[]).concat([g('cal'),g('today'),['proj','listr','projects'],['set','user','settings']]);if(!on&&sec==='ideas')sec='today'}
 var _rd33=render;render=function(){idTab();return _rd33.apply(this,arguments)};
 function idToday(id){var dk=dayKey();return S.today.find(function(x){return x.idea===id&&x.day===dk})}
 function idDate(t){return new Date(t).toLocaleDateString(PR.lang==='en'?'en-GB':PR.lang==='uk'?'uk-UA':'ru-RU',{day:'numeric',month:'short'})}
