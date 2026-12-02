@@ -780,7 +780,7 @@ function titem(it,dk,earl){
  if(e&&PR.tod!==false)H+='<div class="acts" style="margin:2px 0 4px 34px">'+GR.map(function(g){return ib('tdgrp',g[1],A+' data-v="'+g[0]+'"',T(g[2]),(it.grp||'')===g[0]?'on':'')}).join('')+'</div>';
  if(mode==='slider')H+=rngT(it.id,pr);else if(mode==='agg')H+=bar('ti'+it.id,pr);
  if(!o){(it.tasks||[]).forEach(function(t,i){var B=A+' data-i="'+i+'"',sl=t.m==='slider';
-   H+='<div class="sk"><div class="skr">'+(sl?'':'<input type="checkbox" data-act="tsk" '+B+(t.d?' checked':'')+'>')+(e?'<input class="fi tn" data-act="tskname" '+B+' value="'+esc(t.name)+'">':'<span class="tn'+(tdone(t)?' dn':'')+'">'+esc(t.name)+'</span>')+(sl?'<span class="pct" data-pc="'+it.id+'_'+i+'">'+(t.v||0)+'%</span>':'')+(e?ib('tskm',sl?'sl':'ck',B,T('type'))+ib('tskdel','x',B,T('delete')):'')+'</div>'+(sl?rngT(it.id,t.v||0,'tsv',B):'')+'</div>'});
+   H+='<div class="sk"'+(e?' data-dg="k|'+it.id+'" data-di="'+i+'"':'')+'><div class="skr">'+(e?'<button class="grip">'+I('grip',16)+'</button>':'')+(sl?'':'<input type="checkbox" data-act="tsk" '+B+(t.d?' checked':'')+'>')+(e?'<input class="fi tn" data-act="tskname" '+B+' value="'+esc(t.name)+'">':'<span class="tn'+(tdone(t)?' dn':'')+'">'+esc(t.name)+'</span>')+(sl?'<span class="pct" data-pc="'+it.id+'_'+i+'">'+(t.v||0)+'%</span>':'')+(e?ib('tskm',sl?'sl':'ck',B,T('type'))+ib('tskdel','x',B,T('delete')):'')+'</div>'+(sl?rngT(it.id,t.v||0,'tsv',B):'')+'</div>'});
   if(e){H+='<div class="acts" style="margin:4px 0 0">'+ib('tsub',UI.tsub===it.id?'x':'plus',A,T('sub_ph'))+'</div>';
    if(UI.tsub===it.id)H+='<div class="arow"><input class="ain" data-act="tdsadd" '+A+' placeholder="'+T('sub_ph')+'" value="'+esc(UI.dr.tdsadd||'')+'" autocomplete="off">'+ib('tsm',UI.tsm==='slider'?'sl':'ck','',T('type'))+ib('ok','check','',T('add'),'on')+'</div>'}}
  return H+'</div>'}
@@ -2307,11 +2307,16 @@ var _xv20=xAct;xAct=function(a,D2,b){
  if(a==='chto'){UI.chl=D2.f;UI.dm=D2.f;UI.dme=null;dmSeen(D2.f);render();scrollTo(0,document.body.scrollHeight);var t=document.querySelector('.dmq');if(t)t.focus();return 1}
  if(a==='chb'){if(UI.chl&&UI.chl!=='list'){UI.chl='list';UI.dm=null}else UI.chl=null;render();scrollTo(0,0);return 1}
  return _xv20(a,D2,b)};
+/* порядок подзадач в «Сегодня» */
+var _ro19=reorder;reorder=function(g,order){if(g.indexOf('k|')===0){var it=S.today.find(function(x){return x.id===g.slice(2)});if(it&&it.tasks){var old=it.tasks.slice(),nw=order.map(function(i){return old[+i]}).filter(Boolean);if(nw.length===old.length)it.tasks=nw}return}return _ro19(g,order)};
+/* время задачи: поля появляются по кнопке-часам */
+function tmEdit(it,A){var op=UI.tmo===it.id;return'<div class="acts tmr" style="margin:2px 0 4px 34px;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+ib('tmo','clock',A,T('tm_set'),(op||it.at)?'on':'')+(op?'<input type="time" class="fi tmi" data-act="tdat" '+A+' value="'+(it.at||'')+'"><span class="muted small">'+T('tm_to')+'</span><input type="time" class="fi tmi" data-act="tdto" '+A+' value="'+(it.to||'')+'">'+(it.at?ib('tdtx','x',A,T('tm_clr')):''):(it.at?'<span class="muted small">'+it.at+(it.to?' – '+it.to:'')+'</span>':''))+'</div>'}
+var _xv21=xAct;xAct=function(a,D2,b){if(a==='tmo'){UI.tmo=UI.tmo===D2.id?null:D2.id;render();return 1}return _xv21(a,D2,b)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
 var VER='1.3',BLD=14,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.3',b:14,d:'2026-12-02',s:'вкладка «Чаты» у друзей',i:['Друзья: кнопка «Чаты» (со счётчиком непрочитанных) — список чатов с последним сообщением и отдельная страница переписки','Чат с другом по-прежнему открывается и из «Сегодня», и с карточки друга']},
+{v:'1.3',b:14,d:'2026-12-02',s:'вкладка «Чаты» у друзей',i:['Друзья: кнопка «Чаты» (со счётчиком непрочитанных) — список чатов с последним сообщением и отдельная страница переписки','Чат с другом по-прежнему открывается и из «Сегодня», и с карточки друга','«Сегодня» в режиме правки: подзадачи можно менять местами (за ручку слева)','Время задачи в режиме правки: поля «с — до» появляются по нажатию на часы']},
 {v:'1.3',b:13,d:'2026-12-02',s:'компактнее этапы, галочки в чате',i:['Кнопка реакции стала компактной и стоит в строке задачи справа, а не отдельной строкой снизу','Стрелка этапа спрятана в название этапа и не занимает место','Исправлено: «свернуть всё» в проекте друга сразу разворачивалось обратно','Больше воздуха над названием проекта и папки','Чат: одна серая галочка — отправлено, две серые — уведомление дошло, две цветные — прочитано']},
 {v:'1.3',b:12,d:'2026-12-02',s:'пуш-уведомления',i:['Пуши на телефон и компьютер: чат, реакции, комментарии, заявки в друзья, дедлайны, подталкивания и новая версия','Пока ты в приложении (с любого устройства), пуши не приходят — всё видно в колокольчике; сообщения чата приходят всегда']},
 {v:'1.3',b:11,d:'2026-12-02',s:'проверка обновлений чаще',i:['Проверка новой версии срабатывает чаще: каждые 2 минуты, при возврате в приложение и при появлении сети']},
