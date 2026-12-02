@@ -95,7 +95,7 @@ var _us19=updShow;updShow=function(d){var k=d.b+'.'+(d.r||0);if(UPN===k)return;_
 var _ti19=titem;titem=function(it,dk,earl){var H=_ti19(it,dk,earl);if(!UI.tedit)return H;
  var m=UI.tmo===it.id?null:/<div class="acts tmr"[^>]*>([\s\S]*?)<\/div>/.exec(H),ts=/<div class="acts"[^>]*>(<button class="icon[^"]*" data-act="tsub"[^>]*>[\s\S]*?<\/button>)<\/div>/.exec(H);
  var i=H.indexOf('<div class="tr1 edr"');if(i<0)return H;var j=H.indexOf('>',i)+1;
- if(m)H=H.replace(m[0],'');if(ts&&UI.tsub!==it.id)H=H.replace(ts[0],'');else ts=null;
+ if(m)H=H.replace(m[0],'');ts=null;
  var ins=(m?'<span style="margin-right:auto;display:inline-flex;align-items:center;gap:8px">'+m[1]+'</span>':'<span style="margin-right:auto"></span>')+(ts?ts[1]:'');
  i=H.indexOf('<div class="tr1 edr"');j=H.indexOf('>',i)+1;return H.slice(0,j)+ins+H.slice(j)};
 /* ===== стартовая плашка: режим разработчика маленьким текстом ===== */
