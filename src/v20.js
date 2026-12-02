@@ -46,11 +46,13 @@ function instHtml(){
  h+=tx.map(function(t,i){return'<div class="inst"><span class="it">'+I(ic[i],24)+'</span><span class="itx"><span class="muted small">'+(i+1)+'</span><br>'+instBold(t)+'</span></div>'}).join('');
  if(INSD&&p===e.p)h+='<div class="row"><button class="btn pri" data-act="instnat">'+I('dl',18)+' '+T('inst_btn')+'</button></div>';
  return h}
+function accBanner(){if(PR.user||(typeof ME!=='undefined'&&ME)||/^#v=/.test(location.hash)||FV)return'';return'<div class="hint"><div class="hb">'+I('user',20)+'</div><p><b>'+T('acc_t')+'</b><br><span class="muted">'+T('acc_d')+'</span></p>'+ib('accgo','check','',T('acc_b'),'on')+'</div>'}
 function instBanner(){if(instStandalone()||LS('prog_inst')||/^#v=/.test(location.hash)||FV)return'';return'<div class="hint"><div class="hb">'+I('dl',20)+'</div><p><b>'+T('inst_t')+'</b><br><span class="muted">'+T('inst_d')+'</span></p>'+ib('instgo','check','',T('inst_how'),'on')+ib('instx','x','',T('close'))+'</div>'}
-['todayHtml','friendsHtml','calHtml'].forEach(function(n){var f=window[n];if(typeof f!=='function')return;window[n]=function(){return instBanner()+f.apply(this,arguments)}});
+['todayHtml','friendsHtml','calHtml'].forEach(function(n){var f=window[n];if(typeof f!=='function')return;window[n]=function(){return accBanner()+instBanner()+f.apply(this,arguments)}});
 var _sh30=setHtml;setHtml=function(){var h=_sh30(),i=h.lastIndexOf('data-act="tut"');if(i<0||instStandalone()&&0)return h;var j=h.lastIndexOf('<div class="sub">',i);if(j<0)return h;
  return h.slice(0,j)+'<div class="sub"><div class="setrow"><span style="flex:1">'+T('inst_set')+'</span>'+ib('instgo','dl','',T('inst_how'))+'</div></div>'+h.slice(j)};
 var _xv31=xAct;xAct=function(a,D2,b){
+ if(a==='accgo'){sec='me';FV=null;render();scrollTo(0,0);return 1}
  if(a==='instgo'){UI.instOpen=1;UI.instP=null;UI.instB=null;modal(instHtml());return 1}
  if(a==='instx'){LS('prog_inst','1');render();return 1}
  if(a==='instp'){UI.instP=D2.v;UI.instB=null;modalUpd(instHtml());return 1}
@@ -58,3 +60,5 @@ var _xv31=xAct;xAct=function(a,D2,b){
  if(a==='instnat'){if(INSD){INSD.prompt();INSD.userChoice&&INSD.userChoice.then(function(r){if(r&&r.outcome==='accepted')LS('prog_inst','1');INSD=null;try{render()}catch(x){}})}return 1}
  if(a==='no'||a==='scrim'){UI.instOpen=0}
  return _xv31(a,D2,b)};
+
+(function(){var A={ru:{acc_t:'Создай аккаунт или войди',acc_d:'Проекты сохранятся в аккаунте и будут на всех твоих устройствах',acc_b:'Войти',hn_intro:'Progress — трекер прогресса. Проект делится на этапы и подзадачи, а полоса показывает, сколько уже сделано. Создай аккаунт, и всё сохранится и будет на всех устройствах.'},en:{acc_t:'Create an account or sign in',acc_d:'Your projects are saved in the account and available on all your devices',acc_b:'Sign in',hn_intro:'Progress is a progress tracker. A project is split into stages and subtasks, and the bar shows how much is done. Create an account and everything is saved and available on all your devices.'},uk:{acc_t:'Створи акаунт або увійди',acc_d:'Проєкти збережуться в акаунті й будуть на всіх твоїх пристроях',acc_b:'Увійти',hn_intro:'Progress — трекер прогресу. Проєкт ділиться на етапи й підзадачі, а смуга показує, скільки вже зроблено. Створи акаунт, і все збережеться та буде на всіх пристроях.'}};for(var l in A)Object.assign(D[l],A[l])})();
