@@ -17,7 +17,7 @@ function dmBtn(f){if(!PR.user||!ME)return'';var n=dmTh(f).length,un=dmUn(f),op=U
 function dmBox(f){if(!PR.user||!ME||UI.dm!==f)return'';var th=dmTh(f).slice(-40);
  return'<div class="dmbox"><div class="dml">'+th.map(function(c){var m=c.author_id===ME;return'<div class="dmm'+(m?' me':'')+'">'+esc(c.body)+'<span class="t">'+ago(c.created_at)+(m?' <span class="rd'+(c.seen?' on':'')+'" title="'+esc(T(c.seen?'dm_seen':(c.dlv?'dm_dlv':'dm_sent')))+'">'+((c.seen||c.dlv)?'\u2713\u2713':'\u2713')+'</span>':'')+'</span></div>'}).join('')+'</div>'
  +'<div class="dmc"><textarea class="ain dmq" rows="1" data-act="dmq" data-f="'+f+'" placeholder="'+esc(T('dm_ph'))+'">'+esc(UI.dmv[f]||'')+'</textarea>'+ib('dmemo','smile','data-f="'+f+'"','',UI.dme===f?'on':'')+ib('dmsend','check','data-f="'+f+'"',T('cm_send'),'on')+'</div>'
- +(UI.dme===f?'<div class="rxp" style="margin-top:6px;flex-wrap:wrap">'+EMO.map(function(e){return'<button data-act="dmi" data-e="'+e+'" data-f="'+f+'">'+e+'</button>'}).join('')+'</div>':'')+'</div>'}
+ +(UI.dme===f?'<div class="rxp dmep">'+EMO.map(function(e){return'<button data-act="dmi" data-e="'+e+'" data-f="'+f+'">'+e+'</button>'}).join('')+'</div>':'')+'</div>'}
 function dmSeen(f){var ids=dmTh(f).filter(function(c){return c.owner===ME&&!c.seen&&String(c.id).indexOf('tmp')!==0}).map(function(c){return c.id});if(!ids.length||!sb)return;CMT.forEach(function(c){if(ids.indexOf(c.id)>-1)c.seen=true});sb.from('comments').update({seen:true}).in('id',ids).then(function(){});nfBadge()}
 function dmPost(f,tx){if(!tx||!ME||!sb)return;var row={owner:f,pid:'dm',sid:'dm',author:myName(),body:tx.slice(0,600),author_id:ME,by_owner:false};
  CMT.push(Object.assign({id:'tmp'+Date.now(),created_at:new Date().toISOString(),seen:false},row));UI.dmv[f]='';UI.dme=null;render();
@@ -108,7 +108,7 @@ var _xv14=xAct;xAct=function(a,D2,b){
  if(a==='dmo'){var f=D2.f;UI.dm=UI.dm===f?null:f;UI.dme=null;if(UI.dm)dmSeen(f);render();if(UI.dm){var t=document.querySelector('.dmq');if(t)t.focus()}return 1}
  if(a==='dmsend'){var ta=document.querySelector('.dmq[data-f="'+D2.f+'"]'),tx=ta&&ta.value.trim();if(tx)dmPost(D2.f,tx);return 1}
  if(a==='dmemo'){UI.dme=UI.dme===D2.f?null:D2.f;render();return 1}
- if(a==='dmi'){var t2=document.querySelector('.dmq');if(t2){t2.value+=D2.e;UI.dmv[D2.f]=t2.value;t2.focus();t2.dispatchEvent(new Event('input'))}return 1}
+ if(a==='dmi'){UI.dme=null;dmPost(D2.f,D2.e);render();return 1}
  if(a==='fcol'){PR.fcol=PR.fcol||{};PR.fcol[D2.id]=!PR.fcol[D2.id];sp();render();return 1}
  if(a==='nfgo'){if(D2.dm){nfNav({a:'dm',f:D2.dm});return 1}var x=(PR.nf||[]).find(function(y){return y.id===D2.i});if(x)nfNav(x.g);return 1}
  if(a==='nfto'){var q=String(D2.t).split(':');closeM();if(q[0]==='set'){sec='set';FV=null;UI.hs=T(q[1]);UI.hlT=Date.now();render();scrollTo(0,0)}else if(q[0]==='sec'){setSec(q[1]);render()}else if(q[0]==='bell'){nfOpen('n')}return 1}

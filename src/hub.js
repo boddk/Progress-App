@@ -24,7 +24,7 @@ var _xv41=xAct;xAct=function(a,D2,b){
 
 var _rd41=render;render=function(){document.body.setAttribute('data-sec',sec);return _rd41.apply(this,arguments)};
 
-var _sd41=sideHtml;sideHtml=function(){var h=_sd41.apply(this,arguments);if(!PR.user)return h;var m=/<button class="ni[^"]*" data-act="sec" data-v="friends">[\s\S]*?<\/button>/.exec(h);if(m)h=h.replace(m[0],m[0]+'<button class="ni'+(sec==='friends'&&UI.chl?' on':'')+'" data-act="hchat">'+I('chat')+'<span>'+T('ch_t')+'</span></button>');return h};
+var _sd41=sideHtml;sideHtml=function(){var h=_sd41.apply(this,arguments);if(!PR.user)return h;var m=/<button class="ni[^"]*" data-act="sec" data-v="friends">[\s\S]*?<\/button>/.exec(h);if(m)h=h.replace(m[0],(UI.chl&&sec==='friends'?m[0].replace(/ on"/,'"'):m[0])+'<button class="ni'+(sec==='friends'&&UI.chl?' on':'')+'" data-act="hchat">'+I('chat')+'<span>'+T('ch_t')+'</span></button>');return h};
 /* ---- смахнуть плашку «Удалено» вниз ---- */
 (function(){var y0=null,dy=0,el=null;
  function dn(e){if(e.target.closest&&e.target.closest('button'))return;el=document.getElementById('ubar');if(!el||!el.classList.contains('on'))return;y0=(e.touches?e.touches[0]:e).clientY;dy=0;el.style.transition='none'}
