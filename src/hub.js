@@ -25,3 +25,13 @@ var _xv41=xAct;xAct=function(a,D2,b){
 var _rd41=render;render=function(){document.body.setAttribute('data-sec',sec);return _rd41.apply(this,arguments)};
 
 var _sd41=sideHtml;sideHtml=function(){var h=_sd41.apply(this,arguments);if(!PR.user)return h;var m=/<button class="ni[^"]*" data-act="sec" data-v="friends">[\s\S]*?<\/button>/.exec(h);if(m)h=h.replace(m[0],m[0]+'<button class="ni'+(sec==='friends'&&UI.chl?' on':'')+'" data-act="hchat">'+I('chat')+'<span>'+T('ch_t')+'</span></button>');return h};
+/* ---- смахнуть плашку «Удалено» вниз ---- */
+(function(){var y0=null,dy=0,el=null;
+ function dn(e){if(e.target.closest&&e.target.closest('button'))return;el=document.getElementById('ubar');if(!el||!el.classList.contains('on'))return;y0=(e.touches?e.touches[0]:e).clientY;dy=0;el.style.transition='none'}
+ function mv(e){if(y0===null)return;dy=Math.max(0,(e.touches?e.touches[0]:e).clientY-y0);el.style.transform='translate(-50%,'+dy+'px)';el.style.opacity=String(Math.max(.2,1-dy/90))}
+ function up(){if(y0===null)return;var e=el;y0=null;e.style.transition='';if(dy>28){clearTimeout(_ubt);e.classList.remove('on');setTimeout(function(){e.style.transform='';e.style.opacity=''},300)}else{e.style.transform='';e.style.opacity=''}}
+ document.addEventListener('touchstart',function(e){if(e.target.closest&&e.target.closest('#ubar'))dn(e)},{passive:true});
+ document.addEventListener('touchmove',function(e){if(y0!==null)mv(e)},{passive:true});
+ document.addEventListener('touchend',up);document.addEventListener('touchcancel',up);
+ document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('#ubar'))dn(e)});
+ document.addEventListener('mousemove',function(e){if(y0!==null)mv(e)});document.addEventListener('mouseup',up)})();
