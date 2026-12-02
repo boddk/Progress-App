@@ -108,4 +108,24 @@ setInterval(function(){if(UI.dm&&ME&&!document.hidden&&typeof loadComments==='fu
 ['focus','pageshow','online'].forEach(function(n){window.addEventListener(n,function(){if(UI.dm&&typeof loadComments==='function')loadComments()})});
 
 /* ===== после загрузки всех модулей один раз перерисовать (иконки и обёртки уже готовы) ===== */
+/* friend's Today items look like mine (read-only) */
+var _tsn19=tdSnap;tdSnap=function(){var r=_tsn19(),l=tdItems();r.items.forEach(function(q,i){var x=l[i];if(!x)return;var o=srcOf(x);q.g=x.grp||'';q.s=o?o.p.name:'';q.dl=tdl(x)||''});return r};
+function ftdRng(p){return'<div class="rw"><input type="range" min="0" max="100" step="5" value="'+p+'" style="--p:'+p+'%" disabled tabindex="-1"><div class="rt10"></div></div>'}
+function ftdItems(u,its,day,o2){
+ var arr=its.map(function(x,i){return{x:x,i:i}}),open=arr.filter(function(q){return q.x.p<100}),done=arr.filter(function(q){return q.x.p>=100}),h='',rx=typeof rxBar==='function';
+ function one(q){var x=q.x,ix=q.i,xk=x.i||('n'+ix),dn=x.p>=100,tk=o2.tk?(x.t||[]):[],hasT=(x.t||[]).length>0,mode=x.m==='c'?'check':(hasT?'agg':'slider');
+  var H='<div class="ti ftdi'+(dn?' done':'')+'"><div class="tr1">';
+  if(mode==='check')H+='<input type="checkbox" disabled tabindex="-1"'+(dn?' checked':'')+'>';
+  H+='<div style="flex:1;min-width:0"><div class="tn">'+esc(x.n)+'</div>'+(x.s?'<div class="sub">'+esc(x.s)+'</div>':'')+'</div>'+(x.dl?chip(x.dl,dn,'',false):'');
+  if(mode!=='check')H+='<span class="pct">'+x.p+'%</span>';
+  H+='</div>';
+  if(mode==='slider')H+=ftdRng(x.p);else if(mode==='agg')H+=bar('fti'+u.id+ix,x.p);
+  tk.forEach(function(t,j){var sl=t.m==='s',d2=t.p>=100;H+='<div class="sk"><div class="skr">'+(sl?'':'<input type="checkbox" disabled tabindex="-1"'+(d2?' checked':'')+'>')+'<span class="tn'+(d2?' dn':'')+'">'+esc(t.n)+'</span>'+(sl?'<span class="pct">'+t.p+'%</span>':'')+'</div>'+(sl?ftdRng(t.p):'')+(rx?rxBar(u.id,'ti',day,xk+'|'+j):'')+'</div>'});
+  H+=(rx?rxBar(u.id,'ti',day,xk):'')+'</div>';
+  return UI.zen?'<div class="card zc" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+H+'</div>':H}
+ var cur=null;
+ GR.forEach(function(g){var l=open.filter(function(q){return(q.x.g||'')===g[0]});if(!l.length)return;if(g[0])h+='<div class="grp">'+I(g[1],16)+' '+T(g[2])+'</div>';else if(open.length>l.length)h+='<div class="grp">'+I('any',16)+' '+T('g_any')+'</div>';h+=l.map(one).join('')});
+ open.filter(function(q){return GR.every(function(g){return(q.x.g||'')!==g[0]})}).forEach(function(q){h+=one(q)});
+ if(done.length)h+='<div class="grp">'+I('check',16)+' '+T('td_done')+' · '+done.length+'</div>'+done.map(one).join('');
+ return h}
 setTimeout(function(){try{render();if(UI.intro&&document.querySelector('#modal .tut'))modal(introHtml())}catch(e){}},0);
