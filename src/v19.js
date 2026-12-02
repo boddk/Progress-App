@@ -110,6 +110,22 @@ setInterval(function(){if(UI.dm&&ME&&!document.hidden&&typeof loadComments==='fu
 /* ===== после загрузки всех модулей один раз перерисовать (иконки и обёртки уже готовы) ===== */
 function dnHead(n){return'<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="tddn">'+I(UI.dnc?'cd':'cu',16)+' '+T('td_done')+' · '+n+'</button></div>'}
 function zcList(it,dk){function c(x){return'<div class="card zc" data-dg="d" data-di="'+x.id+'" style="padding:6px 10px;margin:0 0 12px;break-inside:avoid">'+titem(x,dk)+'</div>'}var o=it.filter(function(x){return!tdn(x)}),d=it.filter(tdn);return o.map(c).join('')+(d.length?dnHead(d.length)+(UI.dnc?'':d.map(c).join('')):'')}
+/* my card = friend's card, shared view toggles, one top bar in Together mode */
+function mcls(){var o=fsx();return(o.st?'':' nost')+(o.tk?'':' notk')}
+function duoMine(){var dk=dayKey(),its=S.today.filter(function(x){return x.day===dk}),pc=todayPct(),o2=fsx(),n=streakN(),
+ dt=new Date(Date.now()-6*36e5).toLocaleDateString(PR.lang,{day:'numeric',month:'short'}),dg='';
+ if(its.length){var fp={id:'tdm',seg:1,stages:its.map(function(x,i){return{id:'m'+i,name:x.name,m:'slider',v:tpr(x),tasks:[]}})};dg=o2.v==='pie'?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':barP(fp)}else dg=bar('zt',pc);
+ return'<div class="card tdf mc"><div class="pgh"><span style="display:flex;align-items:center;gap:10px;min-width:0">'+meAv(1)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(myName())+'</b></span><span class="bigpct" style="font-size:34px;margin-left:auto">'+pc+'%</span></div><div class="tdsub"><span class="muted small">'+I('today',14)+' '+T('today')+' · '+dt+(n>=2?' · 🔥 '+n+' '+T('streak_d'):'')+'</span><span class="sp"></span></div>'+dg+'</div>'}
+var _tc21=todayCard;todayCard=function(a,b,c){return UI.dmini?'':_tc21(a,b,c)};
+var _td21=todayHtml;todayHtml=function(){
+ if(!UI.duo)return _td21();
+ UI.dmini=1;var h;try{h=_td21()}finally{UI.dmini=0}
+ var m=h.match(/<div class="top stk">[\s\S]*?<\/div>/),fb=fsBar(),i=h.indexOf(fb),mk='<div class="duoc mine">';
+ if(!m||i<0||h.indexOf(mk)<0)return h;
+ h=h.replace(m[0],'').replace(/<div style="margin:2px 0 10px"><h2 class="pt"[\s\S]*?<\/h2><div class="muted small">[\s\S]*?<\/div><\/div>/,'');
+ i=h.indexOf(fb);
+ h=h.slice(0,i)+'<div class="duotop"><span></span>'+fb+m[0]+'</div>'+h.slice(i+fb.length);
+ return h.replace(mk,'<div class="duoc mine">'+duoMine())};
 /* friend's Today items look like mine (read-only) */
 var _tsn19=tdSnap;tdSnap=function(){var r=_tsn19(),l=tdItems();r.items.forEach(function(q,i){var x=l[i];if(!x)return;var o=srcOf(x);q.g=x.grp||'';q.s=o?o.p.name:'';q.dl=tdl(x)||''});return r};
 function ftdRng(p){return'<div class="rw"><input type="range" min="0" max="100" step="5" value="'+p+'" style="--p:'+p+'%" disabled tabindex="-1"><div class="rt10"></div></div>'}
