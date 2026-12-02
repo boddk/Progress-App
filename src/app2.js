@@ -51,7 +51,7 @@ function progCard(p,ro){
  h+=pie?'<div class="pieleg">'+pieEl(p,'',1)+lg+'</div>':barP(p)+lg;
  return h+'</section>'}
 function noteBlock(o,a,ro){if(UI.nt[o.id]&&!ro)return '<div class="nta"><textarea data-act="note" '+a+' placeholder="'+T('note_ph')+'">'+esc(o.note||'')+'</textarea></div>';return o.note?'<div class="nline">'+esc(o.note)+'</div>':''}
-function eaBar(o,a,st){var nt=st&&o.tasks.length;return '<div class="ea">'+chip(o.dl,false,a,true)+(o.dl?ib('dlx','x',a,T('delete')):'')+ib('nt','note',a,T('note'),(UI.nt[o.id]||o.note)?'on':'')+(nt?'':ib('tm',o.m==='slider'?'sl':'ck',a,T('type')))+ib('totoday','cal',a,T('sc_t'))+'<span class="sp"></span>'+ib(st?'sdel':'tdel','trash',a,T('delete'))+'</div>'}
+function eaBar(o,a,st){var nt=st&&o.tasks.length;return '<div class="ea">'+chip(o.dl,false,a,true)+(o.dl?ib('dlx','x',a,T('delete')):'')+ib('nt','note',a,T('note'),(UI.nt[o.id]||o.note)?'on':'')+(nt?'':ib('tm',o.m==='slider'?'sl':'ck',a,T('type')))+ib('totoday','tdin',a,T('sc_t'))+'<span class="sp"></span>'+ib(st?'sdel':'tdel','trash',a,T('delete'))+'</div>'}
 function taskHtml(p,s,t,e,ro){
  var a=ids(p.id,s.id,t.id),h='<div class="tk'+(tdone(t)?' done':'')+'" data-dg="t|'+p.id+'|'+s.id+'" data-di="'+t.id+'"><div class="tr1">';
  if(e)h+='<button class="grip">'+I('grip',18)+'</button>';
@@ -130,7 +130,7 @@ function titem(it,dk,earl){
  if(e)H+='</div><div class="tr1 edr">';
  if(mode!=='check')H+='<span class="pct" data-pc="'+it.id+'">'+pr+'%</span>';
  if(e&&!o&&!nt)H+=ib('tdm',it.m==='slider'?'sl':'ck',A,T('type'));
- H+=(e?ib('tdlater','arch',A,T('to_later')):'')+(earl?ib('tdmove','today',A,T('to_today')):'')+(e?ib('tddel','trash',A,T('delete')):'')+'</div>';
+ H+=(e?ib('tdlater','arch',A,T('to_later')):'')+(earl?ib('tdmove','tdin',A,T('to_today')):'')+(e?ib('tddel','trash',A,T('delete')):'')+'</div>';
  if(e&&PR.tod!==false)H+='<div class="acts" style="margin:2px 0 4px 34px">'+GR.map(function(g){return ib('tdgrp',g[1],A+' data-v="'+g[0]+'"',T(g[2]),(it.grp||'')===g[0]?'on':'')}).join('')+'</div>';
  if(mode==='slider')H+=rngT(it.id,pr);else if(mode==='agg')H+=bar('ti'+it.id,pr);
  if(!o){(it.tasks||[]).forEach(function(t,i){var B=A+' data-i="'+i+'"',sl=t.m==='slider';
