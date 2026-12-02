@@ -66,10 +66,11 @@ var _xv24=xAct;xAct=function(a,D2,b){if(a==='tddn'&&!PR.tdh){PR.tdh=1;sp()}retur
 /* ===== «Что нового»: версии, текущая раскрыта, остальные свёрнуты; внутри патчи ===== */
 function chlItems(c){return c.i.map(function(x){return'<li style="margin:3px 0">'+chlFmt(x)+'</li>'}).join('')}
 function chlDt(d){return new Date(d+'T12:00:00').toLocaleDateString(PR.lang,{day:'numeric',month:'long',year:'numeric'})}
-chlHtml=function(){var g={},ord=[];CHL.forEach(function(e){if(!g[e.v]){g[e.v]=[];ord.push(e.v)}g[e.v].push(e)});UI.chg=UI.chg||{};
- return ord.map(function(k,ix){var o=UI.chg[k]===undefined?ix===0:UI.chg[k],ps=g[k];
-  return'<div class="sub" style="background:var(--tr);border-radius:16px;padding:12px 14px;margin:0 0 8px"><button data-act="chlg" data-v="'+k+'" style="display:flex;width:100%;align-items:center;justify-content:space-between;padding:0"><b style="font-size:17px">v'+k+'</b><span class="muted small" style="display:inline-flex;align-items:center;gap:6px">'+chlDt(ps[0].d)+' '+I(o?'cu':'cd',14)+'</span></button>'+(o?ps.map(function(c){return'<div style="margin-top:10px"><div class="muted small">'+T('build')+' '+c.b+' · '+chlDt(c.d)+'</div><ul style="margin:4px 0 0;padding-left:18px">'+chlItems(c)+'</ul></div>'}).join(''):'')+'</div>'}).join('')};
-var _xv26=xAct;xAct=function(a,D2,b){if(a==='chlg'){UI.chg=UI.chg||{};var cur=UI.chg[D2.v];if(cur===undefined)cur=(CHL[0].v===D2.v);UI.chg[D2.v]=!cur;render();return 1}return _xv26(a,D2,b)};
+chlHtml=function(){var c=CHL[0],g={},ord=[];CHL.forEach(function(e){if(!g[e.v]){g[e.v]=[];ord.push(e.v)}g[e.v].push(e)});UI.chg=UI.chg||{};
+ var h='<div style="margin:0 0 14px"><div style="display:flex;gap:8px;align-items:baseline"><b style="font-size:17px">v'+c.v+'</b><span class="muted small">'+T('build')+' '+c.b+' · '+chlDt(c.d)+'</span></div><ul style="margin:6px 0 0;padding-left:18px">'+chlItems(c)+'</ul></div><div class="muted small" style="margin:6px 0 8px">'+T('chl_old')+'</div>';
+ return h+ord.map(function(k){var o=!!UI.chg[k],ps=g[k];
+  return'<div class="sub" style="background:var(--tr);border-radius:16px;padding:12px 14px;margin:0 0 8px"><button data-act="chlg" data-v="'+k+'" style="display:flex;width:100%;align-items:center;justify-content:space-between;padding:0"><b>v'+k+'</b><span class="muted small" style="display:inline-flex;align-items:center;gap:6px">'+chlDt(ps[0].d)+' '+I(o?'cu':'cd',14)+'</span></button>'+(o?ps.map(function(p){return'<div style="margin-top:10px"><div class="muted small">'+T('build')+' '+p.b+' · '+chlDt(p.d)+'</div><ul style="margin:4px 0 0;padding-left:18px">'+chlItems(p)+'</ul></div>'}).join(''):'')+'</div>'}).join('')};
+var _xv26=xAct;xAct=function(a,D2,b){if(a==='chlg'){UI.chg=UI.chg||{};UI.chg[D2.v]=!UI.chg[D2.v];var sc=document.querySelector('#modal div[style*="max-height:56vh"]'),st=sc?sc.scrollTop:0;if(typeof nfOpen==='function')nfOpen('u');else render();var s2=document.querySelector('#modal div[style*="max-height:56vh"]');if(s2)s2.scrollTop=st;return 1}return _xv26(a,D2,b)};
 (function(){var A={ru:{chl_old:'Прошлые версии',build:'патч'},en:{chl_old:'Earlier versions',build:'patch'},uk:{chl_old:'Попередні версії',build:'патч'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 
 /* ===== «Сегодня»: добавление из нижних списков не сдвигает страницу ===== */
@@ -85,3 +86,7 @@ document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.
 window.addEventListener('offline',function(){try{toast(T('off_n'))}catch(e){}});
 window.addEventListener('online',function(){try{toast(T('on_n'));if(typeof syPush==='function')syPush();if(typeof pushQueue==='function'&&PR.nt)pushQueue()}catch(e){}});
 (function(){var A={ru:{off_n:'Нет сети. Всё сохраняется на устройстве и отправится позже',on_n:'Сеть вернулась, синхронизирую'},en:{off_n:'No connection. Changes are saved on this device and will sync later',on_n:'Back online, syncing'},uk:{off_n:'Немає мережі. Усе зберігається на пристрої й відправиться пізніше',on_n:'Мережа повернулась, синхронізую'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+
+/* ===== тихое обновление: та же сборка, но новая ревизия -> плашка «Обновить» ===== */
+updCheck=function(){if(location.protocol==='file:'||!navigator.onLine)return;try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&(d.b>BLD||(d.b===BLD&&(d.r||0)>(typeof REV==='number'?REV:0))))updShow(d)}).catch(function(){})}catch(e){}};
+var _us19=updShow;updShow=function(d){var k=d.b+'.'+(d.r||0);if(UPN===k)return;_us19(d);UPN=k};
