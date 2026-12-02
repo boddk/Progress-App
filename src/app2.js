@@ -150,7 +150,7 @@ function todayHtml(){
  var dk=dayKey(),items=S.today.filter(function(x){return x.day===dk}),earl=S.today.filter(function(x){return x.day<dk&&!tdn(x)}),w=wide(),tod=PR.tod!==false,pc=todayPct(),dn=items.filter(function(x){return tdn(x)}).length,all=items,items=items.filter(function(x){return!tdn(x)}),dnl=all.filter(function(x){return tdn(x)});
  var h='<div class="top stk"><span class="sp"></span>'+ib('tduo','users','',T('duo_t'),UI.duo?'on':'')+ib('tdtl','hours','',T('tm_tl'),UI.tl?'on':'')+ib('todtog','any','',T('tod_toggle'),tod?'on':'')+ib('tdshare','share','',T('td_share'))+ib('pickop','impt','',T('from_p'))+ib('zen','zen','data-p="today"',T('zen'))+'</div><div style="margin:2px 0 10px"><h2 class="pt" style="margin:0">'+T('today')+'</h2><div class="muted small">'+new Date(Date.now()-6*36e5).toLocaleDateString(PR.lang,{weekday:'long',day:'numeric',month:'long'})+'</div></div>';
  if(all.length)h+=todayCard(all,pc,dn);
- if(w&&cmoOn())h+=composer();
+
  if(!all.length&&!earl.length)h+='<div class="empty">'+T('today_empty')+'</div>';
  if(tod)GR.forEach(function(g){var l=items.filter(function(x){return(x.grp||'')===g[0]});if(!l.length)return;h+=(g[0]?'<div class="grp" data-gg="'+g[0]+'">'+I(g[1],16)+' '+T(g[2])+'</div>':(items.length>l.length?'<div class="grp" data-gg="">'+I('any',16)+' '+T('g_any')+'</div>':''))+l.map(function(x){return titem(x,dk)}).join('')});
  else h+=items.map(function(x){return titem(x,dk)}).join('');
@@ -158,7 +158,7 @@ function todayHtml(){
  if(earl.length)h+='<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="earl">'+I(UI.earl?'cu':'cd',16)+' '+T('earlier')+' · '+earl.length+'</button></div>'+(UI.earl?earl.map(function(x){return titem(x,dk,true)}).join(''):'');
  if(S.later.length)h+='<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="lateropen">'+I(UI.later?'cu':'cd',16)+' '+T('later')+' · '+S.later.length+'</button></div>'+(UI.later?S.later.map(function(x){var A='data-id="'+x.id+'"';return'<div class="ti"><div class="tr1"><div class="tn" style="flex:1">'+esc(x.name)+'</div>'+ib('lt2td','today',A,T('to_today'))+ib('ltdel','trash',A,T('delete'))+'</div></div>'}).join(''):'');
  h+='<p class="muted small" style="margin:16px 4px">'+T('day_rule')+'</p>';
- if(!w&&cmoOn())h+=composer();
+ if(cmoOn())h+=composer();
  h+='<div class="fabs"><span class="pill">'+ib('tedit','pen','',T('edit'),UI.tedit?'on':'')+'</span><button class="fab'+(cmoOn()?' x':'')+'" data-act="cmto" title="'+T('add')+'">'+I('plus',26)+'</button></div>';
  return h}
 function inToday(p,s,k){var dk=dayKey();return S.today.some(function(x){return x.day===dk&&x.src&&x.src.p===p&&x.src.s===s&&(x.src.k||'')===(k||'')})}
