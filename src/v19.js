@@ -21,3 +21,42 @@ var _pp19=ppct;ppct=function(p){return p&&p.rp!=null?p.rp:_pp19(p)};
 var _sp19=spct;spct=function(s){return s&&s.rp!=null?s.rp:_sp19(s)};
 /* меню «Скрыть»: после нажатия список не прыгает вверх */
 var _shr19=shRefresh;shRefresh=function(){var l=document.querySelector('#modal .vtl'),t=l?l.scrollTop:0;_shr19.apply(this,arguments);var l2=document.querySelector('#modal .vtl');if(l2&&t)l2.scrollTop=t};
+
+/* ===== палитры: чай (бывшая мята), мята (бирюзовая), роза (красная), вишня ===== */
+PAL.tea=PAL.mint;
+PAL.mint={l:{bg:'#d3f1ee',cd:'#ecfaf8',tx:'#12383a',mu:'#4e8c8c',tr:'#bfe6e2'},d:{bg:'#0a1a1b',cd:'#122628',tx:'#d6f2f0',mu:'#6fa5a6',tr:'#1b3436'}};
+PAL.rose={l:{bg:'#f6dcdc',cd:'#fdf1f0',tx:'#3f1d1f',mu:'#a0585d',tr:'#eec3c4'},d:{bg:'#1f1012',cd:'#2c181a',tx:'#f6dedf',mu:'#b27d80',tr:'#402326'}};
+PAL.cherry={l:{bg:'#ecd0d8',cd:'#f8e8ec',tx:'#3a1020',mu:'#8f4a5e',tr:'#e0b9c4'},d:{bg:'#190810',cd:'#260f1a',tx:'#f1d6df',mu:'#a8697c',tr:'#391627'}};
+if(ACC.indexOf('#9b1b3a')<0)ACC.splice(8,0,'#9b1b3a');
+if(!PR.v19){if(PR.pal==='mint')PR.pal='tea';PR.v19=1;sp();try{applyTheme()}catch(e){}}
+/* ===== шрифты ===== */
+FONTS.rubm='"Rubik Mono One","Unbounded",sans-serif';FONTS.russo='"Russo One","Montserrat",sans-serif';FONTS.osw='"Oswald","Roboto Condensed",sans-serif';FONTS.cour='"Courier New",Courier,monospace';
+var FGR=[['fg_s',['sans','geo','grot','rub','narrow','round','soft']],['fg_b',['wide','bold','rubm','russo','osw']],['fg_f',['serif','book','slab','disp']],['fg_m',['mono','cour']]],FNM={sans:'Sans',narrow:'Narrow',geo:'Manrope',serif:'Serif',book:'Lora',round:'Round',mono:'Mono',bold:'Montserrat',wide:'Unbounded',grot:'Grotesk',slab:'Slab',disp:'Playfair',rub:'Rubik',soft:'Comfortaa',rubm:'Rubik Mono',russo:'Russo One',osw:'Oswald',cour:'Courier New'};
+function fontPick(){return FGR.map(function(g){return'<div class="fgl">'+T(g[0])+'</div><div class="seg wrap">'+g[1].map(function(k){return'<button data-act="font" data-v="'+k+'"'+(PR.font===k?' class="on"':'')+' style="font-family:'+FONTS[k].replace(/"/g,"'")+'">'+FNM[k]+' Абв</button>'}).join('')+'</div>'}).join('')}
+/* ===== настройки по группам ===== */
+function sGroup(name,items){return items.length?'<div class="card sgrp"><h2 class="sgh">'+name+'</h2>'+items.join('')+'</div>':''}
+var _sh20=setHtml;setHtml=function(){var h=_sh20(),t=document.createElement('div');t.innerHTML=h;var ch=[].slice.call(t.children),cards=ch.filter(function(e){return e.classList.contains('card')});if(cards.length<9||!cards[0].querySelector('[data-act="lang"]'))return h;
+ var G={v:[],n:[],d:[],a:[]},rest=[],ci=0,fin=[],K=function(k){return(T(k)||'').slice(0,8)};
+ var fb=[].slice.call(t.querySelectorAll('.setcol')).find(function(c){var m=c.querySelector('.muted');return m&&m.textContent.trim()===T('font')});if(fb){var sg=fb.querySelector('.seg');if(sg)sg.outerHTML=fontPick()}
+ var tut=null;
+ ch.forEach(function(e){if(e.classList.contains('pt'))return;var tx=e.textContent.trim();
+  if(/^Progress v/.test(tx)||e.querySelector('[data-act="nftab"]')){fin.push(e);return}
+  if(e.classList.contains('card')){var g;ci++;if(ci<=3)g='v';else if(ci<=6)g='d';else if(ci<=8)g='a';else if(ci===9)g='n';else if(tx.indexOf(K('nt_lead'))===0||tx.indexOf(K('dnd_s'))===0||tx.indexOf(K('pf_t'))===0)g='n';else if(tx.indexOf(K('sy_t'))===0)g='d';else if(tx.indexOf(K('dev_t'))===0)g='a';else{rest.push(e);return}
+   if(ci===7){var bt=e.querySelector('button[data-act="sec"][data-v="me"]'),rw=e.querySelector('.setrow');if(bt&&rw){bt.remove();rw.setAttribute('data-act','sec');rw.setAttribute('data-v','me');rw.style.cursor='pointer'}}
+   if(ci===8){var tb=e.querySelector('[data-act="tut"]');if(tb){tut=tb.parentNode.cloneNode(true);tb.parentNode.remove()}var ln=e.querySelector('a.tgb');if(ln)ln.insertAdjacentHTML('afterend','<div class="muted small" style="margin-top:10px;white-space:normal">'+T('fb_d')+'</div>')}
+   e.classList.remove('card');e.classList.add('sub');G[g].push(e.outerHTML);return}
+  if(tx.indexOf(K('tp_hint'))===0||e.classList.contains('muted')){var m='<div class="sub mt">'+e.outerHTML+'</div>';G.a.push(m);return}
+  rest.push(e)});
+ if(tut)G.v.push('<div class="sub">'+tut.innerHTML+'</div>');
+ var hd=ch.filter(function(e){return e.classList.contains('pt')}).map(function(e){return e.outerHTML}).join('');
+ return hd+sGroup(T('sg_v'),G.v)+sGroup(T('sg_n'),G.n)+sGroup(T('sg_d'),G.d)+sGroup(T('sg_a'),G.a)+rest.map(function(e){return e.outerHTML}).join('')+fin.map(function(e){return e.outerHTML}).join('')};
+/* ===== «Сделанные»: подсказка при первом выполнении ===== */
+var _th20=todayHtml;todayHtml=function(){var h=_th20();if(PR.tdh)return h;var i=h.indexOf('data-act="tddn">');if(i<0)return h;h=h.slice(0,i)+'data-act="tddn" class="tdhl">'+h.slice(i+16);var j=h.indexOf('</div>',i);return h.slice(0,j+6)+'<div class="tdhn">'+T('td_hn')+'</div>'+h.slice(j+6)};
+var _xv24=xAct;xAct=function(a,D2,b){if(a==='tddn'&&!PR.tdh){PR.tdh=1;sp()}return _xv24(a,D2,b)};
+/* ===== свайп от левого края = назад ===== */
+(function(){var sx=0,sy=0,on=false,dx=0,mn=null,bk=function(){var q=[].slice.call(document.querySelectorAll('main .top button, main .top .icon, main .top [data-act]'));return q.find(function(b){return b.innerHTML.indexOf(P.back)>-1})};
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!document.querySelector('#modal .dlg')&&!!bk();sx=t.clientX;sy=t.clientY;dx=0;mn=document.querySelector('main')},{passive:true});
+ document.addEventListener('touchmove',function(e){if(!on)return;var t=e.touches[0];dx=t.clientX-sx;var dy=Math.abs(t.clientY-sy);if(dy>Math.abs(dx)*1.2&&dx<30){on=false;if(mn){mn.style.transition='transform .2s,opacity .2s';mn.style.transform='';mn.style.opacity=''}return}if(dx>0&&mn){if(e.cancelable)e.preventDefault();mn.style.transition='none';mn.style.transform='translateX('+Math.min(dx,260)*.55+'px)';mn.style.opacity=String(Math.max(.4,1-dx/520))}},{passive:false});
+ document.addEventListener('touchend',function(){if(!on)return;on=false;var m=mn;if(!m)return;if(dx>90){var b=bk();m.style.transition='';m.style.transform='';m.style.opacity='';if(b){b.click();setTimeout(function(){var n=document.querySelector('main');if(n){n.classList.remove('swin');void n.offsetWidth;n.classList.add('swin')}},0)}}else{m.style.transition='transform .2s,opacity .2s';m.style.transform='';m.style.opacity=''}dx=0});
+ document.addEventListener('touchcancel',function(){on=false;if(mn){mn.style.transform='';mn.style.opacity=''}})})();
+(function(){var A={ru:{sg_v:'Вид',sg_n:'Уведомления и пуши',sg_d:'Данные',sg_a:'Аккаунт и помощь',fg_s:'Простые',fg_b:'Жирные',fg_f:'С засечками',fg_m:'Печатные',fb_d:'Нашёл баг, недочёт или есть идея? Напиши сюда же, в Telegram — это моя обратная связь.',td_hn:'Здесь лежат все сделанные задачи',pal_tea:'Чай',pal_cherry:'Вишня'},en:{sg_v:'Look',sg_n:'Notifications & pushes',sg_d:'Data',sg_a:'Account & help',fg_s:'Simple',fg_b:'Bold',fg_f:'Serif',fg_m:'Typewriter',fb_d:'Found a bug or have an idea? Message me on Telegram — that is my feedback line.',td_hn:'All your completed tasks live here',pal_tea:'Tea',pal_cherry:'Cherry'},uk:{sg_v:'Вигляд',sg_n:'Сповіщення та пуші',sg_d:'Дані',sg_a:'Акаунт і допомога',fg_s:'Прості',fg_b:'Жирні',fg_f:'З засічками',fg_m:'Друкарські',fb_d:'Знайшов баг чи є ідея? Напиши сюди, в Telegram — це мій зворотний зв’язок.',td_hn:'Тут лежать усі виконані завдання',pal_tea:'Чай',pal_cherry:'Вишня'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();

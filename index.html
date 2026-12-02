@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" href="icon-512.png?v=2"><link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;500;600&family=Manrope:wght@400;500;600&family=PT+Serif:wght@400;700&family=Lora:wght@400;500;600&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;700;800&family=Unbounded:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Roboto+Slab:wght@400;500;700&family=Playfair+Display:wght@400;500;700&family=Rubik:wght@400;500;700&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;500;600&family=Manrope:wght@400;500;600&family=PT+Serif:wght@400;700&family=Lora:wght@400;500;600&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;700;800&family=Unbounded:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Roboto+Slab:wght@400;500;700&family=Playfair+Display:wght@400;500;700&family=Rubik:wght@400;500;700&family=Comfortaa:wght@400;500;700&family=Russo+One&family=Rubik+Mono+One&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3ede1;--cd:#fbf8f1;--tx:#38332b;--mu:#8a8274;--tr:#ebe4d4;--bd:rgba(0,0,0,.08);--ac:#b98a6c;--sh:0 1px 2px rgba(60,40,10,.06),0 12px 28px -14px rgba(60,40,10,.22);--dgn:#6f9a6b;--dyl:#b08a2e;--drd:#c4584a;--dov:#8a5bb5;--ff:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -521,6 +521,21 @@ a.lnk,.lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;c
 <input type="file" id="ph" accept="*/*" hidden>
 <input type="file" id="pf" accept="image/*" hidden>
 <input type="file" id="bgf" accept="image/*" hidden>
+
+<style>
+.sgrp{padding:16px}.sgrp>.sgh{font-size:20px;margin:0 0 6px 2px}
+.sgrp .sub{background:var(--tr);border-radius:20px;padding:14px 16px;margin:10px 0 0;box-shadow:none;border:0}
+.sgrp .sub h2{font-size:15px;margin:0 0 6px!important;color:var(--mu);font-weight:600}
+.sgrp .sub .setrow+.setrow{border-color:color-mix(in srgb,var(--tx) 10%,transparent)}
+.sgrp .sub.mt{background:none;padding:6px 4px}
+.setrow>.icon{margin-right:-6px;flex:none}
+.fgl{font-size:12px;color:var(--mu);margin:10px 0 4px}.fgl:first-child{margin-top:0}
+.tdhl{color:var(--ac)!important;animation:tdp 1.6s ease-in-out infinite}@keyframes tdp{50%{opacity:.45}}
+.tdhn{font-size:12.5px;color:var(--ac);margin:-4px 0 8px 24px}
+@keyframes swin{from{transform:translateX(-26px);opacity:.55}to{transform:none;opacity:1}}main.swin{animation:swin .26s ease-out}
+@media(min-width:900px){#shell.unp #sbt{z-index:41}#bellfix{z-index:41}#shell.unp #side{padding-top:66px}}
+@media(max-width:899px){#nav{zoom:1.05}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -570,7 +585,7 @@ UI={edit:false,all:false,add:null,nm:'check',tpl:'',q:'',nt:{},menu:null,fsec:'f
 root=document.documentElement,app=document.getElementById('app');
 try{PR=JSON.parse(LS('prog_prefs')||'{}')||{}}catch(e){PR={}}
 if(!PR.lang||!PR.v6){PR.lang=(navigator.language||'').slice(0,2)==='uk'?'uk':'ru'}
-var FR=!PR.mode&&!PR.pal&&!PR.acc;if(FR){PR.mode='dark';PR.pal='pure';PR.acc='#0ca678';PR.dlp='vivid';PR.bc='vivid';PR.grad=2;PR.font='geo';PR.v6=1}PR.mode=PR.mode||'auto';PR.pal=PR.pal||'pastel';PR.acc=PR.acc||ACC[0];PR.font=PR.font||'geo';PR.blur=(PR.blur==null?12:PR.blur);if(PR.tod===undefined)PR.tod=true;PR.dlp=PR.dlp||'soft';if(PR.pin===undefined)PR.pin=true;PR.bc=PR.bc||'pastel';PR.seen=PR.seen||{};PR.prof=PR.prof||{name:'',un:'',photo:''};PR.ovv=PR.ovv||'list';
+var FR=!PR.mode&&!PR.pal&&!PR.acc;if(FR){PR.mode='dark';PR.pal='pure';PR.acc='#0ca678';PR.dlp='neon';PR.bc='neon';PR.grad=2;PR.font='wide';PR.v6=1}PR.mode=PR.mode||'auto';PR.pal=PR.pal||'pastel';PR.acc=PR.acc||ACC[0];PR.font=PR.font||'wide';PR.blur=(PR.blur==null?12:PR.blur);if(PR.tod===undefined)PR.tod=true;PR.dlp=PR.dlp||'neon';if(PR.pin===undefined)PR.pin=true;PR.bc=PR.bc||'neon';PR.seen=PR.seen||{};PR.prof=PR.prof||{name:'',un:'',photo:''};PR.ovv=PR.ovv||'list';
 if(!PR.v7){PR.font='geo';PR.v7=1;sp0()}
 if(!PR.v6){PR.font='sans';if(PR.acc==='#4d4d52')PR.acc=ACC[0];PR.v6=1;sp0()}
 function sp0(){try{localStorage.setItem('prog_prefs',JSON.stringify(PR))}catch(e){}}
@@ -2260,7 +2275,7 @@ setTimeout(updCheck,4000);setInterval(updCheck,12e4);['focus','pageshow','online
 /* v18: Today pick accordion + sticky confirm, collapse memory, schedule at deadline */
 (function(){var A={ru:{pk_ok:'Добавить выбранное',sc_dl:'В день дедлайна'},en:{pk_ok:'Add selected',sc_dl:'On the deadline'},uk:{pk_ok:'Додати вибране',sc_dl:'У день дедлайну'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 UI.pko=UI.pko||{};
-PR.tdc=PR.tdc||{};if(PR.tdc.d!==undefined)UI.dnc=PR.tdc.d;if(PR.tdc.e!==undefined)UI.earl=PR.tdc.e;if(PR.tdc.l!==undefined)UI.later=PR.tdc.l;
+PR.tdc=PR.tdc||{};UI.dnc=PR.tdc.d!==undefined?PR.tdc.d:true;if(PR.tdc.e!==undefined)UI.earl=PR.tdc.e;if(PR.tdc.l!==undefined)UI.later=PR.tdc.l;
 function pickHtml(){var h='<h2 style="margin:0 30px 8px 0">'+T('from_p')+'</h2>',n=0,sel=Object.keys(UI.pick||{}).filter(function(k){return UI.pick[k]}).length;
  S.projects.filter(function(p){return !p.arch}).forEach(function(p){var r='',c=0,cs=0;p.stages.forEach(function(s){
   function row(t){var key=p.id+'|'+s.id+'|'+(t?t.id:'');if(UI.pick[key])cs++;c++;return '<label class="ev"><input type="checkbox" data-act="pk" data-key="'+key+'"'+(UI.pick[key]?' checked':'')+'><span style="flex:1">'+esc(t?t.name:s.name)+(t?'<br><small class="muted">'+esc(s.name)+'</small>':'')+'</span></label>'}
@@ -2353,10 +2368,50 @@ var _pp19=ppct;ppct=function(p){return p&&p.rp!=null?p.rp:_pp19(p)};
 var _sp19=spct;spct=function(s){return s&&s.rp!=null?s.rp:_sp19(s)};
 /* меню «Скрыть»: после нажатия список не прыгает вверх */
 var _shr19=shRefresh;shRefresh=function(){var l=document.querySelector('#modal .vtl'),t=l?l.scrollTop:0;_shr19.apply(this,arguments);var l2=document.querySelector('#modal .vtl');if(l2&&t)l2.scrollTop=t};
+
+/* ===== палитры: чай (бывшая мята), мята (бирюзовая), роза (красная), вишня ===== */
+PAL.tea=PAL.mint;
+PAL.mint={l:{bg:'#d3f1ee',cd:'#ecfaf8',tx:'#12383a',mu:'#4e8c8c',tr:'#bfe6e2'},d:{bg:'#0a1a1b',cd:'#122628',tx:'#d6f2f0',mu:'#6fa5a6',tr:'#1b3436'}};
+PAL.rose={l:{bg:'#f6dcdc',cd:'#fdf1f0',tx:'#3f1d1f',mu:'#a0585d',tr:'#eec3c4'},d:{bg:'#1f1012',cd:'#2c181a',tx:'#f6dedf',mu:'#b27d80',tr:'#402326'}};
+PAL.cherry={l:{bg:'#ecd0d8',cd:'#f8e8ec',tx:'#3a1020',mu:'#8f4a5e',tr:'#e0b9c4'},d:{bg:'#190810',cd:'#260f1a',tx:'#f1d6df',mu:'#a8697c',tr:'#391627'}};
+if(ACC.indexOf('#9b1b3a')<0)ACC.splice(8,0,'#9b1b3a');
+if(!PR.v19){if(PR.pal==='mint')PR.pal='tea';PR.v19=1;sp();try{applyTheme()}catch(e){}}
+/* ===== шрифты ===== */
+FONTS.rubm='"Rubik Mono One","Unbounded",sans-serif';FONTS.russo='"Russo One","Montserrat",sans-serif';FONTS.osw='"Oswald","Roboto Condensed",sans-serif';FONTS.cour='"Courier New",Courier,monospace';
+var FGR=[['fg_s',['sans','geo','grot','rub','narrow','round','soft']],['fg_b',['wide','bold','rubm','russo','osw']],['fg_f',['serif','book','slab','disp']],['fg_m',['mono','cour']]],FNM={sans:'Sans',narrow:'Narrow',geo:'Manrope',serif:'Serif',book:'Lora',round:'Round',mono:'Mono',bold:'Montserrat',wide:'Unbounded',grot:'Grotesk',slab:'Slab',disp:'Playfair',rub:'Rubik',soft:'Comfortaa',rubm:'Rubik Mono',russo:'Russo One',osw:'Oswald',cour:'Courier New'};
+function fontPick(){return FGR.map(function(g){return'<div class="fgl">'+T(g[0])+'</div><div class="seg wrap">'+g[1].map(function(k){return'<button data-act="font" data-v="'+k+'"'+(PR.font===k?' class="on"':'')+' style="font-family:'+FONTS[k].replace(/"/g,"'")+'">'+FNM[k]+' Абв</button>'}).join('')+'</div>'}).join('')}
+/* ===== настройки по группам ===== */
+function sGroup(name,items){return items.length?'<div class="card sgrp"><h2 class="sgh">'+name+'</h2>'+items.join('')+'</div>':''}
+var _sh20=setHtml;setHtml=function(){var h=_sh20(),t=document.createElement('div');t.innerHTML=h;var ch=[].slice.call(t.children),cards=ch.filter(function(e){return e.classList.contains('card')});if(cards.length<9||!cards[0].querySelector('[data-act="lang"]'))return h;
+ var G={v:[],n:[],d:[],a:[]},rest=[],ci=0,fin=[],K=function(k){return(T(k)||'').slice(0,8)};
+ var fb=[].slice.call(t.querySelectorAll('.setcol')).find(function(c){var m=c.querySelector('.muted');return m&&m.textContent.trim()===T('font')});if(fb){var sg=fb.querySelector('.seg');if(sg)sg.outerHTML=fontPick()}
+ var tut=null;
+ ch.forEach(function(e){if(e.classList.contains('pt'))return;var tx=e.textContent.trim();
+  if(/^Progress v/.test(tx)||e.querySelector('[data-act="nftab"]')){fin.push(e);return}
+  if(e.classList.contains('card')){var g;ci++;if(ci<=3)g='v';else if(ci<=6)g='d';else if(ci<=8)g='a';else if(ci===9)g='n';else if(tx.indexOf(K('nt_lead'))===0||tx.indexOf(K('dnd_s'))===0||tx.indexOf(K('pf_t'))===0)g='n';else if(tx.indexOf(K('sy_t'))===0)g='d';else if(tx.indexOf(K('dev_t'))===0)g='a';else{rest.push(e);return}
+   if(ci===7){var bt=e.querySelector('button[data-act="sec"][data-v="me"]'),rw=e.querySelector('.setrow');if(bt&&rw){bt.remove();rw.setAttribute('data-act','sec');rw.setAttribute('data-v','me');rw.style.cursor='pointer'}}
+   if(ci===8){var tb=e.querySelector('[data-act="tut"]');if(tb){tut=tb.parentNode.cloneNode(true);tb.parentNode.remove()}var ln=e.querySelector('a.tgb');if(ln)ln.insertAdjacentHTML('afterend','<div class="muted small" style="margin-top:10px;white-space:normal">'+T('fb_d')+'</div>')}
+   e.classList.remove('card');e.classList.add('sub');G[g].push(e.outerHTML);return}
+  if(tx.indexOf(K('tp_hint'))===0||e.classList.contains('muted')){var m='<div class="sub mt">'+e.outerHTML+'</div>';G.a.push(m);return}
+  rest.push(e)});
+ if(tut)G.v.push('<div class="sub">'+tut.innerHTML+'</div>');
+ var hd=ch.filter(function(e){return e.classList.contains('pt')}).map(function(e){return e.outerHTML}).join('');
+ return hd+sGroup(T('sg_v'),G.v)+sGroup(T('sg_n'),G.n)+sGroup(T('sg_d'),G.d)+sGroup(T('sg_a'),G.a)+rest.map(function(e){return e.outerHTML}).join('')+fin.map(function(e){return e.outerHTML}).join('')};
+/* ===== «Сделанные»: подсказка при первом выполнении ===== */
+var _th20=todayHtml;todayHtml=function(){var h=_th20();if(PR.tdh)return h;var i=h.indexOf('data-act="tddn">');if(i<0)return h;h=h.slice(0,i)+'data-act="tddn" class="tdhl">'+h.slice(i+16);var j=h.indexOf('</div>',i);return h.slice(0,j+6)+'<div class="tdhn">'+T('td_hn')+'</div>'+h.slice(j+6)};
+var _xv24=xAct;xAct=function(a,D2,b){if(a==='tddn'&&!PR.tdh){PR.tdh=1;sp()}return _xv24(a,D2,b)};
+/* ===== свайп от левого края = назад ===== */
+(function(){var sx=0,sy=0,on=false,dx=0,mn=null,bk=function(){var q=[].slice.call(document.querySelectorAll('main .top button, main .top .icon, main .top [data-act]'));return q.find(function(b){return b.innerHTML.indexOf(P.back)>-1})};
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!document.querySelector('#modal .dlg')&&!!bk();sx=t.clientX;sy=t.clientY;dx=0;mn=document.querySelector('main')},{passive:true});
+ document.addEventListener('touchmove',function(e){if(!on)return;var t=e.touches[0];dx=t.clientX-sx;var dy=Math.abs(t.clientY-sy);if(dy>Math.abs(dx)*1.2&&dx<30){on=false;if(mn){mn.style.transition='transform .2s,opacity .2s';mn.style.transform='';mn.style.opacity=''}return}if(dx>0&&mn){if(e.cancelable)e.preventDefault();mn.style.transition='none';mn.style.transform='translateX('+Math.min(dx,260)*.55+'px)';mn.style.opacity=String(Math.max(.4,1-dx/520))}},{passive:false});
+ document.addEventListener('touchend',function(){if(!on)return;on=false;var m=mn;if(!m)return;if(dx>90){var b=bk();m.style.transition='';m.style.transform='';m.style.opacity='';if(b){b.click();setTimeout(function(){var n=document.querySelector('main');if(n){n.classList.remove('swin');void n.offsetWidth;n.classList.add('swin')}},0)}}else{m.style.transition='transform .2s,opacity .2s';m.style.transform='';m.style.opacity=''}dx=0});
+ document.addEventListener('touchcancel',function(){on=false;if(mn){mn.style.transform='';mn.style.opacity=''}})})();
+(function(){var A={ru:{sg_v:'Вид',sg_n:'Уведомления и пуши',sg_d:'Данные',sg_a:'Аккаунт и помощь',fg_s:'Простые',fg_b:'Жирные',fg_f:'С засечками',fg_m:'Печатные',fb_d:'Нашёл баг, недочёт или есть идея? Напиши сюда же, в Telegram — это моя обратная связь.',td_hn:'Здесь лежат все сделанные задачи',pal_tea:'Чай',pal_cherry:'Вишня'},en:{sg_v:'Look',sg_n:'Notifications & pushes',sg_d:'Data',sg_a:'Account & help',fg_s:'Simple',fg_b:'Bold',fg_f:'Serif',fg_m:'Typewriter',fb_d:'Found a bug or have an idea? Message me on Telegram — that is my feedback line.',td_hn:'All your completed tasks live here',pal_tea:'Tea',pal_cherry:'Cherry'},uk:{sg_v:'Вигляд',sg_n:'Сповіщення та пуші',sg_d:'Дані',sg_a:'Акаунт і допомога',fg_s:'Прості',fg_b:'Жирні',fg_f:'З засічками',fg_m:'Друкарські',fb_d:'Знайшов баг чи є ідея? Напиши сюди, в Telegram — це мій зворотний зв’язок.',td_hn:'Тут лежать усі виконані завдання',pal_tea:'Чай',pal_cherry:'Вишня'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.4',BLD=18,VDT='2026-12-02';
+var VER='1.4',BLD=19,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
+{v:'1.4',b:19,d:'2026-12-02',s:'настройки по группам, палитры, шрифты',i:['Настройки собраны в большие группы: Вид, Уведомления и пуши, Данные, Аккаунт и помощь','Новые палитры: «Чай» (прежняя мята), бирюзовая «Мята», красная «Роза» и тёмная «Вишня», акцент «Вишня»','Шрифты по категориям; добавлены жирные (Rubik Mono, Russo One, Oswald) и печатный Courier New','По умолчанию: цвета сроков и полос — неон, шрифт Unbounded','Сегодня: «Сделанные» по умолчанию свёрнуты, первая подсказка появляется после первого выполненного пункта','Свайп от левого края экрана — назад','Колокольчик на компьютере всегда слева сверху и не прыгает при открытии боковой панели','Аккаунт без дубля, в «Поддержке» — обратная связь через Telegram; нижнее меню на телефоне чуть крупнее']},
 {v:'1.4',b:18,imp:1,d:'2026-12-02',s:'настройки пушей, скрытое в «Поделиться»',i:['Настройки → «Какие пуши присылать»: чаты, комментарии, реакции, заявки, дедлайны и подталкивания можно включать по отдельности','Пуши об обновлениях: все / важные и крупные / только важные / выключены. Плашка «Доступно обновление» в приложении показывается всегда','Напоминание раз в день в выбранное время, если есть незавершённые проекты','Скрытые этапы больше не занижают процент проекта и выглядят как «звёздный» блюр, а не серая плашка','Меню «Скрыть» в «Поделиться»: список больше не прыгает вверх после нажатия']},
 {v:'1.3.1',b:17,d:'2026-12-02',s:'фон в картинке «Поделиться»',i:['Исправлено: «Фон как в приложении» в «Поделиться → Картинка» не рисовал градиенты «Северное сияние», «Вертикальный» и «Диагональный» — теперь рисует все']},
 {v:'1.3.1',b:16,d:'2026-12-02',s:'исправлена кнопка «вниз» в чате',i:['Исправлено: кнопка «вниз» в чате уезжала в сторону и не прокручивала чат','В чате показываются последние 100 сообщений, остальные остаются в базе']},

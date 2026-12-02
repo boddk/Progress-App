@@ -1,7 +1,7 @@
 /* v18: Today pick accordion + sticky confirm, collapse memory, schedule at deadline */
 (function(){var A={ru:{pk_ok:'Добавить выбранное',sc_dl:'В день дедлайна'},en:{pk_ok:'Add selected',sc_dl:'On the deadline'},uk:{pk_ok:'Додати вибране',sc_dl:'У день дедлайну'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 UI.pko=UI.pko||{};
-PR.tdc=PR.tdc||{};if(PR.tdc.d!==undefined)UI.dnc=PR.tdc.d;if(PR.tdc.e!==undefined)UI.earl=PR.tdc.e;if(PR.tdc.l!==undefined)UI.later=PR.tdc.l;
+PR.tdc=PR.tdc||{};UI.dnc=PR.tdc.d!==undefined?PR.tdc.d:true;if(PR.tdc.e!==undefined)UI.earl=PR.tdc.e;if(PR.tdc.l!==undefined)UI.later=PR.tdc.l;
 function pickHtml(){var h='<h2 style="margin:0 30px 8px 0">'+T('from_p')+'</h2>',n=0,sel=Object.keys(UI.pick||{}).filter(function(k){return UI.pick[k]}).length;
  S.projects.filter(function(p){return !p.arch}).forEach(function(p){var r='',c=0,cs=0;p.stages.forEach(function(s){
   function row(t){var key=p.id+'|'+s.id+'|'+(t?t.id:'');if(UI.pick[key])cs++;c++;return '<label class="ev"><input type="checkbox" data-act="pk" data-key="'+key+'"'+(UI.pick[key]?' checked':'')+'><span style="flex:1">'+esc(t?t.name:s.name)+(t?'<br><small class="muted">'+esc(s.name)+'</small>':'')+'</span></label>'}
