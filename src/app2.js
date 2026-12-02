@@ -80,7 +80,7 @@ function infoCard(p){
  p.stages.forEach(function(s){if(spct(s)>=100)sd++;s.tasks.forEach(function(t){tt++;if(tdone(t))td++})});
  var h='<section class="card">';
  if(p.dl){var a=p.c||(Date.now()-864e5),b=new Date(p.dl+'T23:59:59').getTime(),tot=Math.max(b-a,1),fr=Math.min(1,Math.max(0,(Date.now()-a)/tot));
-  h+='<div class="pgh" style="margin-bottom:6px"><h2 style="font-size:17px">'+T('tl_t')+'</h2>'+ib('tlinfo','info','',T('tl_t'))+(typeof dlrBtn==='function'?dlrBtn(p):'')+'</div><div class="tl"><div class="tlb"><i style="width:'+(fr*100)+'%"></i>'+p.stages.map(function(s,i){if(!s.dl)return '';var f=(new Date(s.dl+'T12:00:00').getTime()-a)/tot;return(f<0||f>1)?'':'<b style="left:'+(f*100)+'%;background:'+COL[i%8]+'"></b>'}).join('')+'</div><div class="tll"><span>'+fmtD(ds(new Date(a)))+'</span><span>'+fmtD(p.dl)+'</span></div></div>'}
+  h+='<div class="pgh" style="margin-bottom:6px"><h2 style="font-size:17px">'+T('tl_t')+'</h2><span style="flex:1"></span>'+ib('tlinfo','info','',T('tl_t'))+(typeof dlrBtn==='function'?dlrBtn(p):'')+'</div><div class="tl"><div class="tlb"><i style="width:'+(fr*100)+'%"></i>'+p.stages.map(function(s,i){if(!s.dl)return '';var f=(new Date(s.dl+'T12:00:00').getTime()-a)/tot;return(f<0||f>1)?'':'<b style="left:'+(f*100)+'%;background:'+COL[i%8]+'"></b>'}).join('')+'</div><div class="tll"><span>'+fmtD(ds(new Date(a)))+'</span><span>'+fmtD(p.dl)+'</span></div></div>'}
  h+='<div class="facts"><div class="fact"><span>'+T('f_st')+'</span><b>'+sd+' / '+p.stages.length+'</b></div><div class="fact"><span>'+T('f_tk')+'</span><b>'+td+' / '+tt+'</b></div>'+(nx?'<div class="fact" style="grid-column:1/-1"><span>'+T('f_nx')+'</span><b>'+esc(nx.x)+' · '+dtxt(dd(nx.d))+'</b></div>':'')+'</div></section>';
  return h}
 function cn(n){var o='';[].forEach.call(n.childNodes,function(c){
@@ -295,7 +295,7 @@ function render(){
  applyTheme();
  if(cur&&!S.projects.some(function(p){return p.id===cur&&!p.arch}))cur=null;
  $('sbt').innerHTML=I('side');$('mact').innerHTML=mact();$('mq').innerHTML=I('search');$('mqx').innerHTML=I('x');$('qi2').innerHTML=I('search',18);$('q2').placeholder=T('search_ph');
- $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(sec==='me'&&(x[0]==='friends'||(x[0]==='set'&&!NAVM.some(function(y){return y[0]==='friends'}))));return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],22)+'</button>'}).join('');
+ $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(x[0]==='set'&&(sec==='me'||sec==='friends'));var dt=0;if(x[0]==='set'){try{dt=nfUnread()+chUn()}catch(e){}}return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],24)+(dt?'<i class="ndot"></i>':'')+'</button>'}).join('');
  renderSide();renderApp();
  document.querySelectorAll('[data-act=undo]').forEach(function(b){if(b.id!=='sundo')b.disabled=!US.length});document.querySelectorAll('[data-act=redo]').forEach(function(b){b.disabled=!RS.length})}
 function fitTA(){document.querySelectorAll('textarea').forEach(function(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,t.classList.contains('ain')?180:99999)+'px'})}

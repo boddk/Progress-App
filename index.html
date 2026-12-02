@@ -646,6 +646,23 @@ body{--mto:calc(env(safe-area-inset-top,0px) + 72px)}body.mth{--mto:env(safe-are
 .seg>button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:min(15px,3.4vw)}
 }
 </style>
+<style>
+.sbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:var(--mto,0px);z-index:12;margin:0 -16px 14px;padding:8px 12px;background:color-mix(in srgb,var(--cd) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);border-radius:0}.sbar b{font-size:17px;font-weight:600}
+.hubh{margin:18px 6px 8px!important;font-size:20px}.card>.setcol:first-child{border-top:0!important;padding-top:0}.sbar{background:color-mix(in srgb,var(--bg) 45%,transparent)!important}
+.hubn{padding:0 8px 14px;font-size:13px}.hubn .muted{color:var(--mu)}
+.bdg2{background:var(--ac);color:#fff;border-radius:99px;font:600 11px/18px system-ui;min-width:18px;height:18px;text-align:center;padding:0 5px;margin-right:6px}
+#nav button{position:relative}.ndot{position:absolute;top:8px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
+@media(max-width:899px){
+body{--mto:env(safe-area-inset-top,0px)}
+body[data-sec=today]:not(.mth),body[data-sec=ideas]:not(.mth),body[data-sec=proj]:not(.mth){--mto:calc(env(safe-area-inset-top,0px) + 72px)}
+body:not([data-sec=today]):not([data-sec=ideas]):not([data-sec=proj]) #mtop{display:none!important}
+#mq,#mact [data-act=dndq],#mact .ibx,#mact .cbx{display:none!important}
+#mtop.qo #mq{display:none!important}
+#nav button{padding:14px 20px}
+#nav{padding:8px}
+body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -853,7 +870,7 @@ function infoCard(p){
  p.stages.forEach(function(s){if(spct(s)>=100)sd++;s.tasks.forEach(function(t){tt++;if(tdone(t))td++})});
  var h='<section class="card">';
  if(p.dl){var a=p.c||(Date.now()-864e5),b=new Date(p.dl+'T23:59:59').getTime(),tot=Math.max(b-a,1),fr=Math.min(1,Math.max(0,(Date.now()-a)/tot));
-  h+='<div class="pgh" style="margin-bottom:6px"><h2 style="font-size:17px">'+T('tl_t')+'</h2>'+ib('tlinfo','info','',T('tl_t'))+(typeof dlrBtn==='function'?dlrBtn(p):'')+'</div><div class="tl"><div class="tlb"><i style="width:'+(fr*100)+'%"></i>'+p.stages.map(function(s,i){if(!s.dl)return '';var f=(new Date(s.dl+'T12:00:00').getTime()-a)/tot;return(f<0||f>1)?'':'<b style="left:'+(f*100)+'%;background:'+COL[i%8]+'"></b>'}).join('')+'</div><div class="tll"><span>'+fmtD(ds(new Date(a)))+'</span><span>'+fmtD(p.dl)+'</span></div></div>'}
+  h+='<div class="pgh" style="margin-bottom:6px"><h2 style="font-size:17px">'+T('tl_t')+'</h2><span style="flex:1"></span>'+ib('tlinfo','info','',T('tl_t'))+(typeof dlrBtn==='function'?dlrBtn(p):'')+'</div><div class="tl"><div class="tlb"><i style="width:'+(fr*100)+'%"></i>'+p.stages.map(function(s,i){if(!s.dl)return '';var f=(new Date(s.dl+'T12:00:00').getTime()-a)/tot;return(f<0||f>1)?'':'<b style="left:'+(f*100)+'%;background:'+COL[i%8]+'"></b>'}).join('')+'</div><div class="tll"><span>'+fmtD(ds(new Date(a)))+'</span><span>'+fmtD(p.dl)+'</span></div></div>'}
  h+='<div class="facts"><div class="fact"><span>'+T('f_st')+'</span><b>'+sd+' / '+p.stages.length+'</b></div><div class="fact"><span>'+T('f_tk')+'</span><b>'+td+' / '+tt+'</b></div>'+(nx?'<div class="fact" style="grid-column:1/-1"><span>'+T('f_nx')+'</span><b>'+esc(nx.x)+' · '+dtxt(dd(nx.d))+'</b></div>':'')+'</div></section>';
  return h}
 function cn(n){var o='';[].forEach.call(n.childNodes,function(c){
@@ -1068,7 +1085,7 @@ function render(){
  applyTheme();
  if(cur&&!S.projects.some(function(p){return p.id===cur&&!p.arch}))cur=null;
  $('sbt').innerHTML=I('side');$('mact').innerHTML=mact();$('mq').innerHTML=I('search');$('mqx').innerHTML=I('x');$('qi2').innerHTML=I('search',18);$('q2').placeholder=T('search_ph');
- $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(sec==='me'&&(x[0]==='friends'||(x[0]==='set'&&!NAVM.some(function(y){return y[0]==='friends'}))));return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],22)+'</button>'}).join('');
+ $('nav').innerHTML=NAVM.map(function(x){var on=sec===x[0]||(x[0]==='set'&&(sec==='me'||sec==='friends'));var dt=0;if(x[0]==='set'){try{dt=nfUnread()+chUn()}catch(e){}}return'<button class="'+(on?'on':'')+'" data-act="sec" data-v="'+x[0]+'" title="'+T(x[2])+'">'+I(x[1],24)+(dt?'<i class="ndot"></i>':'')+'</button>'}).join('');
  renderSide();renderApp();
  document.querySelectorAll('[data-act=undo]').forEach(function(b){if(b.id!=='sundo')b.disabled=!US.length});document.querySelectorAll('[data-act=redo]').forEach(function(b){b.disabled=!RS.length})}
 function fitTA(){document.querySelectorAll('textarea').forEach(function(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,t.classList.contains('ain')?180:99999)+'px'})}
@@ -2000,7 +2017,7 @@ if(PR.acc&&ACC.indexOf(PR.acc)<0&&!PR.accx)PR.accx=PR.acc;
 function recLog(){var now=Date.now();S.projects.forEach(function(p){if(p.arch)return;if(!p.log)p.log=(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var pc=ppct(p),l=p.log[p.log.length-1];if(!l||l[1]!==pc){p.log.push([now,pc]);if(p.log.length>2000)p.log.splice(0,p.log.length-2000)}})}
 var _svl=save;save=function(){try{recLog()}catch(e){}return _svl.apply(this,arguments)};
 function fakeLog(days){var n=Date.now(),pc=0,o=[[n-days*864e5,0]];for(var k=0;k<26;k++){var t=n-days*864e5+(k+1)*(days*864e5/27)+Math.random()*3e6;pc=Math.min(60,pc+(Math.random()<.35?0:Math.round(Math.random()*8)));o.push([t,pc])}return o}
-dynCard=function(p){var lg=(p.log&&p.log.length>1)?p.log:(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var h='<section class="card dyn"><div class="pgh" style="margin-bottom:8px"><h2 style="font-size:17px">'+T('dyn_t')+'</h2></div>';
+dynCard=function(p){var lg=(p.log&&p.log.length>1)?p.log:(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var h='<section class="card dyn"><div class="pgh" style="margin-bottom:8px"><h2 style="font-size:17px">'+T('dyn_t')+'</h2><span style="flex:1"></span>'+ib('dyninfo','info','',T('dyn_t'))+'</div>';
  if(lg.length<2)return h+'<div class="muted small">'+T('dyn_n')+'</div></section>';
  var t0=lg[0][0],now=Date.now(),t1=Math.max(now,p.dl?new Date(p.dl+'T23:59:59').getTime():0),span=Math.max(t1-t0,36e5),S0=[9e5,36e5,108e5,216e5,432e5,864e5,1728e5,6048e5,12096e5,2592e6],st=S0[S0.length-1],i;
  for(i=0;i<S0.length;i++)if(span/S0[i]<=40){st=S0[i];break}
@@ -2817,28 +2834,35 @@ var _sk38=spark;spark=function(a,w,h,c){var s=_sk38.apply(this,arguments);var d=
  if(!tip){tip=document.createElement('div');tip.id='spt';document.body.appendChild(tip)}tip.textContent=ds+v[i]+'%';tip.style.display='block';var x=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX+12));tip.style.left=x+'px';tip.style.top=Math.max(8,e.clientY-40)+'px'}
  document.addEventListener('pointermove',f);document.addEventListener('pointerdown',f);document.addEventListener('pointerup',function(e){if(e.pointerType==='touch'&&tip)setTimeout(function(){tip.style.display='none'},900)})})();
 /* ---- settings hub (account on top, groups as pages with a back button) ---- */
-P.listr='<path d="M5 7h14M5 12h14M10 17h9"/>';
-(function(){var A={ru:{hub_in:'Войти или создать аккаунт'},en:{hub_in:'Sign in or create an account'},uk:{hub_in:'Увійти або створити акаунт'}};for(var l in A)Object.assign(D[l],A[l])})();
+P.listr='<path d="M5 7h14M5 12h14M8 17h8"/>';
+(function(){var A={ru:{hub_in:'Войти или создать аккаунт',h_srch:'Поиск',h_dyn:'Как менялся прогресс по дням: зелёные дни — движение вперёд, провалы — откаты и пропуски.'},en:{hub_in:'Sign in or create an account',h_srch:'Search',h_dyn:'How progress changed day by day.'},uk:{hub_in:'Увійти або створити акаунт',h_srch:'Пошук',h_dyn:'Як змінювався прогрес по днях.'}};for(var l in A)Object.assign(D[l],A[l])})();
 var _sh41=setHtml;setHtml=function(){var h=_sh41.apply(this,arguments);if(UI.hs)return h;
  var t=document.createElement('div');t.innerHTML=h;var kids=[].slice.call(t.children),grps=kids.filter(function(e){return e.classList.contains('sgrp')});if(!grps.length)return h;
  var pt=kids.find(function(e){return e.classList.contains('pt')}),others=kids.filter(function(e){return e!==pt&&!e.classList.contains('sgrp')});
- if(UI.sgp!=null&&grps[UI.sgp]){var g=grps[UI.sgp],tt=g.querySelector('.sgh'),ttl=tt?tt.textContent:'';if(tt)tt.remove();return'<div class="top">'+ib('sgback','back','',T('back'))+'<span class="sp"></span></div><h2 class="pt">'+esc(ttl)+'</h2>'+g.outerHTML}
+ if(UI.sgp!=null&&grps[UI.sgp]){var g=grps[UI.sgp],tt=g.querySelector('.sgh'),ttl=tt?tt.textContent:'';var subs=[].slice.call(g.children).filter(function(e){return e.classList.contains('sub')});return'<div class="top sbar">'+ib('sgback','back','',T('settings'))+'<b>'+esc(ttl)+'</b><span style="width:44px"></span></div>'+subs.map(function(e){if(e.classList.contains('mt'))return'<div class="hubn">'+e.innerHTML+'</div>';var k=[].slice.call(e.children);if(k.length<7)return'<div class="card">'+e.innerHTML+'</div>';var ch=[],cu=null,kd='',nc=0;k.forEach(function(x){var t=x.classList.contains('prev')?'p':x.classList.contains('setcol')?'c':x.classList.contains('setrow')?'r':'h';if(!cu||t!==kd||t==='p'||(t==='c'&&nc>=2)){cu=[];ch.push(cu);kd=t;nc=0}if(t==='c')nc++;cu.push(x.outerHTML)});return ch.map(function(c,i){return c.length===1&&(c[0].indexOf('class="prev')>-1||c[0].indexOf('<h2')===0)?(c[0].indexOf('<h2')===0?c[0].replace('<h2','<h2 class="hubh"'):c[0]):'<div class="card">'+c.join('')+'</div>'}).join('')}).join('')}
  var u=PR.user,row=function(act,attr,ic,title,sub){return'<div class="hubr" data-act="'+act+'" '+attr+'><span class="hubi">'+ic+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+esc(title)+'</b>'+(sub?'<span class="muted small" style="display:block">'+esc(sub)+'</span>':'')+'</span>'+I('cr',18)+'</div>'};
  var out=pt?pt.outerHTML:'<h2 class="pt">'+T('settings')+'</h2>';
- out+='<div class="card">'+row('sec','data-v="me"',meAv(1),u?myName():T('hub_in'),u?'@'+(u.un||''):'')+(u?row('sec','data-v="friends"',I('users',22),T('friends'),''):'')+'</div>';
+ out+='<div class="card">'+row('sec','data-v="me"',meAv(1),u?myName():T('hub_in'),u?'@'+(u.un||''):'')+'</div>';
+ var nU=0;try{nU=nfUnread()}catch(e){}var cU=0;try{cU=chUn()}catch(e){}var bd=function(n){return n?'<i class="bdg2">'+(n>9?'9+':n)+'</i>':''};
+ out+='<div class="card">'+(u?row('sec','data-v="friends"',I('users',22),T('friends'),'')+row('hchat','',I('chat',22),T('ch_t'),'')+bd(0):'')+row('inbox','',I('bell',22),T('inbox'),'').replace('</span>'+I('cr',18)+'</div>',bd(nU)+'</span>'+I('cr',18)+'</div>')+row('hsrch','',I('search',22),T('h_srch'),'')+row('dndq','',I('bellz',22),T('dnd_t'),PR.dndm?T('dnd_on'):'')+'</div>';
  var ic=['theme','bell','dl','info'];
  out+='<div class="card">'+grps.map(function(e,i){var tt=e.querySelector('.sgh');return row('sgo','data-i="'+i+'"',I(ic[i]||'gear',22),tt?tt.textContent:'','')}).join('')+'</div>';
  return out+others.map(function(e){return e.outerHTML}).join('')};
 var _ss41=setSec;setSec=function(){UI.sgp=null;return _ss41.apply(this,arguments)};
 var _xv41=xAct;xAct=function(a,D2,b){
+ if(a==='hchat'){UI.chl='list';UI.dm=null;setSec('friends');UI.chl='list';render();scrollTo(0,0);return 1}
+ if(a==='hsrch'){setSec('proj');var mt=$('mtop');if(mt){mt.classList.add('qo');var q=$('q2');if(q)q.focus()}return 1}
+ if(a==='dyninfo'){modal('<h2>'+T('dyn_t')+'</h2><p class="muted" style="margin:8px 28px 0 0">'+T('h_dyn')+'</p>');return 1}
  if(a==='sgo'){UI.sgp=+D2.i;render();scrollTo(0,0);return 1}
  if(a==='sgback'){UI.sgp=null;render();scrollTo(0,0);return 1}
  return _xv41.apply(this,arguments)};
+
+var _rd41=render;render=function(){document.body.setAttribute('data-sec',sec);return _rd41.apply(this,arguments)};
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.6',BLD=23,REV=9,VDT='2026-12-02';
+var VER='1.6',BLD=23,REV=10,VDT='2026-12-02';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
-{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: настройки как в ChatGPT: сверху аккаунт и друзья, ниже разделы по страницам с кнопкой «Назад»; в нижнем меню пять вкладок','Исправлено: закреплённые блоки не прячутся под верхним меню, тексты в плитках градиента помещаются','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
+{v:'1.6',b:23,d:'2026-12-02',big:1,s:'ссылки внутри приложения, аккаунт, 🫡',i:['Новое: чужие ссылки открываются внутри приложения и сохраняются списком «Со мной поделились» [[Друзья|sec:friends]]','Новое: реакция 🫡 в чатах и реакциях','Новое: меню с колокольчиком прячется при прокрутке, инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти','Исправлено: имя автора на ссылке обновляется само','Новое (режим разработчика): «Идеи» переделаны: кнопки «Добавить» и «Изменить», закрепление, лампочка «В сегодня», прикрепление к проекту, теги, архив, напоминание','Новое: нижнее меню крупнее; друзья, чаты, уведомления, поиск и «Не беспокоить» живут во вкладке профиля; верхняя плашка только в Идеях, Сегодня и Проектах; кнопки «Инфо» в Шкале сроков и Динамике','Новое: настройки как в ChatGPT: сверху аккаунт и друзья, ниже разделы по страницам с кнопкой «Назад»; в нижнем меню пять вкладок','Исправлено: закреплённые блоки не прячутся под верхним меню, тексты в плитках градиента помещаются','Новое: подсказка над графиком динамики, кнопка «Назад» после перехода из уведомления, всплывающие уведомления внутри приложения','Новое (режим разработчика): в «Идеях» вкладки «Важные», «Теги», «Архив», название и описание при добавлении','Исправлено: окна не прячутся под верхним меню, колокольчик такого же размера, текстовое поле не закрывается после добавления, до 3 колонок в «Вместе с друзьями»','Новое (режим разработчика): кнопка голоса в «Сегодня», «Идеях» и этапах: наговариваешь, нейросеть разбирает на задачи (нужен ключ Groq на сервере)','Исправлено: сайдбар не сжимает иконки без необходимости, логотип рядом с колокольчиком, текстовое поле растёт вниз','Исправлено: узкая боковая панель больше не ломается; логотип у открепённой панели стоит в одной строке с колокольчиком','Исправлено: верхнее меню в виде плашки и не сливается с содержимым']},
 {v:'1.5',b:22,d:'2026-12-02',big:1,s:'вместе с друзьями, ссылки как приложение, установка',i:['Новое: «Вместе с друзьями» — твои задачи и задачи друга одинаковыми карточками, колонки рядом [[Сегодня|sec:today]]','Новое: страница по ссылке выглядит как приложение и открывается в твоей теме','Новое: установка как приложение с пошаговой инструкцией для твоего устройства [[Установить|set:inst_set]]','Новое: кнопки вместо переключателей в окнах «Поделиться»','Новое: верхнее меню с колокольчиком прячется при прокрутке вниз и возвращается вверх; инструкция для Яндекс Браузера','Новое: новичку сразу предлагается создать аккаунт или войти; в приветствии больше нет «всё хранится на устройстве»','Исправлено: верхнее меню больше не накладывается на размытие и имеет отступ сверху','Исправлено: окна не прячутся под нижним меню, текст помещается на узких экранах, подпункты и комментарии на ссылке']},
 
 {v:'1.4',b:21,d:'2026-12-02',s:'работа без интернета, крупный колокольчик',i:['Первый запуск: иконки в верхней панели «Сегодня» появляются сразу; на стартовой плашке маленькая строка «Режим разработчика» с полем пароля','В режиме разработчика (в разделе «Аккаунт и помощь») есть кнопка «Сбросить как нового»: очищает данные устройства и открывает приложение как впервые','Чат: новые сообщения появляются сразу, даже пока набираешь ответ; свои сообщения в светлой теме не сливаются с фоном','Нижнее меню теперь выше всех панелей; по умолчанию тема «Авто»','Правка задачи в «Сегодня»: кнопка времени теперь в одной строке с иконками, лишних пустых мест нет; плитка «Українська» больше не вылезает','На стартовой плашке есть кнопка входа в режим разработчика (в песочнице без пароля)','Колокольчик на телефоне крупнее, между кнопками больше места','Нажатие на «Progress» вверху ведёт в [[Сегодня|sec:today]]','Работа без интернета: приложение открывается из сохранённой копии даже при плохой связи, изменения сохраняются на устройстве и отправляются, когда сеть вернётся','«Что нового»: сверху описан только текущий патч, а все версии свёрнуты строками; по стрелке раскрываются со всеми своими патчами']},

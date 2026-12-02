@@ -5,7 +5,7 @@ if(PR.acc&&ACC.indexOf(PR.acc)<0&&!PR.accx)PR.accx=PR.acc;
 function recLog(){var now=Date.now();S.projects.forEach(function(p){if(p.arch)return;if(!p.log)p.log=(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var pc=ppct(p),l=p.log[p.log.length-1];if(!l||l[1]!==pc){p.log.push([now,pc]);if(p.log.length>2000)p.log.splice(0,p.log.length-2000)}})}
 var _svl=save;save=function(){try{recLog()}catch(e){}return _svl.apply(this,arguments)};
 function fakeLog(days){var n=Date.now(),pc=0,o=[[n-days*864e5,0]];for(var k=0;k<26;k++){var t=n-days*864e5+(k+1)*(days*864e5/27)+Math.random()*3e6;pc=Math.min(60,pc+(Math.random()<.35?0:Math.round(Math.random()*8)));o.push([t,pc])}return o}
-dynCard=function(p){var lg=(p.log&&p.log.length>1)?p.log:(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var h='<section class="card dyn"><div class="pgh" style="margin-bottom:8px"><h2 style="font-size:17px">'+T('dyn_t')+'</h2></div>';
+dynCard=function(p){var lg=(p.log&&p.log.length>1)?p.log:(p.snaps||[]).map(function(s){return[new Date(s.d+'T12:00:00').getTime(),s.pc]});var h='<section class="card dyn"><div class="pgh" style="margin-bottom:8px"><h2 style="font-size:17px">'+T('dyn_t')+'</h2><span style="flex:1"></span>'+ib('dyninfo','info','',T('dyn_t'))+'</div>';
  if(lg.length<2)return h+'<div class="muted small">'+T('dyn_n')+'</div></section>';
  var t0=lg[0][0],now=Date.now(),t1=Math.max(now,p.dl?new Date(p.dl+'T23:59:59').getTime():0),span=Math.max(t1-t0,36e5),S0=[9e5,36e5,108e5,216e5,432e5,864e5,1728e5,6048e5,12096e5,2592e6],st=S0[S0.length-1],i;
  for(i=0;i<S0.length;i++)if(span/S0[i]<=40){st=S0[i];break}
