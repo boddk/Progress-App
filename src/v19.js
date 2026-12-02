@@ -63,14 +63,13 @@ var _xv24=xAct;xAct=function(a,D2,b){if(a==='tddn'&&!PR.tdh){PR.tdh=1;sp()}retur
  document.addEventListener('touchcancel',function(){on=false;if(mn){mn.style.transform='';mn.style.opacity=''}})})();
 (function(){var A={ru:{sg_v:'Вид',sg_n:'Уведомления и пуши',sg_d:'Данные',sg_a:'Аккаунт и помощь',fw_t:'Жирность шрифта',bg:'Свой фон',dnd_s:'Не беспокоить',nt_lead:'Напоминать о дедлайнах заранее',fw_0:'Обычный',fw_1:'Жирнее',fw_2:'Жирный',fb_d:'Нашёл баг, недочёт или есть идея? Напиши сюда же, в Telegram — это моя обратная связь.',td_hn:'Здесь лежат все сделанные задачи',pal_tea:'Чай',pal_cherry:'Вишня'},en:{sg_v:'Look',sg_n:'Notifications & pushes',sg_d:'Data',sg_a:'Account & help',fw_t:'Font weight',bg:'Custom background',dnd_s:'Do not disturb',nt_lead:'Remind about deadlines in advance',fw_0:'Regular',fw_1:'Bolder',fw_2:'Bold',fb_d:'Found a bug or have an idea? Message me on Telegram — that is my feedback line.',td_hn:'All your completed tasks live here',pal_tea:'Tea',pal_cherry:'Cherry'},uk:{sg_v:'Вигляд',sg_n:'Сповіщення та пуші',sg_d:'Дані',sg_a:'Акаунт і допомога',fw_t:'Жирність шрифту',bg:'Власний фон',dnd_s:'Не турбувати',nt_lead:'Нагадувати про дедлайни заздалегідь',fw_0:'Звичайний',fw_1:'Жирніший',fw_2:'Жирний',fb_d:'Знайшов баг чи є ідея? Напиши сюди, в Telegram — це мій зворотний зв’язок.',td_hn:'Тут лежать усі виконані завдання',pal_tea:'Чай',pal_cherry:'Вишня'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 
-/* ===== «Что нового»: последний патч + свёрнутые версии ===== */
+/* ===== «Что нового»: версии, текущая раскрыта, остальные свёрнуты; внутри патчи ===== */
 function chlItems(c){return c.i.map(function(x){return'<li style="margin:3px 0">'+chlFmt(x)+'</li>'}).join('')}
 function chlDt(d){return new Date(d+'T12:00:00').toLocaleDateString(PR.lang,{day:'numeric',month:'long',year:'numeric'})}
-chlHtml=function(){var c=CHL[0],h='<div style="margin:0 0 14px"><div style="display:flex;gap:8px;align-items:baseline"><b style="font-size:17px">v'+c.v+'</b><span class="muted small">'+T('build')+' '+c.b+' · '+chlDt(c.d)+'</span></div><ul style="margin:6px 0 0;padding-left:18px">'+chlItems(c)+'</ul></div>',g={},ord=[];
- CHL.slice(1).forEach(function(e){if(!g[e.v]){g[e.v]={d:e.d,i:[]};ord.push(e.v)}g[e.v].i=g[e.v].i.concat(e.i)});
- if(ord.length){UI.chg=UI.chg||{};h+='<div class="muted small" style="margin:6px 0 8px">'+T('chl_old')+'</div>'+ord.map(function(k){var o=UI.chg[k];return'<div class="sub" style="background:var(--tr);border-radius:16px;padding:10px 14px;margin:0 0 8px"><button data-act="chlg" data-v="'+k+'" style="display:flex;width:100%;align-items:center;justify-content:space-between;padding:0"><b>v'+k+'</b><span class="muted small">'+chlDt(g[k].d)+' '+I(o?'cu':'cd',14)+'</span></button>'+(o?'<ul style="margin:8px 0 0;padding-left:18px">'+chlItems(g[k])+'</ul>':'')+'</div>'}).join('')}
- return h};
-var _xv26=xAct;xAct=function(a,D2,b){if(a==='chlg'){UI.chg=UI.chg||{};UI.chg[D2.v]=!UI.chg[D2.v];render();return 1}return _xv26(a,D2,b)};
+chlHtml=function(){var g={},ord=[];CHL.forEach(function(e){if(!g[e.v]){g[e.v]=[];ord.push(e.v)}g[e.v].push(e)});UI.chg=UI.chg||{};
+ return ord.map(function(k,ix){var o=UI.chg[k]===undefined?ix===0:UI.chg[k],ps=g[k];
+  return'<div class="sub" style="background:var(--tr);border-radius:16px;padding:12px 14px;margin:0 0 8px"><button data-act="chlg" data-v="'+k+'" style="display:flex;width:100%;align-items:center;justify-content:space-between;padding:0"><b style="font-size:17px">v'+k+'</b><span class="muted small" style="display:inline-flex;align-items:center;gap:6px">'+chlDt(ps[0].d)+' '+I(o?'cu':'cd',14)+'</span></button>'+(o?ps.map(function(c){return'<div style="margin-top:10px"><div class="muted small">'+T('build')+' '+c.b+' · '+chlDt(c.d)+'</div><ul style="margin:4px 0 0;padding-left:18px">'+chlItems(c)+'</ul></div>'}).join(''):'')+'</div>'}).join('')};
+var _xv26=xAct;xAct=function(a,D2,b){if(a==='chlg'){UI.chg=UI.chg||{};var cur=UI.chg[D2.v];if(cur===undefined)cur=(CHL[0].v===D2.v);UI.chg[D2.v]=!cur;render();return 1}return _xv26(a,D2,b)};
 (function(){var A={ru:{chl_old:'Прошлые версии',build:'патч'},en:{chl_old:'Earlier versions',build:'patch'},uk:{chl_old:'Попередні версії',build:'патч'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 
 /* ===== «Сегодня»: добавление из нижних списков не сдвигает страницу ===== */
@@ -79,3 +78,10 @@ var _xv27=xAct;xAct=function(a,D2,b){var sels='[data-act="earl"],[data-act="late
  var r=_xv27(a,D2,b);
  if(ref){var fix=function(){var e=document.querySelector('[data-act="'+ref+'"]');if(!e)return;var d=e.getBoundingClientRect().top-top0;if(Math.abs(d)>2)window.scrollBy(0,d)};fix();requestAnimationFrame(fix);setTimeout(fix,120)}
  return r};
+
+/* ===== клик по «Progress» ведёт в «Сегодня» ===== */
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.brand')){try{setSec('today');render()}catch(x){}}});
+/* ===== связь: сообщения и досинхронизация ===== */
+window.addEventListener('offline',function(){try{toast(T('off_n'))}catch(e){}});
+window.addEventListener('online',function(){try{toast(T('on_n'));if(typeof syPush==='function')syPush();if(typeof pushQueue==='function'&&PR.nt)pushQueue()}catch(e){}});
+(function(){var A={ru:{off_n:'Нет сети. Всё сохраняется на устройстве и отправится позже',on_n:'Сеть вернулась, синхронизирую'},en:{off_n:'No connection. Changes are saved on this device and will sync later',on_n:'Back online, syncing'},uk:{off_n:'Немає мережі. Усе зберігається на пристрої й відправиться пізніше',on_n:'Мережа повернулась, синхронізую'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
