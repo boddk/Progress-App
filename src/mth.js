@@ -1,0 +1,2 @@
+(function(){var ly=0,tk=0;function f(){tk=0;var m=document.getElementById('mtop');if(!m)return;var y=window.pageYOffset||0,d=y-ly;if(y<30||d<-4){m.classList.remove('mth');ly=y}else if(d>8&&!document.querySelector('#modal .dlg')&&!m.classList.contains('qo')){m.classList.add('mth');ly=y}else if(Math.abs(d)>40)ly=y}
+window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(f)}},{passive:true})})();
