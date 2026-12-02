@@ -639,7 +639,7 @@ svg.spk{touch-action:pan-y;cursor:crosshair}
 }
 </style>
 <style>
-.hubr{display:flex;align-items:center;gap:12px;padding:10px 4px;min-height:54px;cursor:pointer}.hubr+.hubr{border-top:1px solid var(--bd)}.hubi{width:34px;display:inline-flex;justify-content:center;flex:none}.hubr .av{flex:none}
+.hubr{display:flex;align-items:center;gap:12px;padding:10px 4px;min-height:54px;cursor:pointer}.hubr+.hubr{border-top:1px solid var(--bd)}.hubi{width:34px;display:inline-flex;justify-content:center;flex:none}.hubr .av{flex:none}.hubr .sw{flex:none}
 @media(max-width:899px){
 body{--mto:calc(env(safe-area-inset-top,0px) + 72px)}body.mth{--mto:env(safe-area-inset-top,0px)}
 .prev,.fsb,.stoc,.duotop,.stk{top:calc(var(--mto) + 4px)!important;transition:top .25s ease}
@@ -658,8 +658,9 @@ body[data-sec=today]:not(.mth),body[data-sec=ideas]:not(.mth),body[data-sec=proj
 body:not([data-sec=today]):not([data-sec=ideas]):not([data-sec=proj]) #mtop{display:none!important}
 #mq,#mact [data-act=dndq],#mact .ibx,#mact .cbx{display:none!important}
 #mtop.qo #mq{display:none!important}
-#nav button{padding:14px 20px}
-#nav{padding:8px}
+#nav button{padding:12px 18px}
+#nav{padding:7px}
+#upbar{font-size:15px!important;padding:8px 8px 8px 18px;gap:10px}#upbar .icon,#upbar button{width:48px;height:48px}
 body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 }
 </style>
