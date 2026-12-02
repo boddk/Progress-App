@@ -89,7 +89,7 @@ window.addEventListener('online',function(){try{toast(T('on_n'));if(typeof syPus
 
 /* ===== тихое обновление: та же сборка, но новая ревизия -> плашка «Обновить» ===== */
 updCheck=function(){if(location.protocol==='file:'||!navigator.onLine)return;try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&(d.b>BLD||(d.b===BLD&&(d.r||0)>(typeof REV==='number'?REV:0))))updShow(d)}).catch(function(){})}catch(e){}};
-var _us19=updShow;updShow=function(d){var k=d.b+'.'+(d.r||0);if(UPN===k)return;_us19(d);UPN=k};
+var _us19=updShow;updShow=function(d){var k=d.b+'.'+(d.r||0);if(UPN===k)return;_us19(d);UPN=k;try{var f=UPB.firstElementChild;if(f&&f.tagName==='SPAN'){f.style.cssText='min-width:0;display:flex;flex-direction:column;line-height:1.25;white-space:normal;overflow:visible';f.innerHTML='<span>'+esc(T('upd_new'))+'</span><span class="muted" style="font-size:12px">v'+esc(d.v||'')+' · '+T('build')+' '+esc(d.b)+'</span>'}}catch(e){}};
 
 /* ===== правка задачи в «Сегодня»: кнопка времени в одну строку с иконками ===== */
 var _ti19=titem;titem=function(it,dk,earl){var H=_ti19(it,dk,earl);if(!UI.tedit)return H;
