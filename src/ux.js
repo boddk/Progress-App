@@ -1,6 +1,6 @@
 
 (function(){var A={ru:{expand_all:'Развернуть всё',collapse_all:'Свернуть всё',show_all:'Показать все',show_less:'Свернуть',inbox:'Уведомления',inbox_e:'Пока нет комментариев',inbox_on:'к вашему проекту',inbox_re:'ответил(а) вам',nd_err:'Не отправилось'},en:{expand_all:'Expand all',collapse_all:'Collapse all',show_all:'Show all',show_less:'Show less',inbox:'Notifications',inbox_e:'No comments yet',inbox_on:'on your project',inbox_re:'replied to you',nd_err:'Not sent'},uk:{expand_all:'Розгорнути все',collapse_all:'Згорнути все',show_all:'Показати всі',show_less:'Згорнути',inbox:'Сповіщення',inbox_e:'Поки немає коментарів',inbox_on:'до вашого проєкту',inbox_re:'відповів(ла) вам',nd_err:'Не надіслано'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
-function inboxL(){return CMT.filter(function(c){return c.author_id!==ME&&((c.owner===ME&&!c.by_owner)||c.to_id===ME)}).sort(function(a,b){return a.created_at<b.created_at?1:-1}).slice(0,40)}
+function inboxL(){return CMT.filter(function(c){return c.author_id!==ME&&c.created_at>(PR.nfclr||'')&&((c.owner===ME&&!c.by_owner)||c.to_id===ME)}).sort(function(a,b){return a.created_at<b.created_at?1:-1}).slice(0,40)}
 function inboxUn(c){return c.owner===ME?!c.seen:(c.created_at>(PR.cmrd||''))}
 function inboxN(){return typeof CMT==='undefined'||!ME?0:inboxL().filter(inboxUn).length}
 function pname(c){var p;if(c.owner===ME){p=S.projects.find(function(x){return x.id===c.pid});return p?p.name:''}var f=FDm[c.owner];p=f&&f.projects.find(function(x){return x.id===c.pid});return p?p.name:''}

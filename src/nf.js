@@ -21,7 +21,7 @@ var _ovn=overview;overview=function(){return nfBanner()+_ovn()};
 var _xnf=xAct;xAct=function(a,D2,b){
  if(a==='inbox'){nfOpen('n');return 1}
  if(a==='nftab'){nfOpen(D2.v);return 1}
- if(a==='nfclr'){PR.nf=[];sp();nfOpen('n');return 1}
+ if(a==='nfclr'){PR.nf=[];PR.nfclr=new Date().toISOString();sp();nfOpen('n');return 1}
  if(a==='nfseen'){PR.nfb=BLD;sp();render();return 1}
  return _xnf(a,D2,b)};
 var _dwn=devOwn;devOwn=function(){_dwn();if(!(PR.nf&&PR.nf.length)){var n=Date.now();PR.nf=[{id:'n1',t:'nudge',ti:'Тестовый Друг',b:'подталкивает вас по проекту «Короткометражка»',ts:new Date(n-6e5).toISOString(),k:'d1'},{id:'n2',t:'friend',ti:'✓ Разработчик',b:'Монтаж',ts:new Date(n-36e5).toISOString(),k:'d2'},{id:'n3',t:'dl',ti:'Завтра дедлайн',b:'Тест: все варианты · Звук',ts:new Date(n-72e5).toISOString(),k:'d3'}];sp()}};
