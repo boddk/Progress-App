@@ -841,3 +841,12 @@ body.fcm #app .fcsel{background-color:rgba(127,127,127,.16)!important;box-shadow
 <style>.fcir .rw{flex:1 1 60%;min-width:0}.fcir .rw input{width:100%}</style>
 <style>body.fcm #app input,body.fcm #app button:not(.fcx),body.fcm #app .rw,body.fcm #app label,body.fcm #app select{pointer-events:none!important}
 </style>
+<style>
+#fcv{overflow-y:auto!important;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#fcv[style*="flex"]{justify-content:safe center!important;align-items:safe center}
+#fcv .fcit{max-height:none!important;overflow:visible!important;flex:none}
+#fcv .fcrt{max-height:none!important;overflow:visible!important}
+#fcv .fcr{flex:none}
+@media (min-aspect-ratio:1/1){#fcv[style*="flex"]{align-items:safe center!important}#fcv .fcx{position:fixed}}
+@media (max-width:899px){#fcv[style*="flex"]{padding-bottom:max(24px,env(safe-area-inset-bottom))!important}}
+</style>
