@@ -17,5 +17,4 @@ var _xb44=xAct;xAct=function(a,D2,b){
  if(a==='btn'){closeM();btSet(false);return 1}
  return _xb44.apply(this,arguments)};
 /* первый запуск: предложить включить; синхронизация с аккаунтом */
-setTimeout(function(){try{if(!PR.betaAsk&&!/^#v=/.test(location.hash)&&!document.querySelector('.modal,#modal.on,.mdl'))btAsk()}catch(e){}},2500);
 setInterval(function(){try{if(typeof PR.beta==='boolean'&&PR.beta!==btOn()&&!sessionStorage.getItem('pr_bsw')){sessionStorage.setItem('pr_bsw','1');btSet(PR.beta,false)}}catch(e){}},4000);
