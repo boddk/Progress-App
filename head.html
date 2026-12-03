@@ -850,3 +850,28 @@ body.fcm #app .fcsel{background-color:rgba(127,127,127,.16)!important;box-shadow
 @media (min-aspect-ratio:1/1){#fcv[style*="flex"]{align-items:safe center!important}#fcv .fcx{position:fixed}}
 @media (max-width:899px){#fcv[style*="flex"]{padding-bottom:max(24px,env(safe-area-inset-bottom))!important}}
 </style>
+<style>
+#fcv .fcc{gap:calc(var(--rs)*.015)}
+#fcv .fcbt{gap:calc(var(--rs)*.05);align-items:center;margin-top:calc(var(--rs)*.035)}
+#fcv .fcbt .icon{width:calc(var(--rs)*.15);height:calc(var(--rs)*.15);min-width:40px;min-height:40px}
+#fcv .fcbt .icon svg{width:55%;height:55%}
+#fcv #fctd{font-size:calc(var(--rs)*.045);margin-top:calc(var(--rs)*.02)}
+#fcv .fcrt{display:flex;flex-direction:column;gap:14px;width:min(92%,560px);align-items:stretch}
+#fcv .fcit{width:100%;order:0;max-width:none}
+#fcv .fcf:empty{display:none}
+.fcfh{margin:6px 0 2px}.fcfw{display:flex;flex-direction:column;gap:6px}
+.fcir{position:relative}.fcir>.icon{width:30px;height:30px;flex:none;order:2;margin-left:auto;opacity:.6}.fcir>.icon svg{width:16px;height:16px}
+.fcir.hl{animation:fchl 2s ease-out}@keyframes fchl{0%,60%{background:color-mix(in srgb,var(--ac) 45%,var(--tr));box-shadow:0 0 0 2px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}
+.fcin{flex:1 1 calc(100% - 50px)!important}
+@media (min-aspect-ratio:1/1){
+ #fcv .fcrt{flex:0 1 min(46vw,560px);height:min(92vh,100%);width:auto;gap:10px}
+ #fcv .fcit{flex:1 1 0;min-height:0;overflow-y:auto!important;overflow-x:hidden;scrollbar-width:none;max-height:none!important}
+ #fcv .fcf{display:block}#fcv .fcf:empty{display:none}
+ #fcv .fcrt:has(.fcf:empty) .fcit:first-child{flex:1 1 100%}
+}
+</style>
+<style>
+#fcv .fcr{order:0!important}#fcv .fcrt{order:1}
+.fcfw .fcir .fcib{flex:1 1 60%;height:12px;min-width:0}.fcfw .fcir>b:last-child{min-width:40px}
+.fcfw .fcir{padding:10px 14px}
+</style>
