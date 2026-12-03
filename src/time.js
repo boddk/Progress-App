@@ -28,7 +28,7 @@ var _ti=titem;titem=function(it,dk,earl){var H=_ti(it,dk,earl),e=UI.tedit;
  if(e){var A='data-id="'+it.id+'"',op=UI.tmo===it.id,cb=ib('tmo','clock',A,T('tm_set'),(op||it.at||it.dl)?'on':''),pn=tmEdit(it,A).replace(cb,'');
   H=H.replace(/<span style="margin-right:auto;display:inline-flex;align-items:center;gap:8px"><button class="icon[^"]*" data-act="tmo"[\s\S]*?<\/button><\/span>/,'<span style="margin-right:auto"></span>');
   var tag='<div class="acts" style="margin:4px 0 0">',j=H.lastIndexOf(tag);
-  if(j>-1){H=H.slice(0,j)+pn+'<div class="acts" style="margin:4px 0 0;justify-content:space-between">'+cb+H.slice(j+tag.length)}
+  if(j>-1){var rs='<div class="acts" style="margin:4px 0 0;justify-content:space-between">'+cb+H.slice(j+tag.length),re=rs.indexOf('</div>')+6;H=H.slice(0,j)+rs.slice(0,re)+pn+rs.slice(re)}
   else{var k=H.indexOf('class="tr1 edr"'),q=k>-1?H.indexOf('</div>',k):-1,i=q>-1?q+6:H.length-6;H=H.slice(0,i)+tmEdit(it,A)+H.slice(i)}}
  return H};
 document.addEventListener('change',function(e){var t=e.target,a=t.dataset&&t.dataset.act;if(a!=='tdat'&&a!=='tdto')return;var it=S.today.find(function(x){return x.id===t.dataset.id});if(!it)return;mut(function(){if(a==='tdat'){it.at=t.value||'';if(!it.at)it.to=''}else it.to=t.value||''},'h_edit');render()});

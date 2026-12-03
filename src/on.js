@@ -25,3 +25,20 @@ var _xon2=xAct;xAct=function(a,D2,b){
  if(a==='tddlx'){var i2=S.today.find(function(x){return x.id===D2.id});if(i2)mut(function(){i2.dl=''},'h_edit');return 1}
  if((a==='dpday'||a==='dpt'||a==='dpc')&&UI.dp&&UI.dp.ref&&UI.dp.ref.td){var i3=S.today.find(function(x){return x.id===UI.dp.ref.td}),nv=a==='dpday'?D2.d:a==='dpt'?ds(new Date()):'';closeM();if(i3)mut(function(){i3.dl=nv},'h_edit');return 1}
  return _xon2.apply(this,arguments)};
+
+/* время и дедлайн кнопками, красивый выбор времени */
+(function(){var A={ru:{tp_f:'Начало',tp_b:'Назад'},en:{tp_f:'Start',tp_b:'Back'},uk:{tp_f:'Початок',tp_b:'Назад'}};for(var l in A)Object.assign(D[l],A[l])})();
+tmEdit=function(it,A){var op=UI.tmo===it.id,cb=ib('tmo','clock',A,T('tm_set'),(op||it.at||it.dl)?'on':''),body='';
+ if(op)body='<button class="tmb" data-act="tmat" '+A+'>'+(it.at||'--:--')+'</button><span class="muted small">'+T('tm_to')+'</span><button class="tmb" data-act="tmto" '+A+'>'+(it.to||'--:--')+'</button>'+(it.at?ib('tdtx','x',A,T('tm_clr')):'')+'<span style="flex-basis:100%;height:0"></span><button class="tmb" data-act="tddlp" '+A+'>'+I('cal',15)+' '+esc(it.dl?fmtD(it.dl):T('dl_to'))+'</button>'+(it.dl?ib('tddlx','x',A,T('tm_clr')):'');
+ else if(it.at||it.dl)body='<span class="muted small">'+(it.at?it.at+(it.to?' – '+it.to:''):'')+(it.dl?' · '+fmtD(it.dl):'')+'</span>';
+ return'<div class="acts tmr" style="margin:6px 0 2px 0;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+cb+body+'</div>'};
+function tpHtml(){var d=UI.tp,it=S.today.find(function(x){return x.id===d.id}),cur=it&&it[d.f]||'',h='<h2 style="margin:0 40px 12px 0">'+esc(d.f==='at'?T('tp_f'):T('tm_to'))+(d.h!=null?' · '+('0'+d.h).slice(-2)+':__':'')+'</h2>',i;
+ if(d.h==null){h+='<div class="tpg">';for(i=0;i<24;i++){var hs=('0'+i).slice(-2);h+='<button class="tpb'+(cur.slice(0,2)===hs?' on':'')+'" data-act="tph" data-v="'+i+'">'+hs+'</button>'}h+='</div>'}
+ else{h+='<div class="tpg">';for(i=0;i<60;i+=5){var ms=('0'+i).slice(-2);h+='<button class="tpb'+(cur===('0'+d.h).slice(-2)+':'+ms?' on':'')+'" data-act="tpm" data-v="'+i+'">'+ms+'</button>'}h+='</div>'}
+ h+='<div class="row" style="justify-content:space-between">'+(d.h!=null?ib('tpb2','back','',T('tp_b')):'<span></span>')+(cur?ib('tpx','x','',T('tm_clr')):'')+'</div>';return h}
+var _xon3=xAct;xAct=function(a,D2,b){
+ if(a==='tmat'||a==='tmto'){UI.tp={id:D2.id,f:a==='tmat'?'at':'to',h:null};modal(tpHtml());return 1}
+ if(a==='tph'){UI.tp.h=+D2.v;modalUpd(tpHtml());return 1}
+ if(a==='tpb2'){UI.tp.h=null;modalUpd(tpHtml());return 1}
+ if(a==='tpm'||a==='tpx'){var d=UI.tp,it=S.today.find(function(x){return x.id===d.id}),v=a==='tpx'?'':('0'+d.h).slice(-2)+':'+('0'+D2.v).slice(-2);closeM();if(it)mut(function(){it[d.f]=v;if(d.f==='at'&&!v)it.to=''},'h_edit');return 1}
+ return _xon3.apply(this,arguments)};
