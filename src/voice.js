@@ -47,11 +47,11 @@ async function vcStart(btn){
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{AC0&&AC0.close()}catch(e2){}toast(T('vc_mic'));return}
  var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm',mr,ch=[];
  try{mr=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:32000})}catch(e){try{mr=new MediaRecorder(st,{mimeType:mt})}catch(e2){mr=new MediaRecorder(st);mt=mr.mimeType||mt}}
- var ac=AC0||new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;try{ac.resume()}catch(e){}ac.createMediaStreamSource(st).connect(an);var buf=new Uint8Array(an.fftSize);
+ var ac=AC0||new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;try{ac.resume()}catch(e){}var src=ac.createMediaStreamSource(st),zg=ac.createGain();zg.gain.value=0;src.connect(an);an.connect(zg);zg.connect(ac.destination);try{var sp=ac.createScriptProcessor(1024,1,1);sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0),m=0;for(var i=0;i<d.length;i++)m+=d[i]*d[i];if(VX)VX.pl=Math.sqrt(m/d.length)};src.connect(sp);sp.connect(zg)}catch(e){}var buf=new Uint8Array(an.fftSize);
  VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now()};document.body.classList.add('vrecing');
  var o=document.createElement('div');o.id='vrec';o.innerHTML='<div id="vcq" class="muted small"></div><div class="vrow"><button class="icon" data-act="vcx" title="'+T('vc_x')+'">'+I('x')+'</button><canvas id="vcv"></canvas><span id="vct">0:00</span><button class="icon on" data-act="vcok" title="'+T('vc_ok')+'">'+I('check')+'</button></div>';document.body.appendChild(o);
  vcQuota();
- VX.iv=setInterval(function(){if(ac.state!=='running'){try{ac.resume()}catch(e){}}an.getByteTimeDomainData(buf);var m=0,pk=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d;if(Math.abs(d)>pk)pk=Math.abs(d)}VX.lv.push(Math.min(1,Math.max(Math.sqrt(m/buf.length)*9,pk*1.4)));vcDraw()},60);
+ VX.iv=setInterval(function(){if(ac.state!=='running'){try{ac.resume()}catch(e){}}an.getByteTimeDomainData(buf);var m=0,pk=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d;if(Math.abs(d)>pk)pk=Math.abs(d)}VX.lv.push(Math.min(1,Math.max(Math.sqrt(m/buf.length)*9,pk*1.4,(VX.pl||0)*9)));vcDraw()},60);
  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=function(){var dur=VX?Math.round((Date.now()-VX.t0)/1000):0,snd=VX&&VX.send,bl=new Blob(ch,{type:mt}),go=snd&&bl.size>1500;vcEnd(go);if(go){vcBusy();vcSend(bl,mt,ctx,dur).then(vcDone,vcDone)}};
  mr.start();VX.to=setTimeout(function(){vcStop(true)},VC_MAX*1000)}
