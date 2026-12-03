@@ -17,7 +17,7 @@ var _xv18=xAct;xAct=function(a,D2,b){
  if(a==='tddn'||a==='earl'||a==='lateropen'){PR.tdc={d:UI.dnc,e:UI.earl,l:UI.later};sp()}
  return r};
 /* присутствие: пока приложение открыто, сервер не шлёт пуши (всё видно в колокольчике) */
-function presBeat(gone){try{if(!sb||!ME)return;sb.from('presence').upsert({user_id:ME,seen_at:gone?'2000-01-01T00:00:00Z':new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
+function presBeat(gone){try{if(!sb||!ME)return;sb.from('presence').upsert({user_id:ME,seen_at:gone?new Date(Date.now()-150000).toISOString():new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
 setInterval(function(){if(!document.hidden)presBeat()},45000);setTimeout(function(){if(!document.hidden)presBeat()},6000);
 document.addEventListener('visibilitychange',function(){presBeat(document.hidden)});window.addEventListener('pagehide',function(){presBeat(true)});
 /* свёрнутость этапов у друга не должна сбрасываться обновлением данных */
@@ -39,12 +39,12 @@ function chBtn(){var n=chUn();return'<span class="cbx">'+ib('chats','chat','',T(
 function chPage(){
  var fr=FU.filter(function(u){return u.st==='friend'}),th=UI.chl&&UI.chl!=='list'?FU.find(function(u){return u.id===UI.chl}):null,h;
  if(th){
-  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b>'+onl(th.id)+'</span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
+  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+avOn(th,1)+'<span class="chnn"><b>'+esc(th.name||'')+'</b>'+onlS(th.id)+'</span></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
  h='<div class="top stk">'+ib('chb','back','',T('friends'))+'<h2 class="pt" style="margin:0;flex:1">'+T('ch_t')+'</h2></div>';
  if(!fr.length)return h+'<div class="empty">'+T('ch_none')+'</div>';
  var rows=fr.map(function(u){var l=dmTh(u.id),c=l[l.length-1];return{u:u,c:c,t:c?c.created_at:'',un:dmUn(u.id)}});
  rows.sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});
- return h+'<div class="chl">'+rows.map(function(r){var u=r.u,c=r.c;return'<button class="chr'+(r.un?' un':'')+'" data-act="chto" data-f="'+u.id+'">'+av(u.name,0,u.photo||u.avatar)+'<span class="chm"><b>'+esc(u.name||'')+'</b><span class="muted small">'+(c?esc((c.author_id===ME?T('ch_you'):'')+c.body):T('ch_new'))+'</span></span>'+(c?'<span class="muted small">'+ago(c.created_at)+'</span>':'')+(r.un?'<i class="bdg2">'+r.un+'</i>':'')+'</button>'}).join('')+'</div>'}
+ return h+'<div class="chl">'+rows.map(function(r){var u=r.u,c=r.c;return'<button class="chr'+(r.un?' un':'')+'" data-act="chto" data-f="'+u.id+'">'+avOn(u,0)+'<span class="chm"><b>'+esc(u.name||'')+'</b><span class="muted small">'+(c?esc((c.author_id===ME?T('ch_you'):'')+dmTx(c.body)):T('ch_new'))+'</span></span>'+(c?'<span class="muted small">'+ago(c.created_at)+'</span>':'')+(r.un?'<i class="bdg2">'+r.un+'</i>':'')+'</button>'}).join('')+'</div>'}
 var _fh19=friendsHtml;friendsHtml=function(){if(!FV&&UI.chl&&PR.user)return chPage();var h=_fh19.apply(this,arguments);if(FV||!PR.user)return h;var i=h.indexOf(ib('faccp','users','',T('fr_a'),UI.facc?'on':''));return i>-1?h.slice(0,i)+chBtn()+h.slice(i):h};
 var _ss19=setSec;setSec=function(v){UI.chl=null;return _ss19.apply(this,arguments)};
 var _xv20=xAct;xAct=function(a,D2,b){
