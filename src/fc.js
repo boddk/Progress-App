@@ -47,7 +47,8 @@ var FCAX=null,FCWL=null;
 function fcAudio(){try{if(!FCAX){var C=window.AudioContext||window.webkitAudioContext;if(C)FCAX=new C()}if(FCAX&&FCAX.state==='suspended')FCAX.resume()}catch(e){}}
 ['pointerdown','keydown'].forEach(function(n){document.addEventListener(n,fcAudio,{passive:true})});
 function fcBeep(){try{fcAudio();if(!FCAX)return;var t=FCAX.currentTime;[[660,0],[880,.22],[1320,.44]].forEach(function(q){var o=FCAX.createOscillator(),g=FCAX.createGain();o.type='sine';o.frequency.value=q[0];g.gain.setValueAtTime(0,t+q[1]);g.gain.linearRampToValueAtTime(.25,t+q[1]+.03);g.gain.exponentialRampToValueAtTime(.001,t+q[1]+.5);o.connect(g);g.connect(FCAX.destination);o.start(t+q[1]);o.stop(t+q[1]+.55)})}catch(e){}}
-function fcWake(){try{var v=$('fcv'),open=FC&&v&&v.style.display!=='none';if(open&&!FCWL&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request('screen').then(function(l){FCWL=l;l.addEventListener('release',function(){FCWL=null})},function(){})}else if(!open&&FCWL){FCWL.release();FCWL=null}}catch(e){}}
+function fcWake(){try{var open=!!FC;if(open&&!FCWL&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request('screen').then(function(l){FCWL=l;l.addEventListener('release',function(){FCWL=null})},function(){})}else if(!open&&FCWL){FCWL.release();FCWL=null}}catch(e){}}
+setInterval(fcWake,4000);document.addEventListener('click',function(){fcWake()},true);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){fcWake();fcMe();fcPoll()}});
 
 /* пункты в фокусе: ползунки и галочки прямо на экране */
