@@ -4148,4 +4148,15 @@ function fobHtml(){var h='<div data-fob="1"><h2 style="margin:0 30px 8px 0">'+T(
 async function fOnb(){try{await loadFriends(true)}catch(e){}if(!FU.length)return;modal(fobHtml())}
 var _cf21=cloudFr;cloudFr=async function(){var r=await _cf21.apply(this,arguments);if(document.querySelector('#modal [data-fob]'))modalUpd(fobHtml());return r};
 var _xfo=xAct;xAct=function(a,D2,b){if(a==='fobx'){closeM();return 1}return _xfo.apply(this,arguments)};
+/* ---- только для владельца: кто новый зарегистрировался ---- */
+(function(){var A={ru:{nu_t:'Новый пользователь',nu_t2:'Новые пользователи',nu_p:'Профиль',nu_ok:'Понятно'},en:{nu_t:'New user',nu_t2:'New users',nu_p:'Profile',nu_ok:'Got it'},uk:{nu_t:'Новий користувач',nu_t2:'Нові користувачі',nu_p:'Профіль',nu_ok:'Зрозуміло'}};for(var l in A)Object.assign(D[l],A[l])})();
+function nuHtml(l){return'<div data-nu="1"><h2 style="margin:0 30px 12px 0">'+T(l.length>1?'nu_t2':'nu_t')+'</h2><div style="max-height:46vh;overflow:auto">'+l.map(function(u){return'<div class="setrow"><span style="display:flex;align-items:center;flex:1;min-width:0">'+av(u.name,1,u.photo)+'<div style="flex:1;min-width:0;margin-left:10px"><div style="overflow-wrap:anywhere">'+esc(u.name)+'</div><div class="muted small" style="overflow-wrap:anywhere">@'+esc(u.un||u.id)+'</div></div></span><span style="display:flex;flex:none">'+ib('nup','userp','data-id="'+u.id+'"',T('nu_p'))+'</span></div>'}).join('')+'</div><button class="btn pri" data-act="fobx" style="width:100%;margin-top:12px">'+T('nu_ok')+'</button></div>'}
+var _lf21=loadFriends;loadFriends=async function(){var r=await _lf21.apply(this,arguments);try{
+ if(!PR.user||PR.user.un!=='boddm'||!FU.length)return r;
+ var ids=FU.map(function(u){return u.id});
+ if(!Array.isArray(PR.nuSeen)){PR.nuSeen=ids;sp();return r}
+ var nw=FU.filter(function(u){return PR.nuSeen.indexOf(u.id)<0});
+ if(nw.length&&!document.querySelector('#modal .dlg')){PR.nuSeen=ids;sp();modal(nuHtml(nw))}
+ }catch(e){}return r};
+var _xnu=xAct;xAct=function(a,D2,b){if(a==='nup'){closeM();var u=FU.find(function(x){return x.id===D2.id});if(u){UI.fq=u.un||'';UI.fsec='u'}setSec('me');return 1}return _xnu.apply(this,arguments)};
 </script></body></html>
