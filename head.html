@@ -897,3 +897,21 @@ body.fcm #app .fcsel{background-color:rgba(127,127,127,.16)!important;box-shadow
 body:has(#fcv[style*="flex"]){background:var(--bg,#000)}
 body:has(#fcv[style*="flex"])>*:not(#fcv):not(#modal):not(#toast):not(#upbar):not(#fci):not(script):not(style){visibility:hidden!important}
 </style>
+<style>
+#modal .scrim{z-index:9400!important}
+#fcv .fcc{display:grid!important;grid-template-rows:1fr auto auto 1fr;justify-items:center;align-items:center;gap:calc(var(--rs)*.01)}
+#fcv #fctd{position:static!important;align-self:end;margin:0 0 calc(var(--rs)*.03);font-size:clamp(10px,calc(var(--rs)*.032),13px);text-align:center;white-space:nowrap}
+#fcv .fcbt{position:static!important;align-self:start;margin:calc(var(--rs)*.04) 0 0!important}
+#fcv .fcx2{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
+#fcv .fcx2{right:max(14px,env(safe-area-inset-right))}
+#fcp.wk{background:var(--ac);border-color:transparent;color:#fff}
+.fcjt{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:14px 16px;margin:0 0 8px;border-radius:16px;background:var(--tr);border:0;color:var(--tx);font:inherit;font-size:16px}
+.fcjt b{font-weight:700}
+</style>
+<style>
+#fcv .fcc>#fctd{grid-column:1!important;grid-row:1!important}
+#fcv .fcc>#fctm{grid-column:1!important;grid-row:2!important}
+#fcv .fcc>#fcsb{grid-column:1!important;grid-row:3!important}
+#fcv .fcc>.fcbt{grid-column:1!important;grid-row:4!important}
+#fcv .fcc>*{order:0!important}
+</style>
