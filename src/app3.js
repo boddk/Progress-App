@@ -91,14 +91,14 @@ document.addEventListener('click',function(e){
  case'tdm':var it8=S.today.find(function(x){return x.id===D2.id});if(it8)mut(function(){it8.m=it8.m==='slider'?'check':'slider'},'h_edit');break;
  case'tskm':var it9=S.today.find(function(x){return x.id===D2.id});if(it9)mut(function(){var t=it9.tasks[+D2.i];t.m=t.m==='slider'?'check':'slider'},'h_edit');break;
  case'grad':PR.grad=+D2.v;sp();render();break;
- case'gcard':PR.gc=!PR.gc;if(PR.gc)PR.glass=true;sp();render();break;
+ case'gcard':PR.gc=!PR.gc;if(PR.gc){PR.gcPrev=!!PR.glass;PR.glass=true}else{if(PR.gcPrev===false)PR.glass=false;delete PR.gcPrev}sp();render();break;
  case'bgpick':$('bgf').click();break;
  case'bgx':BGI='';try{localStorage.removeItem('prog_bg')}catch(x){}render();break;
  case'pseg':f=find(b);mut(function(){f.p.seg=!f.p.seg},'h_edit');break;
  case'pcol':f=find(b);mut(function(){f.p.col=!f.p.col},'h_edit');break;
  case'stv':PR.stg=stgMode()==='list'?'cards':'list';sp();render();break;
  case'addx':UI.add=null;render();break;
- case'glass':PR.glass=!PR.glass;sp();render();break;
+ case'glass':PR.glass=!PR.glass;delete PR.gcPrev;sp();render();break;
  case'sortb':UI.sortm=!UI.sortm;render();break;
  case'sorto':UI.sort=D2.v;UI.sortm=false;render();break;
  case'ovview':PR.ovv=PR.ovv==='grid'?'list':'grid';sp();render();break;
