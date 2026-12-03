@@ -526,6 +526,17 @@ html:not(.dkm).glassc .tk{background:color-mix(in srgb,var(--cd) 55%,transparent
 #dmmenu .dmma{display:flex;flex-direction:column;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--cd) 92%,transparent);border:1px solid var(--bd,rgba(255,255,255,.14));box-shadow:var(--sh);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 #dmmenu .dmmi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:0;background:none;border-radius:12px;font:inherit;font-size:16px;color:var(--tx);text-align:left}#dmmenu .dmmi:active{background:rgba(127,127,127,.18)}#dmmenu .dmmi.rd{color:#ff4d5e}#dmmenu .dmmi .icon,#dmmenu .dmmi svg{width:20px;height:20px}
 </style>
+<style>#dmmenu .dmbg{animation:dmbg .2s ease-out both}@keyframes dmbg{from{opacity:0}}
+#dmmenu .dmpop{animation:dmin .22s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 100%}
+@keyframes dmin{from{opacity:0;transform:translateY(10px) scale(.88)}}
+#dmmenu .dmme button{animation:dmpop .32s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--i,0)*22ms + 60ms)}
+@keyframes dmpop{from{opacity:0;transform:scale(.4) translateY(8px)}}
+#dmmenu .dmma{animation:dmma .26s ease-out .05s both}@keyframes dmma{from{opacity:0;transform:translateY(-6px)}}
+#dmmenu.out{pointer-events:none;animation:dmout .16s ease-in forwards}@keyframes dmout{to{opacity:0}}
+#dmmenu.out .dmpop{transform:scale(.94);transition:transform .16s}}
+#dmmenu_o .dmbg{position:absolute;inset:0;background:rgba(0,0,0,.35)}#dmmenu_o .dmpop{position:fixed;transform:scale(.94)}
+#dmmenu .dmme{touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#dmmenu .dmbg{touch-action:none}
+</style>
 </head>
 <body>
 <div id="bgi"></div>
