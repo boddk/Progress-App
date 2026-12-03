@@ -91,7 +91,7 @@ document.addEventListener('click',function(e){
  case'tdm':var it8=S.today.find(function(x){return x.id===D2.id});if(it8)mut(function(){it8.m=it8.m==='slider'?'check':'slider'},'h_edit');break;
  case'tskm':var it9=S.today.find(function(x){return x.id===D2.id});if(it9)mut(function(){var t=it9.tasks[+D2.i];t.m=t.m==='slider'?'check':'slider'},'h_edit');break;
  case'grad':PR.grad=+D2.v;sp();render();break;
- case'gcard':PR.gc=!PR.gc;sp();render();break;
+ case'gcard':PR.gc=!PR.gc;if(PR.gc)PR.glass=true;sp();render();break;
  case'bgpick':$('bgf').click();break;
  case'bgx':BGI='';try{localStorage.removeItem('prog_bg')}catch(x){}render();break;
  case'pseg':f=find(b);mut(function(){f.p.seg=!f.p.seg},'h_edit');break;
