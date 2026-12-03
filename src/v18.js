@@ -39,7 +39,7 @@ function chBtn(){var n=chUn();return'<span class="cbx">'+ib('chats','chat','',T(
 function chPage(){
  var fr=FU.filter(function(u){return u.st==='friend'}),th=UI.chl&&UI.chl!=='list'?FU.find(function(u){return u.id===UI.chl}):null,h;
  if(th){
-  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
+  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+av(th.name,1,th.photo||th.avatar)+'<b>'+esc(th.name||'')+'</b>'+onl(th.id)+'</span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
  h='<div class="top stk">'+ib('chb','back','',T('friends'))+'<h2 class="pt" style="margin:0;flex:1">'+T('ch_t')+'</h2></div>';
  if(!fr.length)return h+'<div class="empty">'+T('ch_none')+'</div>';
  var rows=fr.map(function(u){var l=dmTh(u.id),c=l[l.length-1];return{u:u,c:c,t:c?c.created_at:'',un:dmUn(u.id)}});
@@ -55,7 +55,7 @@ var _xv20=xAct;xAct=function(a,D2,b){
 /* порядок подзадач в «Сегодня» */
 var _ro19=reorder;reorder=function(g,order){if(g.indexOf('k|')===0){var it=S.today.find(function(x){return x.id===g.slice(2)});if(it&&it.tasks){var old=it.tasks.slice(),nw=order.map(function(i){return old[+i]}).filter(Boolean);if(nw.length===old.length)it.tasks=nw}return}return _ro19(g,order)};
 /* время задачи: поля появляются по кнопке-часам */
-function tmEdit(it,A){var op=UI.tmo===it.id;return'<div class="acts tmr" style="margin:2px 0 4px 34px;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+ib('tmo','clock',A,T('tm_set'),(op||it.at)?'on':'')+(op?'<input type="time" class="fi tmi" data-act="tdat" '+A+' value="'+(it.at||'')+'"><span class="muted small">'+T('tm_to')+'</span><input type="time" class="fi tmi" data-act="tdto" '+A+' value="'+(it.to||'')+'">'+(it.at?ib('tdtx','x',A,T('tm_clr')):''):(it.at?'<span class="muted small">'+it.at+(it.to?' – '+it.to:'')+'</span>':''))+'</div>'}
+function tmEdit(it,A){var op=UI.tmo===it.id;return'<div class="acts tmr" style="margin:2px 0 4px 34px;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+ib('tmo','clock',A,T('tm_set'),(op||it.at)?'on':'')+(op?'<input type="time" class="fi tmi" data-act="tdat" '+A+' value="'+(it.at||'')+'"><span class="muted small">'+T('tm_to')+'</span><input type="time" class="fi tmi" data-act="tdto" '+A+' value="'+(it.to||'')+'">'+(it.at?ib('tdtx','x',A,T('tm_clr')):'')+'<span style="flex-basis:100%;height:0"></span>'+I('cal',16)+'<span class="muted small">'+T('dl_to')+'</span><input type="date" class="fi tmi" data-act="tddl" '+A+' value="'+(it.dl||'')+'">':(it.at?'<span class="muted small">'+it.at+(it.to?' – '+it.to:'')+'</span>':''))+'</div>'}
 var _xv21=xAct;xAct=function(a,D2,b){if(a==='tmo'){UI.tmo=UI.tmo===D2.id?null:D2.id;render();return 1}return _xv21(a,D2,b)};
 /* ---- чат: даты, разделители дней, кнопка «вниз», сохранение прокрутки ---- */
 (function(){var A={ru:{dm_yd:'Вчера',dm_dn:'Вниз'},en:{dm_yd:'Yesterday',dm_dn:'Down'},uk:{dm_yd:'Вчора',dm_dn:'Вниз'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();

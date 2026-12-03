@@ -5,7 +5,7 @@ function m2(t){if(!t)return null;var a=t.split(':');return+a[0]*60+ +a[1]}
 function mh(m){return p2(Math.floor(m/60)%24)+':'+p2(m%60)}
 function tEnd(it){var s=m2(it.at);if(s==null)return null;var e=m2(it.to);return e!=null&&e>s?e:s+60}
 function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
-function tmChip(it){if(!it.at)return'';return'<span class="tmc">'+I('clock',13)+' '+it.at+(it.to?'–'+it.to:'')+'</span>'}
+function tmChip(it){var h='';if(it.at)h+='<span class="tmc">'+I('clock',13)+' '+it.at+(it.to?'–'+it.to:'')+'</span>';if(it.dl)h+='<span class="tmc" style="margin-left:6px">'+I('cal',13)+' '+fmtD(it.dl)+'</span>';return h}
 function tmEdit(it,A){return'<div class="acts tmr" style="margin:2px 0 4px 34px;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap">'+I('clock',16)+'<input type="time" class="fi tmi" data-act="tdat" '+A+' value="'+(it.at||'')+'"><span class="muted small">'+T('tm_to')+'</span><input type="time" class="fi tmi" data-act="tdto" '+A+' value="'+(it.to||'')+'">'+(it.at?ib('tdtx','x',A,T('tm_clr')):'')+'</div>'}
 function dur(m){m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+T('tm_h')+(m%60?' '+m%60+T('tm_min'):''):m+T('tm_min')}
 function tmList(dk){dk=dk||dayKey();return S.today.filter(function(x){return x.day===dk&&x.at}).sort(function(a,b){return m2(a.at)-m2(b.at)})}
@@ -24,8 +24,8 @@ function tlHtml(dk){var l=tmList(dk),isT=!dk||dk===dayKey();if(!l.length&&dk)ret
 /* wrap todayHtml: strip + timeline after the progress card */
 var _th=todayHtml;todayHtml=function(){var h=_th(),i=h.indexOf('<div class="card"><div class="pgh">'),ins=nowNext()+(UI.tl?tlHtml():'');if(!ins)return h;var c=['<div class="card"><div class="pgh">','<div class="cmp">','<div class="empty">','<div class="grp"'].map(function(m){return h.indexOf(m)}).filter(function(x){return x>=0}),t=c.length?Math.min.apply(0,c):h.length;return h.slice(0,t)+ins+h.slice(t)};
 var _ti=titem;titem=function(it,dk,earl){var H=_ti(it,dk,earl),e=UI.tedit;
- if(it.at&&!e)H=H.replace('<div class="tn">'+esc(it.name)+'</div>','<div class="tn">'+esc(it.name)+'</div><div class="sub">'+tmChip(it)+'</div>');
- if(e){var i=H.indexOf('<div class="acts"');var ins=tmEdit(it,'data-id="'+it.id+'"');if(i<0)i=H.length-6;
+ if((it.at||it.dl)&&!e)H=H.replace('<div class="tn">'+esc(it.name)+'</div>','<div class="tn">'+esc(it.name)+'</div><div class="sub">'+tmChip(it)+'</div>');
+ if(e){var i=H.indexOf('<div class="acts"');var ins=tmEdit(it,'data-id="'+it.id+'"');if(i<0){var k=H.indexOf('class="tr1 edr"');var q=k>-1?H.indexOf('</div>',k):-1;i=q>-1?q+6:H.length-6}
   /* place before the group acts (or sliders) */ H=H.slice(0,i)+ins+H.slice(i)}return H};
 document.addEventListener('change',function(e){var t=e.target,a=t.dataset&&t.dataset.act;if(a!=='tdat'&&a!=='tdto')return;var it=S.today.find(function(x){return x.id===t.dataset.id});if(!it)return;mut(function(){if(a==='tdat'){it.at=t.value||'';if(!it.at)it.to=''}else it.to=t.value||''},'h_edit');render()});
 var _xa=xAct;xAct=function(a,D2,b){if(a==='tdtx'){var it=S.today.find(function(x){return x.id===D2.id});if(it)mut(function(){it.at='';it.to=''},'h_edit');render();return 1}if(a==='tddn'){UI.dnc=!UI.dnc;render();return 1}if(a==='tdtl'){UI.tl=!UI.tl;render();return 1}return _xa(a,D2,b)};
