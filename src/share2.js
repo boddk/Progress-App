@@ -72,7 +72,7 @@ function shareCanvas(p0,o){
  ha(p.hidA).forEach(function(hx){hp(lx,70,26,hx)})}
  x.textAlign='center';x.fillStyle=C.mu;x.font='400 28px '+ff;x.fillText(T('name'),W/2,H0-80);x.restore();return c}
 /* ---- share modal ---- */
-function shareHtml(p){var tab=SHR.tab||'f',TB=[['f','share_f'],['i','share_img'],['l','sh_link'],['r','sh_rep']],h='<h2>'+T('share')+'</h2><div class="seg" style="margin-bottom:12px">'+TB.map(function(t){return'<button data-act="shtab" data-v="'+t[0]+'"'+(tab===t[0]?' class="on"':'')+'>'+T(t[1])+'</button>'}).join('')+'</div>';
+function shareHtml(p){var tab=SHR.tab||'f',TB=[['f','share_f'],['i','share_img'],['l','sh_link'],['r','sh_rep']],h='<h2>'+T('share')+'</h2><div class="seg shtabs" style="margin-bottom:12px">'+TB.map(function(t){return'<button data-act="shtab" data-v="'+t[0]+'"'+(tab===t[0]?' class="on"':'')+'>'+T(t[1])+'</button>'}).join('')+'</div>';
  if(tab==='f'){var fr=FU.filter(function(u){return u.st==='friend'});return h+'<p class="muted small">'+T('share_h')+'</p>'+(fr.length?fr.map(function(u){return'<div class="setrow">'+av(u.name,1,u.photo)+'<span style="flex:1;margin-left:10px">'+esc(u.name)+'</span><input type="checkbox" data-act="shchk" data-p="'+p.id+'" data-id="'+u.id+'"'+((p.sh||[]).indexOf(u.id)>-1?' checked':'')+'></div>'}).join(''):'<div class="muted">'+T('no_fr')+'</div>')+visBox(p)}
  var vt=visBox(p);if(tab==='i')return h+imgTab(p)+vt;if(tab==='l')return h+linkTab(p)+vt;return h+repTab(p)+vt}
 function imgTab(p){var F=[['a',T('fmt_a')],['sq','1:1'],['st','9:16'],['wd','16:9']],ps=S.shst||[];
