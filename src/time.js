@@ -25,8 +25,12 @@ function tlHtml(dk){var l=tmList(dk),isT=!dk||dk===dayKey();if(!l.length&&dk)ret
 var _th=todayHtml;todayHtml=function(){var h=_th(),i=h.indexOf('<div class="card"><div class="pgh">'),ins=nowNext()+(UI.tl?tlHtml():'');if(!ins)return h;var c=['<div class="card"><div class="pgh">','<div class="cmp">','<div class="empty">','<div class="grp"'].map(function(m){return h.indexOf(m)}).filter(function(x){return x>=0}),t=c.length?Math.min.apply(0,c):h.length;return h.slice(0,t)+ins+h.slice(t)};
 var _ti=titem;titem=function(it,dk,earl){var H=_ti(it,dk,earl),e=UI.tedit;
  if((it.at||it.dl)&&!e)H=H.replace('<div class="tn">'+esc(it.name)+'</div>','<div class="tn">'+esc(it.name)+'</div><div class="sub">'+tmChip(it)+'</div>');
- if(e){var i=H.indexOf('<div class="acts"');var ins=tmEdit(it,'data-id="'+it.id+'"');if(i<0){var k=H.indexOf('class="tr1 edr"');var q=k>-1?H.indexOf('</div>',k):-1;i=q>-1?q+6:H.length-6}
-  /* place before the group acts (or sliders) */ H=H.slice(0,i)+ins+H.slice(i)}return H};
+ if(e){var A='data-id="'+it.id+'"',op=UI.tmo===it.id,cb=ib('tmo','clock',A,T('tm_set'),(op||it.at||it.dl)?'on':''),pn=tmEdit(it,A).replace(cb,'');
+  H=H.replace(/<span style="margin-right:auto;display:inline-flex;align-items:center;gap:8px"><button class="icon[^"]*" data-act="tmo"[\s\S]*?<\/button><\/span>/,'<span style="margin-right:auto"></span>');
+  var tag='<div class="acts" style="margin:4px 0 0">',j=H.lastIndexOf(tag);
+  if(j>-1){H=H.slice(0,j)+pn+'<div class="acts" style="margin:4px 0 0;justify-content:space-between">'+cb+H.slice(j+tag.length)}
+  else{var k=H.indexOf('class="tr1 edr"'),q=k>-1?H.indexOf('</div>',k):-1,i=q>-1?q+6:H.length-6;H=H.slice(0,i)+tmEdit(it,A)+H.slice(i)}}
+ return H};
 document.addEventListener('change',function(e){var t=e.target,a=t.dataset&&t.dataset.act;if(a!=='tdat'&&a!=='tdto')return;var it=S.today.find(function(x){return x.id===t.dataset.id});if(!it)return;mut(function(){if(a==='tdat'){it.at=t.value||'';if(!it.at)it.to=''}else it.to=t.value||''},'h_edit');render()});
 var _xa=xAct;xAct=function(a,D2,b){if(a==='tdtx'){var it=S.today.find(function(x){return x.id===D2.id});if(it)mut(function(){it.at='';it.to=''},'h_edit');render();return 1}if(a==='tddn'){UI.dnc=!UI.dnc;render();return 1}if(a==='tdtl'){UI.tl=!UI.tl;render();return 1}return _xa(a,D2,b)};
 
