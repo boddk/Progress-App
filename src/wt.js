@@ -2,6 +2,19 @@
 (function(){var A={ru:{wt_1:'Маленькая задача',wt_2:'Обычная задача',wt_3:'Большая задача',wt_ai:'Нейросеть оценит размер задач',wt_big:'Больших: {0}',wt_t:'Размеры задач',wt_wait:'Оцениваю…',wt_err:'Не получилось оценить',wt_none:'Пока нет задач',wt_ok:'Размеры расставлены'},en:{wt_1:'Small task',wt_2:'Regular task',wt_3:'Big task',wt_ai:'AI estimates task sizes',wt_big:'Big: {0}',wt_t:'Task sizes',wt_wait:'Estimating…',wt_err:'Could not estimate',wt_none:'No tasks yet',wt_ok:'Sizes set'},uk:{wt_1:'Мале завдання',wt_2:'Звичайне завдання',wt_3:'Велике завдання',wt_ai:'Нейромережа оцінить розмір завдань',wt_big:'Великих: {0}',wt_t:'Розміри завдань',wt_wait:'Оцінюю…',wt_err:'Не вдалося оцінити',wt_none:'Поки немає завдань',wt_ok:'Розміри розставлено'}};for(var l in A)Object.assign(D[l],A[l])})();
 P.wt1='<circle cx="12" cy="12" r="3.2" fill="currentColor"/>';P.wt2='<circle cx="12" cy="12" r="6.5"/>';P.wt3='<circle cx="12" cy="12" r="9.5"/>';
 P.spk='<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
+function wtMark(o){var n=o.w||2;return'<span class="wtm" title="'+esc(T('wt_'+n))+'">'+I('wt'+n,12)+'</span>'}
+function wtRow(o,a,st){return'<div class="ea">'+[1,2,3].map(function(n){return ib(st?'sw':'tw','wt'+n,a+' data-v="'+n+'"',T('wt_'+n),(o.w||2)===n?'on':'')}).join('')+'</div>'}
+async function wtProj(p){
+ if(!p||!p.stages.length){toast(T('wt_none'));return}
+ if(!sb||!ME){toast(T('wt_err'));return}
+ var st=p.stages.map(function(s){return{id:s.id,name:s.name,sub:s.tasks.map(function(t){return t.name})}}),tk=[];
+ p.stages.forEach(function(s){s.tasks.forEach(function(t){tk.push({id:t.id,name:s.name+': '+t.name,sub:[]})})});
+ toast(T('wt_wait'));
+ try{var rs=await Promise.all([sb.functions.invoke('weigh-ai',{body:{items:st}}),tk.length?sb.functions.invoke('weigh-ai',{body:{items:tk}}):Promise.resolve({data:{items:[]}})]),
+  a=rs[0]&&rs[0].data,b=rs[1]&&rs[1].data;
+  if(!a||!a.items||!a.items.length){toast(T('wt_err'));return}
+  mut(function(){var m={};(a.items||[]).concat((b&&b.items)||[]).forEach(function(o){m[o.id]=o.w});p.stages.forEach(function(s){if(m[s.id])s.w=m[s.id];s.tasks.forEach(function(t){if(m[t.id])t.w=m[t.id]})})},'h_edit',[T('wt_t')]);
+  toast(T('wt_ok'))}catch(e){toast(T('wt_err'))}}
 function wtBig(l){var k=l.filter(function(x){return x.w===3&&!tdn(x)}).length;return k?' · '+T('wt_big',k):''}
 async function wtAi(ids,quiet){
  var dk=dayKey(),l=S.today.filter(function(x){return x.day===dk&&(!ids||ids.indexOf(x.id)>-1)});
@@ -16,4 +29,6 @@ async function wtAi(ids,quiet){
 var _xwt=xAct;xAct=function(a,D2,b){
  if(a==='tdw'){var it=S.today.find(function(x){return x.id===D2.id}),v=+D2.v;if(it&&v>=1&&v<=3)mut(function(){it.w=v},'h_edit',[T('wt_t')]);return 1}
  if(a==='tdwai'){wtAi();return 1}
+ if(a==='sw'||a==='tw'){var f=find(b),o=a==='tw'?f.t:f.s,v=+(b.dataset?b.dataset.v:D2.v);if(o&&v>=1&&v<=3)mut(function(){o.w=v},'h_edit',[T('wt_t')]);return 1}
+ if(a==='pwai'){wtProj(find(b).p);return 1}
  return _xwt.apply(this,arguments)};

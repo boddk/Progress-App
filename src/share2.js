@@ -26,7 +26,7 @@ function sinceD(p){var d=p.ls?p.ls.d:((p.snaps||[])[0]||{}).d;try{return d?new D
 function markSent(p){var c=pubProj(p);p.ls={d:Date.now(),m:pmap(c)};if(p.rem)p.rem.last=Date.now();save()}
 function fdate(s){try{return new Date(s).toLocaleDateString(PR.lang,{day:'numeric',month:'short'})}catch(e){return s}}
 /* ---- legend with subtasks ---- */
-function legStage(s,i){return'<div class="lgs"><span><b style="background:'+COL[i%8]+'"></b>'+esc(s.name)+' <span class="pc" data-pc="'+s.id+'">'+spct(s)+'%</span></span>'+(s.tasks||[]).map(function(t){return'<span class="lt">'+(t.m==='slider'?'':(tdone(t)?'✓ ':'○ '))+esc(t.name)+(t.m==='slider'?' · '+(t.v||0)+'%':'')+'</span>'}).join('')+'</div>'}
+function legStage(s,i){return'<div class="lgs"><span><b style="background:'+COL[i%8]+'"></b>'+esc(s.name)+wtMark(s)+' <span class="pc" data-pc="'+s.id+'">'+spct(s)+'%</span></span>'+(s.tasks||[]).map(function(t){return'<span class="lt">'+(t.m==='slider'?'':(tdone(t)?'✓ ':'○ '))+esc(t.name)+wtMark(t)+(t.m==='slider'?' · '+(t.v||0)+'%':'')+'</span>'}).join('')+'</div>'}
 /* ---- text summary ---- */
 function textSummary(p0){var p=pubProj(p0),L=[p.name+' — '+ppct(p)+'%'];if(p.desc)L.push(p.desc);L.push('');
  p.stages.forEach(function(s){L.push('▸ '+s.name+' — '+spct(s)+'%'+(s.dl?' ('+fdate(s.dl)+')':''));(s.tasks||[]).forEach(function(t){L.push('   '+(t.m==='slider'?'':(tdone(t)?'✓ ':'○ '))+t.name+(t.m==='slider'?' — '+(t.v||0)+'%':''))})});
