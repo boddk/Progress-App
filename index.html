@@ -992,6 +992,7 @@ body:has(#fcv[style*="flex"])>*:not(#fcv):not(#modal):not(#toast):not(#upbar):no
 @media(max-width:899px){body.mth .stk::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}}
 </style>
 <style>.c2l{width:auto!important;min-width:46px;white-space:nowrap}.c2h1 h2{white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(16px,5.6vw,24px)!important;line-height:1.1}.cm .wd,.wkg .wd{font-size:clamp(9px,2.8vw,12px);letter-spacing:0!important;overflow:visible}</style>
+<style>@media(max-width:899px){.sbar::before,body.mth .stk::before{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:calc(env(safe-area-inset-top,0px) + 2px)!important;bottom:calc(100% - 1px)!important}.sbar{background:color-mix(in srgb,var(--bg) 99%,transparent)!important}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2106,7 +2107,7 @@ async function doAuth(){
  try{var r=reg?await sb.auth.signUp({email:em,password:pw,options:{data:{username:u}}}):await sb.auth.signInWithPassword({email:em,password:pw});
   if(r.error){m.textContent=errMsg(r.error);return}
   if(!r.data.session){m.textContent=T('confirm_err');return}
-  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)))}
+  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)));if(reg&&typeof fOnb==='function')setTimeout(fOnb,700)}
  catch(e){m.textContent=errMsg(e)}}
 async function onSession(se){
  ME=se.user.id;var un=(se.user.user_metadata&&se.user.user_metadata.username)||(se.user.email||'').split('@')[0],pr=await sb.from('profiles').select('username,name,avatar').eq('id',ME).maybeSingle(),p=pr.data;
@@ -4138,4 +4139,13 @@ function vcCal(it,ctx){var rest=[],evs=[],reps=[],dk=dayKey(),base=ctx&&ctx.cal&
  return{rest:rest,msg:m.join(' · ')}}
 /* ---- кнопка голоса прямо в «Идеях» ---- */
 var _id21=ideasHtml;ideasHtml=function(){var h=_id21.apply(this,arguments),m='<div class="fabs"><button class="fab';return h.indexOf(m)<0?h:h.replace(m,'<div class="fabs"><span class="pill">'+ib('vcrec','mic','data-idea="1"',T('vc_t'))+'</span><button class="fab')};
+/* ---- после регистрации: сразу список всех людей и «Добавить в друзья» ---- */
+(function(){var A={ru:{fob_t:'Добавь друзей',fob_p:'Это все, кто уже в Progress. Отправь заявку, и вы сможете делиться прогрессом и видеть друг друга в реальном времени.',fob_ok:'Готово',fob_e:'Пока здесь больше никого нет. Друзья появятся, когда зарегистрируются.'},en:{fob_t:'Add friends',fob_p:'Everyone who is already in Progress. Send a request to share progress and see each other in real time.',fob_ok:'Done',fob_e:'No one else is here yet. Friends will show up when they sign up.'},uk:{fob_t:'Додай друзів',fob_p:'Це всі, хто вже в Progress. Надішли заявку, і ви зможете ділитися прогресом та бачити одне одного в реальному часі.',fob_ok:'Готово',fob_e:'Поки тут більше нікого немає. Друзі з’являться, коли зареєструються.'}};for(var l in A)Object.assign(D[l],A[l])})();
+function fobHtml(){var h='<div data-fob="1"><h2 style="margin:0 30px 8px 0">'+T('fob_t')+'</h2><p class="muted" style="margin:0 0 12px">'+T('fob_p')+'</p><div style="max-height:46vh;overflow:auto">';
+ h+=FU.length?FU.map(function(u){var b=u.st==='friend'?ib('fno','x','data-id="'+u.id+'"',T('remove_fr')):u.st==='in'?ib('facc','check','data-id="'+u.id+'"',T('accept'),'on'):u.st==='out'?ib('fno','x','data-id="'+u.id+'"',T('cancel_req')):ib('fask','userp','data-id="'+u.id+'"',T('send_req'));
+  return'<div class="setrow"><span style="display:flex;align-items:center;flex:1;min-width:0">'+av(u.name,1,u.photo)+'<div style="flex:1;min-width:0;margin-left:10px"><div style="overflow-wrap:anywhere">'+esc(u.name)+'</div><div class="muted small" style="overflow-wrap:anywhere">@'+esc(u.un||u.id)+' · '+T('st_'+u.st)+'</div></div></span><span style="display:flex;flex:none">'+b+'</span></div>'}).join(''):'<div class="muted">'+T('fob_e')+'</div>';
+ return h+'</div><button class="btn pri" data-act="fobx" style="width:100%;margin-top:12px">'+T('fob_ok')+'</button></div>'}
+async function fOnb(){try{await loadFriends(true)}catch(e){}if(!FU.length)return;modal(fobHtml())}
+var _cf21=cloudFr;cloudFr=async function(){var r=await _cf21.apply(this,arguments);if(document.querySelector('#modal [data-fob]'))modalUpd(fobHtml());return r};
+var _xfo=xAct;xAct=function(a,D2,b){if(a==='fobx'){closeM();return 1}return _xfo.apply(this,arguments)};
 </script></body></html>

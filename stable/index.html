@@ -992,6 +992,7 @@ body:has(#fcv[style*="flex"])>*:not(#fcv):not(#modal):not(#toast):not(#upbar):no
 @media(max-width:899px){body.mth .stk::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}}
 </style>
 <style>.c2l{width:auto!important;min-width:46px;white-space:nowrap}.c2h1 h2{white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(16px,5.6vw,24px)!important;line-height:1.1}.cm .wd,.wkg .wd{font-size:clamp(9px,2.8vw,12px);letter-spacing:0!important;overflow:visible}</style>
+<style>@media(max-width:899px){.sbar::before,body.mth .stk::before{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:calc(env(safe-area-inset-top,0px) + 2px)!important;bottom:calc(100% - 1px)!important}.sbar{background:color-mix(in srgb,var(--bg) 99%,transparent)!important}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2106,7 +2107,7 @@ async function doAuth(){
  try{var r=reg?await sb.auth.signUp({email:em,password:pw,options:{data:{username:u}}}):await sb.auth.signInWithPassword({email:em,password:pw});
   if(r.error){m.textContent=errMsg(r.error);return}
   if(!r.data.session){m.textContent=T('confirm_err');return}
-  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)))}
+  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)));if(reg&&typeof fOnb==='function')setTimeout(fOnb,700)}
  catch(e){m.textContent=errMsg(e)}}
 async function onSession(se){
  ME=se.user.id;var un=(se.user.user_metadata&&se.user.user_metadata.username)||(se.user.email||'').split('@')[0],pr=await sb.from('profiles').select('username,name,avatar').eq('id',ME).maybeSingle(),p=pr.data;

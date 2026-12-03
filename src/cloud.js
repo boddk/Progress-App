@@ -21,7 +21,7 @@ async function doAuth(){
  try{var r=reg?await sb.auth.signUp({email:em,password:pw,options:{data:{username:u}}}):await sb.auth.signInWithPassword({email:em,password:pw});
   if(r.error){m.textContent=errMsg(r.error);return}
   if(!r.data.session){m.textContent=T('confirm_err');return}
-  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)))}
+  await onSession(r.data.session);toast(T('welcome',PR.user.name||('@'+PR.user.un)));if(reg&&typeof fOnb==='function')setTimeout(fOnb,700)}
  catch(e){m.textContent=errMsg(e)}}
 async function onSession(se){
  ME=se.user.id;var un=(se.user.user_metadata&&se.user.user_metadata.username)||(se.user.email||'').split('@')[0],pr=await sb.from('profiles').select('username,name,avatar').eq('id',ME).maybeSingle(),p=pr.data;
