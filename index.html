@@ -516,7 +516,7 @@ html:not(.dkm).glassc .st{background:color-mix(in srgb,var(--tr) 62%,transparent
 html:not(.dkm).glassc .tk{background:color-mix(in srgb,var(--cd) 55%,transparent)}
 </style>
 <style>.seg.shtabs{display:grid!important;grid-template-columns:1fr 1fr;gap:4px}.seg.shtabs button{min-width:0;white-space:nowrap;padding:10px 4px}</style>
-<style>@media(max-width:899px){body[data-sec=friends] main .top:not(.stk){padding-right:58px}}</style>
+<style>@media(max-width:899px){body.mth[data-sec=friends] main .top:not(.stk){padding-right:58px}}</style>
 <style>.dmm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dmm.dmhl{box-shadow:0 0 0 2px var(--ac)}
 #dmmenu{position:fixed;inset:0;z-index:9998;background:none;border:0;border-radius:0;box-shadow:none;padding:0;max-width:none;display:block}#dmmenu .dmbg{position:absolute;inset:0;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #dmmenu .dmpop{position:fixed;width:min(290px,calc(100vw - 20px));display:flex;flex-direction:column;gap:8px;z-index:9999;animation:dmin .14s ease-out}
@@ -1859,7 +1859,7 @@ function thread(pid,sid,oid){return CMT.filter(function(c){return c.pid===pid&&c
 function cbtn(p,s,ro){if(!PR.user||!ME)return'';var oid=ro&&FV?FV.f:ME;if(ro&&!FV)return'';var th=thread(p.id,s.id,oid);if(!ro&&!th.length)return'';var un=!ro&&th.some(function(c){return!c.by_owner&&!c.seen});return ib('cmt','chat','data-p="'+p.id+'" data-s="'+s.id+'" data-o="'+oid+'"',T('comments')+(th.length?' · '+th.length:''),un?'on':'')}
 function ago(t){try{return relT(new Date(t).getTime())}catch(e){return''}}
 function cmHtml(){var c=UI.cm,th=thread(c.p,c.s,c.o),own=c.o===ME;return'<h2>'+T('cm_t')+'</h2><div style="max-height:46vh;overflow:auto;margin:8px 0">'+(th.length?th.map(function(x){return'<div style="padding:8px 12px;margin:6px 0;border-radius:16px;background:var('+(x.by_owner?'--tr':'--cd')+');box-shadow:var(--sh)"><div class="muted small">'+esc(x.author)+' · '+ago(x.created_at)+(own?ib('cmdel','trash','data-id="'+x.id+'"',T('delete')):'')+'</div><div style="white-space:pre-wrap">'+esc(x.body)+'</div></div>'}).join(''):'<div class="muted small">—</div>')+'</div><div class="arow"><input class="ain" id="cmtx" placeholder="'+esc(T('cm_ph'))+'" autocomplete="off">'+ib('cmsend','check','',T('cm_send'),'on')+'</div>'}
-function loadComments(){if(!ME||!sb)return;sb.from('comments').select('*').or('owner.eq.'+ME+',author_id.eq.'+ME+',to_id.eq.'+ME).order('created_at').then(function(r){if(r.error)return;var a=CMT.filter(function(c){return c.owner===ME&&!c.by_owner&&!c.seen}).length;var sg=JSON.stringify(r.data||[]);if(sg===window._csig)return;window._csig=sg;CMT=r.data||[];var b=CMT.filter(function(c){return c.owner===ME&&!c.by_owner&&!c.seen}).length;if(b>a&&CMT.length&&!dndNow())toast(T('cm_t')+' +'+(b-a));if(UI.dm&&typing())dmPatch();if(!typing()){qrender();if(UI.cm&&$('modal').querySelector('#cmtx')===null&&$('modal').innerHTML&&$('modal').innerHTML.indexOf('cmtx')>-1){}}})}
+function loadComments(){if(!ME||!sb)return;sb.from('comments').select('*').or('owner.eq.'+ME+',author_id.eq.'+ME+',to_id.eq.'+ME).order('created_at').then(function(r){if(r.error)return;var cn=function(m){return CMT.filter(function(c){return c.owner===ME&&!c.by_owner&&!c.seen&&((c.pid==='dm')===m)}).length};var a=cn(false),a1=cn(true);var sg=JSON.stringify(r.data||[]);if(sg===window._csig)return;window._csig=sg;CMT=r.data||[];var b=cn(false),b1=cn(true);if(CMT.length&&!dndNow()){if(b1>a1)toast(T('dm_new'));else if(b>a)toast(T('cm_t')+' +'+(b-a))}if(UI.dm&&typing())dmPatch();if(!typing()){qrender();if(UI.cm&&$('modal').querySelector('#cmtx')===null&&$('modal').innerHTML&&$('modal').innerHTML.indexOf('cmtx')>-1){}}})}
 function cmOpen(){modal(cmHtml());if(UI.cm.o===ME){var ids=CMT.filter(function(c){return c.owner===ME&&c.pid===UI.cm.p&&c.sid===UI.cm.s&&!c.by_owner&&!c.seen}).map(function(c){return c.id});if(ids.length){CMT.forEach(function(c){if(ids.indexOf(c.id)>-1)c.seen=true});sb.from('comments').update({seen:true}).in('id',ids).then(function(){});render()}}}
 function cmSend(){var i=$('cmtx'),tx=i&&i.value.trim();if(!tx||!ME)return;var c=UI.cm,own=c.o===ME,row={owner:c.o,pid:c.p,sid:c.s,author:myName(),body:tx.slice(0,600),author_id:ME,by_owner:own};
  if(own){var l=thread(c.p,c.s,c.o).filter(function(x){return!x.by_owner}).pop();if(l){row.token=l.token||null;row.to_id=l.author_id||null}}
@@ -1936,6 +1936,8 @@ function vRender(){var d=VD,el=$('pv');if(!el)return;
  el.innerHTML=vLogo()+h}
 function vLogo(){return'<a class="vlogo" href="'+location.origin+location.pathname.replace(/stable\/(index\.html)?$/,"")+'" title="'+esc(T('pv_try'))+'">'+esc(T('name'))+'</a>'}
 setTimeout(vStart,0);
+
+(function(){var A={ru:{dm_new:'Новое сообщение'},en:{dm_new:'New message'},uk:{dm_new:'Нове повідомлення'}};for(var l in A)Object.assign(D[l],A[l])})();
 /* Today: times, now/next strip, hour timeline */
 P.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';P.hours='<path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v18" opacity=".35"/>';
 (function(){var A={ru:{tm_set:'Время',tm_tl:'Шкала часов',tm_now:'Сейчас',tm_next:'Дальше',tm_in:'через',tm_min:'мин',tm_h:'ч',tm_clr:'Убрать время',td_done:'Выполнено',tm_to:'до'},en:{tm_set:'Time',tm_tl:'Hour timeline',tm_now:'Now',tm_next:'Next',tm_in:'in',tm_min:'min',tm_h:'h',tm_clr:'Clear time',td_done:'Done',tm_to:'until'},uk:{tm_set:'Час',tm_tl:'Шкала годин',tm_now:'Зараз',tm_next:'Далі',tm_in:'через',tm_min:'хв',tm_h:'год',tm_clr:'Прибрати час',td_done:'Виконано',tm_to:'до'}};for(var l in A)Object.assign(D[l],A[l])})();
@@ -3152,6 +3154,10 @@ function vcEnd(keep){if(!keep)vcDone();if(VX){clearInterval(VX.iv);clearTimeout(
 function vcDraw(){var c=document.getElementById('vcv');if(!c||!VX)return;var w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;if(c.width!==w*r){c.width=w*r;c.height=h*r}var g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);var col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#2dd4a0',mu=getComputedStyle(document.documentElement).getPropertyValue('--mu').trim()||'#888',step=6,n=Math.floor(w/step),L=VX.lv;while(L.length<n)L.unshift(0);if(L.length>n)L.splice(0,L.length-n);
  for(var i=0;i<n;i++){var v=L[i],x=i*step+3;if(v<.04){g.fillStyle=mu;g.globalAlpha=.6;g.beginPath();g.arc(x,h/2,1.4,0,7);g.fill()}else{var bh=Math.max(4,Math.min(h-2,v*h*1.6));g.fillStyle=col;g.globalAlpha=1;g.fillRect(x-1.5,(h-bh)/2,3,bh)}}
  var s=Math.floor((Date.now()-VX.t0)/1000),t=document.getElementById('vct'),rem=Math.max(0,(VX.cap||VC_MAX)-s);if(t){t.textContent=Math.floor(rem/60)+':'+('0'+rem%60).slice(-2);t.classList.toggle('lo',rem<=30)}}
+function vcGraph(ac,st){try{ac.resume()}catch(e){}var an=ac.createAnalyser();an.fftSize=512;var src=ac.createMediaStreamSource(st),zg=ac.createGain();zg.gain.value=0;src.connect(an);an.connect(zg);zg.connect(ac.destination);try{var sp=ac.createScriptProcessor(1024,1,1);sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0),m=0;for(var i=0;i<d.length;i++)m+=d[i]*d[i];if(VX&&VX.ac===ac)VX.pl=Math.sqrt(m/d.length)};src.connect(sp);sp.connect(zg)}catch(e){}VX.an=an;VX.buf=new Uint8Array(an.fftSize)}
+function vcLevel(){var ac=VX.ac;if(ac.state!=='running'){try{ac.resume()}catch(e){}}var an=VX.an,buf=VX.buf;an.getByteTimeDomainData(buf);var m=0,pk=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d;if(Math.abs(d)>pk)pk=Math.abs(d)}var lv=Math.min(1,Math.max(Math.sqrt(m/buf.length)*9,pk*1.4,(VX.pl||0)*9));VX.lv.push(lv);
+ if(lv<.02){if(++VX.zr===25&&!VX.rb){VX.rb=1;try{var n=new (window.AudioContext||window.webkitAudioContext)(),o=VX.ac;n.resume();VX.ac=n;vcGraph(n,VX.st);try{o.close()}catch(e){}}catch(e){}}}else VX.zr=0;
+ vcDraw()}
 async function vcStart(btn){
  if(VX)return;
  if(!ME||!sb){vcTip(false);return}if(!vcSeen()){VCB=btn;vcMark();vcTip(true);return}
@@ -3160,11 +3166,11 @@ async function vcStart(btn){
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{AC0&&AC0.close()}catch(e2){}toast(T('vc_mic'));return}
  var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm',mr,ch=[];
  try{mr=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:32000})}catch(e){try{mr=new MediaRecorder(st,{mimeType:mt})}catch(e2){mr=new MediaRecorder(st);mt=mr.mimeType||mt}}
- var ac=AC0||new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;try{ac.resume()}catch(e){}var src=ac.createMediaStreamSource(st),zg=ac.createGain();zg.gain.value=0;src.connect(an);an.connect(zg);zg.connect(ac.destination);try{var sp=ac.createScriptProcessor(1024,1,1);sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0),m=0;for(var i=0;i<d.length;i++)m+=d[i]*d[i];if(VX)VX.pl=Math.sqrt(m/d.length)};src.connect(sp);sp.connect(zg)}catch(e){}var buf=new Uint8Array(an.fftSize);
- VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now()};document.body.classList.add('vrecing');
+ var AX=window.AudioContext||window.webkitAudioContext,ac=AC0;try{var a2=new AX();a2.resume();if(ac){try{ac.close()}catch(e){}}ac=a2}catch(e){}
+ VR=mr;VX={st:st,ac:ac,lv:[],send:false,t0:Date.now(),zr:0};vcGraph(ac,st);document.body.classList.add('vrecing');
  var o=document.createElement('div');o.id='vrec';o.innerHTML='<div id="vcq" class="muted small"></div><div class="vrow"><button class="icon" data-act="vcx" title="'+T('vc_x')+'">'+I('x')+'</button><canvas id="vcv"></canvas><span id="vct">0:00</span><button class="icon on" data-act="vcok" title="'+T('vc_ok')+'">'+I('check')+'</button></div>';document.body.appendChild(o);
  vcQuota();
- VX.iv=setInterval(function(){if(ac.state!=='running'){try{ac.resume()}catch(e){}}an.getByteTimeDomainData(buf);var m=0,pk=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;m+=d*d;if(Math.abs(d)>pk)pk=Math.abs(d)}VX.lv.push(Math.min(1,Math.max(Math.sqrt(m/buf.length)*9,pk*1.4,(VX.pl||0)*9)));vcDraw()},60);
+ VX.iv=setInterval(function(){if(VX)vcLevel()},60);
  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=function(){var dur=VX?Math.round((Date.now()-VX.t0)/1000):0,snd=VX&&VX.send,bl=new Blob(ch,{type:mt}),go=snd&&bl.size>1500;vcEnd(go);if(go){vcBusy();vcSend(bl,mt,ctx,dur).then(vcDone,vcDone)}};
  mr.start();VX.to=setTimeout(function(){vcStop(true)},VC_MAX*1000)}
@@ -3356,7 +3362,7 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='2.0',BLD=28,REV=18,RBASE=17,VDT='2026-12-03';
+var VER='2.0',BLD=28,REV=19,RBASE=17,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
 {v:'2.0',b:28,d:'2026-12-03',big:1,s:'размеры задач, «Дела»',i:['Размер задачи: маленькая, обычная или большая. Он влияет на процент и на полосу дня','Кнопка с гирей: нейросеть сама оценивает размер задач','Раздел «Сегодня» теперь называется «Дела»','Чат на телефоне: меню по долгому нажатию, как в Telegram','Новые реакции 🙏 🤡 ❗ и ответ значком-стрелкой','Пуш, когда друг выполнил задание','Фокус можно показывать друзьям и слать им пуш при старте','Статистика в настройках: фокус за неделю и серии','Друга можно найти по логину','Голос переводит задачи на другой язык и понимает время вроде «2:30»','Фон темнее, контейнеры светлее и с рамкой']},
@@ -3377,7 +3383,7 @@ var _shv=setHtml;setHtml=function(){return _shv()+'<div class="muted small" styl
 /* ---- бета-тест: корень сайта = последняя сборка (бета), stable/ = последняя версия без патчей ---- */
 P.flask='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>';
 (function(){var A={ru:{bt_stb:'Вышла стабильная версия',bt_t:'Бета-тест',bt_s:'Новое раньше всех, в том числе патчи. Возможны ошибки.',bt_q:'Хочешь получать обновления раньше всех? Это новые функции и исправления сразу, как они готовы, но возможны ошибки. Иначе будут приходить только готовые версии.',bt_y:'Да, хочу первым',bt_n:'Нет, только версии',bt_on:'Бета-тест включён',bt_off:'Бета-тест выключен'},en:{bt_stb:'Stable version released',bt_t:'Beta testing',bt_s:'Get new things first, including patches. Bugs possible.',bt_q:'Want updates before everyone else? New features and fixes as soon as they are ready, but bugs are possible. Otherwise you will only get finished versions.',bt_y:'Yes, me first',bt_n:'No, versions only',bt_on:'Beta testing is on',bt_off:'Beta testing is off'},uk:{bt_stb:'Вийшла стабільна версія',bt_t:'Бета-тест',bt_s:'Нове раніше за всіх, зокрема патчі. Можливі помилки.',bt_q:'Хочеш отримувати оновлення раніше за всіх? Нові функції та виправлення одразу, як вони готові, але можливі помилки. Інакше приходитимуть лише готові версії.',bt_y:'Так, хочу першим',bt_n:'Ні, лише версії',bt_on:'Бета-тест увімкнено',bt_off:'Бета-тест вимкнено'}};for(var l in A)Object.assign(D[l],A[l])})();
-var BETA_OFF=true;/* пока новых функций нет, бета выключена: корень сайта = стабильная версия. Для запуска беты поставь false */
+var BETA_OFF=false;/* пока новых функций нет, бета выключена: корень сайта = стабильная версия. Для запуска беты поставь false */
 function btOn(){try{return localStorage.getItem('pr_beta')==='1'}catch(e){return false}}
 function btBase(){return location.pathname.replace(/stable\/(index\.html)?$/,'')}
 function btSet(on,go){if(BETA_OFF)return;try{localStorage.setItem('pr_beta',on?'1':'0')}catch(e){}PR.beta=!!on;PR.betaAsk=1;sp();
