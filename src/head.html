@@ -781,3 +781,13 @@ body.fcm #app .fcsel{background-color:rgba(127,127,127,.16)!important;box-shadow
 #fcq{position:fixed;inset:0;z-index:9000;background-color:var(--bg,#fff);background-image:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}#fcq .fcq1{animation:fcp 1.6s ease-in-out infinite;border-radius:50%;padding:22px;color:var(--ac)}#fcq .fct{font-size:22px;font-weight:600;max-width:80%}#fcq .fcfr{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 </style>
 <style>#fci{display:flex!important}</style>
+<style>
+@media (orientation:landscape) and (max-height:620px){
+#fcv{display:none;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 5vw}
+#fcv[style*="flex"]{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:5vw;align-items:center;justify-items:center;padding:12px 4vw}
+#fcv .fcr{grid-column:1;grid-row:1/6;width:min(88vh,52vw);height:min(88vh,52vw)}
+#fcv .fct{grid-column:2;grid-row:2}#fcv .fcfr{grid-column:2;grid-row:3}#fcv .fcbt{grid-column:2;grid-row:4}#fcv #fctd{grid-column:2;grid-row:5;align-self:start}
+#fcv #fctm{font-size:min(15vh,11vw)}
+#fcv .fcx{left:max(14px,env(safe-area-inset-left))}
+}
+</style>

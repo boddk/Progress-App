@@ -11,19 +11,31 @@ function fcSave(){try{if(FC)localStorage.setItem('fc_s',JSON.stringify(FC));else
 function fcAdd(m){if(m<=0)return;PR.fcs=PR.fcs||{};var k=dayKey();PR.fcs[k]=(PR.fcs[k]||0)+m;var ks=Object.keys(PR.fcs).sort();while(ks.length>60)delete PR.fcs[ks.shift()];sp()}
 function fcLeft(){return FC.ps!=null?FC.ps:Math.max(0,FC.end-Date.now())}
 function fcSync(gone){try{if(!sb||!ME)return;if(gone||!FC){sb.from('focus').delete().eq('user_id',ME).then(function(){},function(){});return}
- sb.from('focus').upsert({user_id:ME,w:FC.w,b:FC.b,phase:FC.ps!=null?'p':FC.ph,ends_at:new Date(FC.end).toISOString(),left_s:FC.ps!=null?Math.round(FC.ps/1000):null,round:FC.rd,host:null,inv:[],t:FC.t||'',updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
+ var ts=Date.now(),f=FC;f.u=ts;fcSave();sb.from('focus').upsert({user_id:ME,w:f.w,b:f.b,phase:f.ps!=null?'p':f.ph,pp:f.ph,ends_at:new Date(f.end).toISOString(),left_s:f.ps!=null?Math.round(f.ps/1000):null,round:f.rd,host:null,inv:[],t:f.t||'',updated_at:new Date(ts).toISOString()}).then(function(r){if(r&&!r.error&&FC===f){f.ok=1;fcSave()}},function(){})}catch(e){}}
+/* тот же фокус на другом устройстве */
+function fcMe(){try{if(!sb||!ME||FL)return;sb.from('focus').select('*').eq('user_id',ME).maybeSingle().then(function(r){if(r.error||FL)return;var x=r.data;
+ if(!x){if(FC&&FC.ok&&FC.u&&Date.now()-FC.u>15000){FC=null;fcSave();var v=$('fcv');if(v)v.remove();var p=$('fcp');if(p)p.remove();clearInterval(FCI);FCI=null;render()}return}
+ if(x.phase==='q')return;var ru=Date.parse(x.updated_at)||0;if(FC&&ru<=(FC.u||0)+500)return;if(!FC&&Date.now()-ru>3*36e5)return;if(!FC&&x.phase!=='p'&&Date.parse(x.ends_at)<Date.now()-20*60000)return;
+ var was=!!FC;FC={t:x.t||'',w:x.w,b:x.b,ph:x.phase==='p'?(x.pp||'w'):x.phase,rd:x.round||1,end:Date.parse(x.ends_at),ps:x.phase==='p'?(x.left_s||0)*1000:null,u:ru,ok:1,o:was?FC&&FC.o:1};fcSave();fcLoop();if(FC.o)fcOpen();else fcDraw(true);if(!was)render()},function(){})}catch(e){}}
 function fcSched(){try{if(!sb||!ME)return;sb.from('pushq').delete().eq('to_user',ME).like('k','fc|%').eq('sent',false).then(function(){if(!FC||FC.ps!=null)return;sb.from('pushq').insert({to_user:ME,from_user:ME,kind:'dl',k:'fc|'+ME+'|'+FC.end,title:T('fc_t'),body:T(FC.ph==='w'?'fc_wend':'fc_bend'),fire_at:new Date(FC.end).toISOString()}).then(function(){},function(){})})}catch(e){}}
-function fcStart(o){var d=PR.fcd||{w:25,b:5};FC={t:o.t||'',w:o.w||d.w,b:o.b||d.b,ph:'w',rd:1,end:0,ps:null};FC.end=o.end||Date.now()+FC.w*60000;fcSave();fcSync();fcSched();
+function fcStart(o){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}var d=PR.fcd||{w:25,b:5};FC={t:o.t||'',w:o.w||d.w,b:o.b||d.b,ph:'w',rd:1,end:0,ps:null};FC.end=o.end||Date.now()+FC.w*60000;fcSave();fcSync();fcSched();
  if(o.inv&&o.inv.length&&sb&&ME){o.inv.forEach(function(id){sb.from('pushq').insert({to_user:id,from_user:ME,kind:'nudge',k:'fc|'+ME+'|'+Date.now()+'|'+id,title:myName(),body:T('fc_call')+' · '+FC.w+'/'+FC.b,fire_at:new Date().toISOString()}).then(function(){},function(){})})}
  fcOpen();fcLoop()}
 function fcStop(){if(!FC)return;var el=0;if(FC.ph==='w'){el=Math.max(0,Math.min(FC.w*60000,FC.w*60000-fcLeft()))/60000}fcAdd(el);var n=Math.round(el);FC=null;fcSave();fcSync(true);try{sb&&ME&&sb.from('pushq').delete().eq('to_user',ME).like('k','fc|%').eq('sent',false).then(function(){},function(){})}catch(e){}
  var v=$('fcv');if(v)v.remove();var p=$('fcp');if(p)p.remove();clearInterval(FCI);FCI=null;toast(n>0?'+ '+fcMin(n):T('fc_t'));render()}
 function fcPause(){if(!FC)return;if(FC.ps!=null){FC.end=Date.now()+FC.ps;FC.ps=null}else FC.ps=Math.max(0,FC.end-Date.now());fcSave();fcSync();fcSched();fcDraw()}
-function fcNote(m){toast(m);try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(T('fc_t'),{body:m,icon:'icon-180.png'})}catch(e){}}
+function fcNote(m){toast(m);fcBeep();try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(T('fc_t'),{body:m,icon:'icon-180.png'})}catch(e){}}
 function fcTick(){if(!FC)return;var ch=false;if(FC.ps==null){var n=Date.now();while(n>=FC.end){if(FC.ph==='w'){fcAdd(FC.w);FC.ph='b';FC.end+=FC.b*60000*(FC.rd%4===0?2:1);fcNote(T('fc_wend'))}else{FC.ph='w';FC.rd++;FC.end+=FC.w*60000;fcNote(T('fc_bend'))}ch=true}}
  if(ch){fcSave();fcSync();fcSched()}fcDraw()}
 function fcLoop(){if(FCI)return;FCI=setInterval(fcTick,1000)}
 
+
+var FCAX=null,FCWL=null;
+function fcAudio(){try{if(!FCAX){var C=window.AudioContext||window.webkitAudioContext;if(C)FCAX=new C()}if(FCAX&&FCAX.state==='suspended')FCAX.resume()}catch(e){}}
+['pointerdown','keydown'].forEach(function(n){document.addEventListener(n,fcAudio,{passive:true})});
+function fcBeep(){try{fcAudio();if(!FCAX)return;var t=FCAX.currentTime;[[660,0],[880,.22],[1320,.44]].forEach(function(q){var o=FCAX.createOscillator(),g=FCAX.createGain();o.type='sine';o.frequency.value=q[0];g.gain.setValueAtTime(0,t+q[1]);g.gain.linearRampToValueAtTime(.25,t+q[1]+.03);g.gain.exponentialRampToValueAtTime(.001,t+q[1]+.5);o.connect(g);g.connect(FCAX.destination);o.start(t+q[1]);o.stop(t+q[1]+.55)})}catch(e){}}
+function fcWake(){try{var v=$('fcv'),open=FC&&v&&v.style.display!=='none';if(open&&!FCWL&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request('screen').then(function(l){FCWL=l;l.addEventListener('release',function(){FCWL=null})},function(){})}else if(!open&&FCWL){FCWL.release();FCWL=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fcWake();fcMe();fcPoll()}});
 /* режим ожидания (лобби) */
 var FL=null,FLI=null,FLS={};
 function fcInvN(){try{var first=null;Object.keys(FCF).forEach(function(k){var q=FCF[k];if(q.phase==='q'&&(q.inv||[]).indexOf(ME)>-1&&!FC&&!FL&&Date.now()-new Date(q.updated_at)<30*60000){if(!first)first=k;var key=k+'|'+q.updated_at;if(FLS[key])return;FLS[key]=1;var u=FU.find(function(x){return x.id===k});fcNote((u?u.name:'')+' '+T('fc_call'))}});var p=$('fci');if(!first){if(p)p.remove();return}var u2=FU.find(function(x){return x.id===first});if(!p){p=document.createElement('button');p.id='fci';p.setAttribute('data-act','fcacc');document.body.appendChild(p)}p.setAttribute('data-id',first);p.innerHTML=I('timer',16)+'<b>'+esc((u2?u2.name:'')+' · '+T('fc_acc'))+'</b>'+I('check',16)}catch(e){}}
@@ -43,8 +55,8 @@ function fcQTick(){if(!FL||!sb||!ME)return;if(FL.role==='h'){sb.from('focus').se
 function fcQGo(){if(!FL||FL.role!=='h')return;var o={t:FL.t,w:FL.w,b:FL.b};FL=null;fcQClose();fcStart(o)}
 /* оверлей */
 function fcFr(){var l=FU.filter(function(u){return u.st==='friend'&&fcAct(u.id)});return l}
-function fcOpen(){var v=$('fcv');if(!v){v=document.createElement('div');v.id='fcv';v.innerHTML='<div class="fcx">'+ib('fcmin','cd','',T('fc_min'))+'</div><div class="fct" id="fct"></div><div class="fcr"><svg viewBox="0 0 220 220"><circle class="fcbg" cx="110" cy="110" r="96"/><circle class="fcfg" id="fcfg" cx="110" cy="110" r="96" transform="rotate(-90 110 110)"/></svg><div class="fcc"><div id="fctm"></div><div id="fcsb" class="muted small"></div></div></div><div id="fcfr" class="fcfr"></div><div class="fcbt" id="fcbt"></div><div id="fctd" class="muted small"></div>';document.body.appendChild(v)}v.style.display='flex';var p=$('fcp');if(p)p.style.display='none';fcDraw(true)}
-function fcMinim(){var v=$('fcv');if(v)v.style.display='none';fcDraw()}
+function fcOpen(){var v=$('fcv');if(!v){v=document.createElement('div');v.id='fcv';v.innerHTML='<div class="fcx">'+ib('fcmin','cd','',T('fc_min'))+'</div><div class="fct" id="fct"></div><div class="fcr"><svg viewBox="0 0 220 220"><circle class="fcbg" cx="110" cy="110" r="96"/><circle class="fcfg" id="fcfg" cx="110" cy="110" r="96" transform="rotate(-90 110 110)"/></svg><div class="fcc"><div id="fctm"></div><div id="fcsb" class="muted small"></div></div></div><div id="fcfr" class="fcfr"></div><div class="fcbt" id="fcbt"></div><div id="fctd" class="muted small"></div>';document.body.appendChild(v)}v.style.display='flex';var p=$('fcp');if(p)p.style.display='none';if(FC){FC.o=1;fcSave()}fcWake();fcDraw(true)}
+function fcMinim(){var v=$('fcv');if(v)v.style.display='none';if(FC){FC.o=0;fcSave()}fcWake();fcDraw()}
 function fcDraw(force){if(!FC)return;var v=$('fcv'),open=v&&v.style.display!=='none',L=fcLeft(),dur=fcDur(FC.ph,FC.rd),fr=Math.min(1,Math.max(0,1-L/dur));
  if(!open){var p=$('fcp');if(!p){p=document.createElement('button');p.id='fcp';p.setAttribute('data-act','fcopen');document.body.appendChild(p)}p.style.display='flex';p.innerHTML=I('timer',16)+'<b>'+fcClk(L)+'</b>';return}
  var g=$('fcfg');g.style.strokeDasharray='603.2';g.style.strokeDashoffset=String(603.2*(1-fr));
@@ -56,7 +68,7 @@ function fcDraw(force){if(!FC)return;var v=$('fcv'),open=v&&v.style.display!=='n
 /* друзья */
 function fcAct(id){var r=FCF[id];if(!r||r.phase==='q')return null;var left=r.phase==='p'?(r.left_s||0)*1000:new Date(r.ends_at)-Date.now();if(r.phase==='p'){if(Date.now()-new Date(r.updated_at)>3*36e5)return null}else if(left<-20*60000)return null;return{ph:r.phase,left:Math.max(0,left),w:r.w,b:r.b}}
 function fcBadge(id){var q=FCF[id];if(q&&q.phase==='q'&&(q.inv||[]).indexOf(ME)>-1&&!FC&&!FL&&Date.now()-new Date(q.updated_at)<30*60000)return'<span class="fcb">'+I('timer',13)+' '+esc(T('fc_call'))+'</span>'+ib('fcacc','check','data-id="'+id+'"',T('fc_acc'),'on');var a=fcAct(id);if(!a)return'';var t=a.ph==='p'?T('fc_ps'):(a.ph==='b'?T('fc_br'):T('fc_in'))+' · '+Math.max(1,Math.ceil(a.left/60000))+' '+T('fc_mn');return'<span class="fcb">'+I('timer',13)+' '+esc(t)+'</span>'+(FC?'':ib('fcjoin','play','data-id="'+id+'"',T('fc_join'),'on'))}
-function fcPoll(){try{if(!sb||!ME||document.hidden)return;var ids=FU.filter(function(u){return u.st==='friend'}).map(function(u){return u.id});if(!ids.length)return;sb.from('focus').select('*').in('user_id',ids).then(function(r){if(r.error||!r.data)return;var n={};r.data.forEach(function(x){n[x.user_id]=x});var a=JSON.stringify(Object.keys(n).map(function(k){return[k,n[k].phase,n[k].ends_at,n[k].left_s]})),b=JSON.stringify(Object.keys(FCF).map(function(k){return[k,FCF[k].phase,FCF[k].ends_at,FCF[k].left_s]}));FCF=n;fcInvN();if(a!==b&&(sec==='friends'||UI.fp)&&!UI.chl&&!document.querySelector('#modal .dlg,#fcv[style*=flex]'))render()},function(){})}catch(e){}}
+function fcPoll(){try{if(!sb||!ME||document.hidden)return;fcMe();var ids=FU.filter(function(u){return u.st==='friend'}).map(function(u){return u.id});if(!ids.length)return;sb.from('focus').select('*').in('user_id',ids).then(function(r){if(r.error||!r.data)return;var n={};r.data.forEach(function(x){n[x.user_id]=x});var a=JSON.stringify(Object.keys(n).map(function(k){return[k,n[k].phase,n[k].ends_at,n[k].left_s]})),b=JSON.stringify(Object.keys(FCF).map(function(k){return[k,FCF[k].phase,FCF[k].ends_at,FCF[k].left_s]}));FCF=n;fcInvN();if(a!==b&&(sec==='friends'||UI.fp)&&!UI.chl&&!document.querySelector('#modal .dlg,#fcv[style*=flex]'))render()},function(){})}catch(e){}}
 /* выбор задачи и шторка */
 var FCSEL='.sk,.ti:not(.ftdi),.tk,.st>.sr';
 function fcKey(r){var p=r.classList.contains('sr')?r.parentNode:r;return p.getAttribute('data-di')||p.getAttribute('data-id')||fcNm(r)}
@@ -95,5 +107,5 @@ var _fcR=render;render=function(){if(UI.fcm&&sec!=='today'&&sec!=='proj')fcMode(
 var _fcP=projectView;projectView=function(p,ro){var h=_fcP.apply(this,arguments);if(ro)return h;var i=h.indexOf('data-act="zen"');if(i<0)return h;var j=h.lastIndexOf('<button',i);return h.slice(0,j)+ib('fcm','timer','',T('fc_t'),UI.fcm?'on':'')+h.slice(j)};
 /* кнопка «Фокус» в шапке «Сегодня» */
 var _fcT=todayHtml;todayHtml=function(){var h=_fcT.apply(this,arguments),i=h.indexOf('data-act="zen"');if(i<0)return h;var j=h.lastIndexOf('<button',i);return h.slice(0,j)+ib('fcm','timer','',T('fc_t'),(UI.fcm||FC)?'on':'')+h.slice(j)};
-fcLoad();if(FC){fcLoop();setTimeout(function(){fcTick();fcDraw()},400)}
-setInterval(fcPoll,15000);setTimeout(fcPoll,5000);
+fcLoad();if(FC){fcLoop();setTimeout(function(){fcTick();if(FC&&FC.o)fcOpen();else fcDraw()},400)}
+setInterval(fcPoll,7000);setTimeout(fcPoll,3000);
