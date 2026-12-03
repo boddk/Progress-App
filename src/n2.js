@@ -11,3 +11,12 @@ function fpHl(txt){if(!txt)return;var best=null;document.querySelectorAll('#app 
 var _fgs=nfGuess;nfGuess=function(t,k,ti,b){var g=_fgs.apply(this,arguments);if(t==='friend'&&g){g.x=b||'';g.q=String(k||'').split('|')[2]||''}return g};
 var _fnn=nfNav;nfNav=function(g){var r=_fnn.apply(this,arguments);if(g&&g.x&&(g.a==='ftd'||g.a==='fpj')){try{if(g.a==='ftd'){UI.dnc=false;PR.fcol=PR.fcol||{};PR.fcol[g.f]=false;render()}else{var f=FDm[g.f],p=f&&f.projects.find(function(y){return y.id===g.p});if(p){UI.fo=UI.fo||{};p.stages.forEach(function(s){if(s.id===g.q||s.tasks.some(function(t){return t.id===g.q}))UI.fo[p.id+'|'+s.id]=true});render()}}setTimeout(function(){fpHl(g.x)},350)}catch(e){}}return r};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{fitTA()}catch(e){}});
+/* ---- голос: подсветка и переход к созданному ---- */
+function vcIds(){var m={};try{(S.today||[]).forEach(function(x){m[x.id]=x.name});idList().forEach(function(x){m[x.id]=x.t});S.projects.forEach(function(p){p.stages.forEach(function(s){m[s.id]=s.name;s.tasks.forEach(function(t){m[t.id]=t.name})})})}catch(e){}return m}
+function vcFind(id,nm){var e=document.querySelector('#app [data-di="'+id+'"],#app [data-s="'+id+'"],#app [data-t="'+id+'"],#app [data-id="'+id+'"]');if(e)return e;if(!nm)return null;var best=null;document.querySelectorAll('#app *').forEach(function(x){if(!best&&x.children.length<3&&x.textContent.trim()===nm)best=x});return best}
+function vcHl(list,n){var els=[];list.forEach(function(q){var e=vcFind(q[0],q[1]);if(e){e=e.closest('.ti,.tk,.st,.card,.setrow,.sk,.idc')||e;if(els.indexOf(e)<0)els.push(e)}});
+ if(!els.length){if(n<4)setTimeout(function(){vcHl(list,n+1)},350);return}
+ try{els[0].scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+ els.forEach(function(t){t.classList.remove('hlf');void t.offsetWidth;t.classList.add('hlf');setTimeout(function(){t.classList.remove('hlf')},3200)})}
+var _vcS=vcSend;vcSend=async function(blob,mt,ctx,dur){var b=vcIds(),r;try{r=await _vcS.apply(this,arguments)}finally{}
+ try{var a=vcIds(),nw=[];for(var k in a){if(!(k in b))nw.push([k,a[k]])}if(nw.length&&ctx&&ctx.mode!=='note')setTimeout(function(){vcHl(nw,0)},250)}catch(e){}return r};
