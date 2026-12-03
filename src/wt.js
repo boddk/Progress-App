@@ -29,6 +29,7 @@ async function wtAi(ids,quiet){
 var _xwt=xAct;xAct=function(a,D2,b){
  if(a==='tdw'){var it=S.today.find(function(x){return x.id===D2.id}),v=+D2.v;if(it&&v>=1&&v<=3)mut(function(){it.w=v},'h_edit',[T('wt_t')]);return 1}
  if(a==='tdwai'){wtAi();return 1}
+ if(a==='tdall'){UI.tdall=!UI.tdall;render();return 1}
  if(a==='sw'||a==='tw'){var f=find(b),o=a==='tw'?f.t:f.s,v=+(b.dataset?b.dataset.v:D2.v);if(o&&v>=1&&v<=3)mut(function(){o.w=v},'h_edit',[T('wt_t')]);return 1}
  if(a==='pwai'){wtProj(find(b).p);return 1}
  return _xwt.apply(this,arguments)};

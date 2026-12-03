@@ -139,7 +139,7 @@ function titem(it,dk,earl){
  if(e&&PR.tod!==false)H+='<div class="acts" style="margin:2px 0 4px 34px">'+GR.map(function(g){return ib('tdgrp',g[1],A+' data-v="'+g[0]+'"',T(g[2]),(it.grp||'')===g[0]?'on':'')}).join('')+'</div>';
  if(e)H+='<div class="acts" style="margin:2px 0 4px 34px">'+[1,2,3].map(function(n){return ib('tdw','wt'+n,A+' data-v="'+n+'"',T('wt_'+n),(it.w||2)===n?'on':'')}).join('')+'</div>';
  if(mode==='slider')H+=rngT(it.id,pr);else if(mode==='agg')H+=bar('ti'+it.id,pr);
- if(!o){(it.tasks||[]).forEach(function(t,i){var B=A+' data-i="'+i+'"',sl=t.m==='slider';
+ if(!o&&(e||!UI.tdall)){(it.tasks||[]).forEach(function(t,i){var B=A+' data-i="'+i+'"',sl=t.m==='slider';
    H+='<div class="sk"'+(e?' data-dg="k|'+it.id+'" data-di="'+i+'"':'')+'><div class="skr">'+(e?'<button class="grip">'+I('grip',16)+'</button>':'')+(sl?'':'<input type="checkbox" data-act="tsk" '+B+(t.d?' checked':'')+'>')+(e?'<input class="fi tn" data-act="tskname" '+B+' value="'+esc(t.name)+'">':'<span class="tn'+(tdone(t)?' dn':'')+'">'+esc(t.name)+'</span>')+(sl?'<span class="pct" data-pc="'+it.id+'_'+i+'">'+(t.v||0)+'%</span>':'')+(e?ib('tskm',sl?'sl':'ck',B,T('type'))+ib('tskdel','x',B,T('delete')):'')+'</div>'+(sl?rngT(it.id,t.v||0,'tsv',B):'')+'</div>'});
   if(e){H+='<div class="acts" style="margin:4px 0 0">'+ib('tsub',UI.tsub===it.id?'x':'plus',A,T('sub_ph'))+'</div>';
    if(UI.tsub===it.id)H+='<div class="arow"><input class="ain" data-act="tdsadd" '+A+' placeholder="'+T('sub_ph')+'" value="'+esc(UI.dr.tdsadd||'')+'" autocomplete="off">'+ib('tsm',UI.tsm==='slider'?'sl':'ck','',T('type'))+ib('ok','check','',T('add'),'on')+'</div>'}}
@@ -165,7 +165,7 @@ function todayHtml(){
  h+=planGrp();
  h+='<p class="muted small" style="margin:16px 4px">'+T('day_rule')+'</p>';
  if(cmoOn())h+=composer();
- h+='<div class="fabs"><span class="pill">'+ib('tedit','pen','',T('edit'),UI.tedit?'on':'')+'</span><button class="fab'+(cmoOn()?' x':'')+'" data-act="cmto" title="'+T('add')+'">'+I('plus',26)+'</button></div>';
+ h+='<div class="fabs"><span class="pill">'+ib('tedit','pen','',T('edit'),UI.tedit?'on':'')+(all.some(function(x){return!srcOf(x)&&x.tasks&&x.tasks.length})?'<span class="sep"></span>'+ib('tdall',UI.tdall?'cd':'cu','',T(UI.tdall?'exp_all':'col_all')):'')+'</span><button class="fab'+(cmoOn()?' x':'')+'" data-act="cmto" title="'+T('add')+'">'+I('plus',26)+'</button></div>';
  return h}
 function inToday(p,s,k){var dk=dayKey();return S.today.some(function(x){return x.day===dk&&x.src&&x.src.p===p&&x.src.s===s&&(x.src.k||'')===(k||'')})}
 function pickHtml(){var h='<h2>'+T('from_p')+'</h2>',n=0;
