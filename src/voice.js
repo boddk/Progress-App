@@ -101,9 +101,12 @@ function vcUndoE(e){
  else if(e.u==='bk'){var it=null;[S.today,S.later].forEach(function(a){var i=a.findIndex(function(x){return x.id===e.id});if(i>-1){it=a[i];a.splice(i,1)}});if(it){if(e.day==null)delete it.day;else it.day=e.day;var ar=e.w==='l'?S.later:S.today;ar.splice(Math.min(e.i,ar.length),0,it)}}
  else if(e.u==='res'){var a=vcArr(e.at);if(a&&!a.some(function(x){return x.id===e.o.id}))a.splice(Math.min(e.i,a.length),0,e.o)}}
 async function vcTranslate(text){
- var pr=/проект|етап|этап|project|stage/i.test(text),it=[],dk=dayKey(),add=function(o){if(o&&o.name)it.push({id:o.id,name:o.name})};
- if(pr)(S.projects||[]).filter(function(p){return!p.arch}).forEach(function(p){add(p);(p.stages||[]).forEach(function(st){add(st);(st.tasks||[]).forEach(add)})});
- else{(S.today||[]).filter(function(t){return t.day>=dk||!t.done}).forEach(function(t){add(t);(t.tasks||[]).forEach(add)});(S.later||[]).forEach(function(t){add(t);(t.tasks||[]).forEach(add)})}
+ var pr=/проект|етап|этап|project|stage/i.test(text)||(typeof sec!=='undefined'&&sec==='proj'),it=[],dk=dayKey(),
+ fd=/выполнен|виконан|сделанн|зроблен|завершен|done|completed/i.test(text),fa=!fd&&/запланиров|заплановани|невыполнен|невиконан|незавершен|активн|планируем|planned|upcoming|not done|active|остав/i.test(text),
+ fl=/отложен|відкладен|later/i.test(text),fe=/раньше|раніше|earlier/i.test(text),
+ ok=function(dn){return fd?!!dn:fa?!dn:true},add=function(o,dn){if(o&&o.name&&ok(dn))it.push({id:o.id,name:o.name})},tk=function(t){add(t,t.done||t.d);(t.tasks||[]).forEach(function(u){add(u,u.d)})};
+ if(pr)(S.projects||[]).filter(function(p){return!p.arch}).forEach(function(p){add(p,false);(p.stages||[]).forEach(function(st){add(st,st.d);(st.tasks||[]).forEach(function(u){add(u,u.d)})})});
+ else{if(!fl)(S.today||[]).filter(function(t){return fe?(t.day&&t.day<dk&&!t.done):(t.day>=dk||!t.done||fd)}).forEach(tk);if(!fe&&(fl||!fd))(S.later||[]).forEach(tk)}
  if(!it.length){toast(T('vc_ednone'));return}
  var o;try{o=await sb.functions.invoke('translate-ai',{body:{text:text,items:it.slice(0,120)}})}catch(e){toast(T('vc_err'));return}
  var r=o.data&&o.data.items;if(o.error||!r){toast(T('vc_busy'));return}
