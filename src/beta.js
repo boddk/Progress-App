@@ -18,7 +18,7 @@ var _xb44=xAct;xAct=function(a,D2,b){
  if(a==='btn'){closeM();btSet(false);return 1}
  return _xb44.apply(this,arguments)};
 /* первый запуск: предложить включить; синхронизация с аккаунтом */
-setInterval(function(){try{if(typeof PR.beta==='boolean'&&PR.beta!==btOn()&&!sessionStorage.getItem('pr_bsw')){sessionStorage.setItem('pr_bsw','1');btSet(PR.beta,false)}}catch(e){}},4000);
+setInterval(function(){try{if(!BETA_OFF&&location.protocol!=='file:'&&!/\/stable\/(index\.html)?$/.test(location.pathname)&&PR.beta!==true&&!btOn()&&!sessionStorage.getItem('pr_bst')){sessionStorage.setItem('pr_bst','1');location.replace(btBase()+'stable/'+location.search+location.hash);return}if(typeof PR.beta==='boolean'&&PR.beta!==btOn()&&!sessionStorage.getItem('pr_bsw')){sessionStorage.setItem('pr_bsw','1');btSet(PR.beta,false)}}catch(e){}},4000);
 
 /* бета: значок β и уведомление, когда вышла стабильная версия */
 function isBeta(){return !BETA_OFF&&(location.protocol==='file:'||!/\/stable\/(index\.html)?$/.test(location.pathname))}
