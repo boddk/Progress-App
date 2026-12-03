@@ -1,8 +1,8 @@
 /* веса задач: размер 1/2/3, взвешенный процент, оценка нейросетью */
 (function(){var A={ru:{wt_1:'Маленькая задача',wt_2:'Обычная задача',wt_3:'Большая задача',wt_ai:'Нейросеть оценит размер задач',wt_big:'Больших: {0}',wt_t:'Размеры задач',wt_wait:'Оцениваю…',wt_err:'Не получилось оценить',wt_none:'Пока нет задач',wt_ok:'Размеры расставлены'},en:{wt_1:'Small task',wt_2:'Regular task',wt_3:'Big task',wt_ai:'AI estimates task sizes',wt_big:'Big: {0}',wt_t:'Task sizes',wt_wait:'Estimating…',wt_err:'Could not estimate',wt_none:'No tasks yet',wt_ok:'Sizes set'},uk:{wt_1:'Мале завдання',wt_2:'Звичайне завдання',wt_3:'Велике завдання',wt_ai:'Нейромережа оцінить розмір завдань',wt_big:'Великих: {0}',wt_t:'Розміри завдань',wt_wait:'Оцінюю…',wt_err:'Не вдалося оцінити',wt_none:'Поки немає завдань',wt_ok:'Розміри розставлено'}};for(var l in A)Object.assign(D[l],A[l])})();
-P.wt1='<circle cx="12" cy="12" r="3.2" fill="currentColor"/>';P.wt2='<circle cx="12" cy="12" r="6.5"/>';P.wt3='<circle cx="12" cy="12" r="9.5"/>';
+P.wt1='<rect x="4" y="14" width="4" height="6" rx="1.3" fill="currentColor" stroke="none"/><rect x="10" y="9" width="4" height="11" rx="1.3" fill="currentColor" fill-opacity=".25" stroke="none"/><rect x="16" y="3" width="4" height="17" rx="1.3" fill="currentColor" fill-opacity=".25" stroke="none"/>';P.wt2='<rect x="4" y="14" width="4" height="6" rx="1.3" fill="currentColor" stroke="none"/><rect x="10" y="9" width="4" height="11" rx="1.3" fill="currentColor" stroke="none"/><rect x="16" y="3" width="4" height="17" rx="1.3" fill="currentColor" fill-opacity=".25" stroke="none"/>';P.wt3='<rect x="4" y="14" width="4" height="6" rx="1.3" fill="currentColor" stroke="none"/><rect x="10" y="9" width="4" height="11" rx="1.3" fill="currentColor" stroke="none"/><rect x="16" y="3" width="4" height="17" rx="1.3" fill="currentColor" stroke="none"/>';
 P.spk='<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
-function wtMark(o){var n=o.w||2;return'<span class="wtm" title="'+esc(T('wt_'+n))+'">'+I('wt'+n,12)+'</span>'}
+function wtMark(o){var n=o.w||2;return'<span class="wtm" title="'+esc(T('wt_'+n))+'">'+I('wt'+n,18)+'</span>'}
 function wtRow(o,a,st){return'<div class="ea">'+[1,2,3].map(function(n){return ib(st?'sw':'tw','wt'+n,a+' data-v="'+n+'"',T('wt_'+n),(o.w||2)===n?'on':'')}).join('')+'</div>'}
 async function wtProj(p){
  if(!p||!p.stages.length){toast(T('wt_none'));return}
@@ -34,4 +34,4 @@ var _xwt=xAct;xAct=function(a,D2,b){
  if(a==='pwai'){wtProj(find(b).p);return 1}
  return _xwt.apply(this,arguments)};
 
-function wmk(x,C,cx,cy,w){x.save();x.strokeStyle=C.mu;x.fillStyle=C.mu;x.lineWidth=3;x.beginPath();x.arc(cx,cy,w===1?4:w===3?12:8,0,7);if(w===1)x.fill();else x.stroke();x.restore()}
+function wmk(x,C,cx,cy,w){x.save();x.fillStyle=C.mu;[[0,8],[10,15],[20,22]].forEach(function(p,i){x.globalAlpha=i<w?1:.28;var h=p[1],X=cx-15+p[0];x.beginPath();if(x.roundRect)x.roundRect(X,cy+11-h,7,h,2);else x.rect(X,cy+11-h,7,h);x.fill()});x.restore()}
