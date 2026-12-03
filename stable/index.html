@@ -3085,7 +3085,7 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='1.8',BLD=25,REV=1,VDT='2026-12-03';
+var VER='1.8',BLD=25,REV=0,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
 {v:'1.8',b:25,d:'2026-12-03',big:1,s:'фокус, друзья, первый запуск',i:['Новое: «Фокус» — таймер, один или с другом, на всех устройствах','Новое: фокус на несколько задач сразу','Новое: «Идеи» теперь в «Проектах», «Друзья» снова внизу','Новое: колокольчик вернулся наверх','Новое: слайды при первом запуске, вишнёвая тема','Улучшено: ИИ в идеях чище и с абзацами']},
