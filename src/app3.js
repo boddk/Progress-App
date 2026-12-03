@@ -80,7 +80,7 @@ document.addEventListener('click',function(e){
  case'tdtab':UI.tdtab=D2.v;modal(tdShareHtml());if(UI.tdtab==='i')drawTd();break;
  case'tdshtog':mut(function(){S.tsh=S.tsh||[];var i=S.tsh.indexOf(D2.id);if(i>-1)S.tsh.splice(i,1);else S.tsh.push(D2.id)},'h_shr',[T('today')]);modal(tdShareHtml());break;
  case'tddl':if(UI.tdurl)dl('today.png',UI.tdurl,'url');break;
- case'tdsend':tdCanvas().toBlob(function(bl){var file=new File([bl],'today.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:T('today')}).catch(function(){});else dl('today.png',UI.tdurl,'url')});break;
+ case'tdsend':tdCanvas().toBlob(function(bl){var file=new File([bl],'today.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(function(){});else dl('today.png',UI.tdurl,'url')});break;
  case'tdview':PR.tdv=PR.tdv==='pie'?'bar':'pie';sp();render();break;
  case'tdseg':PR.tdseg=!PR.tdseg;sp();render();break;
  case'tdcol':PR.tdcol=!PR.tdcol;sp();render();break;
@@ -141,7 +141,7 @@ document.addEventListener('click',function(e){
  case'tdbg':case'tdgl':UI[a]=!UI[a];modal(tdShareHtml());drawTd();break;
  case'shst':SHR.st=!SHR.st;modal(shareHtml(S.projects.find(function(x){return x.id===SHR.pid})));drawShare();break;
  case'shdl':if(SHR.url)dl((S.projects.find(function(x){return x.id===SHR.pid}).name||'progress')+'.png',SHR.url,'url');break;
- case'shsend':var pp=S.projects.find(function(x){return x.id===SHR.pid});shareCanvas(pp,SHR).toBlob(function(bl){var file=new File([bl],'progress.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:pp.name}).catch(function(){});else dl('progress.png',SHR.url,'url')});break;
+ case'shsend':var pp=S.projects.find(function(x){return x.id===SHR.pid});shareCanvas(pp,SHR).toBlob(function(bl){var file=new File([bl],'progress.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(function(){});else dl('progress.png',SHR.url,'url')});break;
  case'scrim':if(tg.classList.contains('scrim')&&!UI.intro){closeM()}break;
  case'no':if(UI.intro){UI.intro=false;PR.seen.intro=1;sp()}closeM();break;
  case'yes':var fn=MF;closeM();if(fn)fn();break;

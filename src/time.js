@@ -95,7 +95,7 @@ document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length
 /* send/copy image */
 function isMob(){return/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&!matchMedia('(pointer:fine)').matches)}
 function sendImg(bl,name,title,url,done){var file=new File([bl],name,{type:'image/png'});
- if(isMob()&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:title}).then(function(){done&&done()}).catch(function(){});return}
+ if(isMob()&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(function(){done&&done()}).catch(function(){});return}
  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':bl})]).then(function(){toast(T('img_cp'));done&&done()}).catch(function(){dl(name,url,'url')});return}
  dl(name,url,'url')}
 (function(){var A={ru:{img_cp:'Картинка скопирована',nt_ask:'Включить уведомления: выполнение друзей, дедлайны, время задач',nt_on:'Включить'},en:{img_cp:'Image copied',nt_ask:'Turn on notifications: friends’ progress, deadlines, task times',nt_on:'Turn on'},uk:{img_cp:'Картинку скопійовано',nt_ask:'Увімкнути сповіщення: виконання друзів, дедлайни, час завдань',nt_on:'Увімкнути'}};for(var l in A)Object.assign(D[l],A[l])})();

@@ -33,3 +33,5 @@ var _xwt=xAct;xAct=function(a,D2,b){
  if(a==='sw'||a==='tw'){var f=find(b),o=a==='tw'?f.t:f.s,v=+(b.dataset?b.dataset.v:D2.v);if(o&&v>=1&&v<=3)mut(function(){o.w=v},'h_edit',[T('wt_t')]);return 1}
  if(a==='pwai'){wtProj(find(b).p);return 1}
  return _xwt.apply(this,arguments)};
+
+function wmk(x,C,cx,cy,w){x.save();x.strokeStyle=C.mu;x.fillStyle=C.mu;x.lineWidth=3;x.beginPath();x.arc(cx,cy,w===1?4:w===3?12:8,0,7);if(w===1)x.fill();else x.stroke();x.restore()}
