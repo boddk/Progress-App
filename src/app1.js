@@ -46,7 +46,7 @@ function norm(){if(!S||!Array.isArray(S.projects))S={projects:[]};if(!Array.isAr
 function tp(t){return t.m==='slider'?(t.v||0):(t.d?100:0)}
 function tdone(t){return t.m==='slider'?(t.v||0)>=100:!!t.d}
 function spct(s){var n=s.tasks.length;return n?Math.round(s.tasks.reduce(function(a,t){return a+tp(t)},0)/n):(s.m==='check'?(s.d?100:0):(s.v||0))}
-function ppct(p){return p.stages.length?Math.round(p.stages.reduce(function(a,s){return a+spct(s)},0)/p.stages.length):(p.v||0)}
+function ppct(p){if(p.pw!=null)return p.pw;return p.stages.length?Math.round(p.stages.reduce(function(a,s){return a+spct(s)},0)/p.stages.length):(p.v||0)}
 function plist(e){if(e.dataset.f){var f=FDm[e.dataset.f];return f?f.projects:[]}return S.projects}
 function find(e){var p=plist(e).find(function(x){return x.id===e.dataset.p}),s=p&&p.stages.find(function(x){return x.id===e.dataset.s}),t=s&&s.tasks.find(function(x){return x.id===e.dataset.k});return{p:p,s:s,t:t}}
 function ids(p,s,k){return 'data-p="'+p+'"'+(s?' data-s="'+s+'"':'')+(k?' data-k="'+k+'"':'')+(RF?' data-f="'+RF+'"':'')}
