@@ -216,7 +216,7 @@ function meHtml(){
  else if(UI.fsec==='a')h+=accessHtml();
  else if(UI.fsec==='r'){var inc=FU.filter(function(u){return u.st==='in'}),out=FU.filter(function(u){return u.st==='out'});
   h+='<div class="card"><div class="muted small">'+T('req_in')+'</div>'+(inc.length?inc.map(function(u){return urow(u,ib('facc','check','data-id="'+u.id+'"',T('accept'),'on')+ib('fno','x','data-id="'+u.id+'"',T('decline')))}).join(''):'<div class="muted" style="padding:8px 0">'+T('no_req')+'</div>')+'</div><div class="card"><div class="muted small">'+T('req_out')+'</div>'+(out.length?out.map(function(u){return urow(u,ib('fno','x','data-id="'+u.id+'"',T('cancel_req')))}).join(''):'<div class="muted" style="padding:8px 0">'+T('no_req')+'</div>')+'</div>'}
- else{var l=FU.filter(function(u){return!q||u.name.toLowerCase().indexOf(q)>-1||u.id.indexOf(q)>-1});
+ else{var l=FU.filter(function(u){return!q||u.name.toLowerCase().indexOf(q)>-1||(u.un||'').toLowerCase().indexOf(q.replace(/^@/,''))>-1||u.id.indexOf(q)>-1});
   h+='<div class="card"><div class="fi" style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'+I('search',18)+'<input id="fq" style="flex:1" placeholder="'+T('find_ph')+'" value="'+esc(UI.fq)+'" autocomplete="off"></div><div class="muted small" style="margin:6px 2px">'+T('users_n',FU.length)+'</div><div id="ulist">'+ulist(l)+'</div></div>'}
  return h}
 function ulist(l){return l.length?l.map(function(u){var b=u.st==='friend'?ib('fno','x','data-id="'+u.id+'"',T('remove_fr')):u.st==='in'?ib('facc','check','data-id="'+u.id+'"',T('accept'),'on'):u.st==='out'?ib('fno','x','data-id="'+u.id+'"',T('cancel_req')):ib('fask','userp','data-id="'+u.id+'"',T('send_req'));
