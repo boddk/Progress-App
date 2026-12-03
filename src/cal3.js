@@ -106,3 +106,18 @@ var _lf21=loadFriends;loadFriends=async function(){var r=await _lf21.apply(this,
  if(nw.length){PR.nuSeen=ids;PR.nf=PR.nf||[];nw.forEach(function(u){PR.nf.unshift({t:'newu',u:u.id,ti:u.name,b:'@'+(u.un||u.id),ts:new Date().toISOString()})});PR.nf=PR.nf.slice(0,60);sp();try{nfBadge()}catch(e){}if(!document.querySelector('#modal .dlg'))modal(nuHtml(nw))}
  }catch(e){}return r};
 var _xnu=xAct;xAct=function(a,D2,b){if(a==='nuo'){var u0=FU.find(function(x){return x.id===D2.id});if(u0){closeM();modal(nuHtml([u0]))}return 1}if(a==='nup'){closeM();var u=FU.find(function(x){return x.id===D2.id});if(u){UI.fq=u.un||'';UI.fsec='u'}setSec('me');return 1}return _xnu.apply(this,arguments)};
+/* ---- «Друзья»: компактные кнопки иконками, если не хватает места; попроситься в фокус; уведомление о старте фокуса друга ---- */
+(function(){var A={ru:{fc_ask:'Попроситься в фокус',fc_askm:'Можно к тебе в фокус? 🙌',fc_asks:'Запрос отправлен',fc_strt:'начал фокус-сессию'},en:{fc_ask:'Ask to join focus',fc_askm:'Can I join your focus? 🙌',fc_asks:'Request sent',fc_strt:'started a focus session'},uk:{fc_ask:'Попроситися у фокус',fc_askm:'Можна до тебе у фокус? 🙌',fc_asks:'Запит надіслано',fc_strt:'почав фокус-сесію'}};for(var l in A)Object.assign(D[l],A[l])})();
+var _db21=dmBtn;dmBtn=function(f){var h=_db21.apply(this,arguments);return h.replace(' '+T('dm_t'),' <span class="tx2">'+T('dm_t')+'</span>')};
+var _fb21=fcBadge;fcBadge=function(id){var h=_fb21.apply(this,arguments);if(!h)return h;
+ [T('fc_in'),T('fc_call')].forEach(function(w){h=h.replace('</svg> '+esc(w)+' · ','</svg> <span class="tx2">'+esc(w)+' · </span>')});
+ try{if(!FC&&fcAct(id)&&!(FCF[id]&&FCF[id]._d))h+=ib('fcask','users','data-id="'+id+'"',T('fc_ask'))}catch(e){}return h};
+var _ft21=ftdHead;ftdHead=function(){var h=_ft21.apply(this,arguments);return h.replace(/(<span class="muted small">)(<svg[^>]*>.*?<\/svg>) ([^<]*)(<\/span>)/,'$1$2 <span class="tx3">$3</span>$4')};
+function tdFit(){document.querySelectorAll('.tdsub').forEach(function(e){e.classList.remove('ic1','ic2');if(e.scrollWidth<=e.clientWidth+1)return;e.classList.add('ic1');if(e.scrollWidth<=e.clientWidth+1)return;e.classList.add('ic2')})}
+var _rf21=render;render=function(){var r=_rf21.apply(this,arguments);try{tdFit();setTimeout(tdFit,350)}catch(e){}return r};
+window.addEventListener('resize',function(){try{tdFit()}catch(e){}});
+var _xfa=xAct;xAct=function(a,D2,b){if(a==='fcask'){try{dmPost(D2.id,T('fc_askm'));toast(T('fc_asks'))}catch(e){}return 1}return _xfa.apply(this,arguments)};
+var _fn21=fcInvN;fcInvN=function(){var r=_fn21.apply(this,arguments);try{
+ var cur={};FU.forEach(function(u){if(u.st==='friend'&&fcAct(u.id))cur[u.id]=1});
+ if(window._fcSeen){Object.keys(cur).forEach(function(id){if(!window._fcSeen[id]){var u=FU.find(function(x){return x.id===id});if(u&&!(typeof mutedF==='function'&&mutedF(id)))nfAdd('friend',u.name,T('fc_strt'),'fcs|'+id+'|'+Date.now())}})}
+ window._fcSeen=cur}catch(e){}return r};

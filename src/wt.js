@@ -36,5 +36,4 @@ var _xwt=xAct;xAct=function(a,D2,b){
  return _xwt.apply(this,arguments)};
 
 function wmk(x,C,cx,cy,w){x.save();x.fillStyle=C.mu;[0,10,20].forEach(function(p,i){x.globalAlpha=i<w?1:.28;var X=cx-15+p;x.beginPath();if(x.roundRect)x.roundRect(X,cy-10,7,20,2);else x.rect(X,cy-10,7,20);x.fill()});x.restore()}
-
-P.wand='<path d="M4.5 19.5L14 10"/><path d="M13 7.5l3.5 3.5"/><path d="M17.5 3v3M16 4.5h3"/><path d="M20 10.5v2.4M18.8 11.7h2.4"/><path d="M8.5 3.5v2.4M7.3 4.7h2.4"/>';
+P.wand='<path d="M4 20.5L13 11.5"/><path d="M16.5 2.5l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>';
