@@ -130,3 +130,9 @@ var _fsb0=fsBar;fsBar=function(){var o=fsx(),op=!!UI.fsm,
 var _xfm=xAct;xAct=function(a,D2,b){if(a==='fsmenu'){UI.fsm=!UI.fsm;render();return 1}return _xfm.apply(this,arguments)};
 document.addEventListener('click',function(e){if(UI.fsm&&!(e.target.closest&&e.target.closest('.fsm'))){UI.fsm=false;render()}},true);
 Object.assign(D.ru,{fs_menu:'Вид'});Object.assign(D.en,{fs_menu:'View'});Object.assign(D.uk,{fs_menu:'Вигляд'});
+
+/* плавающая панель: свёрнута в одну кнопку рядом с «+» */
+function fabFix(){try{document.querySelectorAll('.fabs').forEach(function(f){var pl=f.querySelector('.pill');if(!pl)return;f.classList.toggle('fo',!!UI.fabo);if(!f.querySelector('.fabt')){var b=document.createElement('button');b.className='fabt'+(UI.fabo?' on':'');b.setAttribute('data-fabt','1');b.title=T('fab_more');b.setAttribute('aria-label',T('fab_more'));b.innerHTML=I(UI.fabo?'x':'more',18);var fb=f.querySelector('.fab');f.insertBefore(b,fb)}})}catch(e){}}
+var _rfab=render;render=function(){var r=_rfab.apply(this,arguments);fabFix();return r};
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;var bt=t.closest('.fabt');if(bt){e.stopPropagation();e.preventDefault();UI.fabo=!UI.fabo;fabFix();document.querySelectorAll('.fabt').forEach(function(x){x.classList.toggle('on',!!UI.fabo);x.innerHTML=I(UI.fabo?'x':'more',18)});return}if(UI.fabo&&!t.closest('.fabs .pill')){UI.fabo=false;fabFix();document.querySelectorAll('.fabt').forEach(function(x){x.classList.remove('on');x.innerHTML=I('more',18)})}else if(UI.fabo){setTimeout(function(){UI.fabo=false;fabFix();document.querySelectorAll('.fabt').forEach(function(x){x.classList.remove('on');x.innerHTML=I('more',18)})},0)}},true);
+Object.assign(D.ru,{fab_more:'Ещё'});Object.assign(D.en,{fab_more:'More'});Object.assign(D.uk,{fab_more:'Ще'});
