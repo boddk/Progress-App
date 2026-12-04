@@ -23,7 +23,7 @@ function dmPost(f,tx){if(!tx||!ME||!sb)return;var row={owner:f,pid:'dm',sid:'dm'
  CMT.push(Object.assign({id:'tmp'+Date.now(),created_at:new Date().toISOString(),seen:false},row));UI.dmv[f]='';UI.dme=null;render();
  sb.from('comments').insert(row).then(function(r){if(r.error){toast(T('sync_err'));return}loadComments()})}
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('dmq')){t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px';UI.dmv[t.dataset.f]=t.value}},true);
-document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&!e.shiftKey&&t&&t.classList&&t.classList.contains('dmq')){e.preventDefault();e.stopImmediatePropagation();dmPost(t.dataset.f,t.value.trim())}},true);
+/* Enter в чате делает перенос строки, отправка только кнопкой */
 /* ---- реакции: якорь для перехода ---- */
 function rxBar(o,k,p,s){if(!ME||!sb)return'';var l=rxOf(o,k,p,s),key=rxKey(o,k,p,s),mine=l.find(function(x){return x.from_id===ME}),g={};l.forEach(function(x){(g[x.emoji]=g[x.emoji]||[]).push(x)});
  var at='data-ro="'+o+'" data-rk="'+k+'" data-rp="'+p+'" data-rs="'+(s||'')+'"';
