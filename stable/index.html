@@ -719,9 +719,9 @@ body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 <style>
 .dmep{position:absolute;left:8px;bottom:64px;z-index:8;display:flex;gap:2px;flex-wrap:nowrap;padding:6px 8px;border-radius:99px;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh,0 10px 26px rgba(0,0,0,.35));max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
 .dmep button{font-size:24px;padding:4px 6px;border-radius:50%;flex:none}
-.chp .dmbox{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:320px}
-.chp .dml{flex:1;max-height:none;min-height:0}
-@media(max-width:899px){.chp .dmbox{height:calc(100dvh - 250px)}}
+.chpg .dmbox{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:320px}
+.chpg .dml{flex:1;max-height:none;min-height:0}
+@media(max-width:899px){.chpg .dmbox{height:calc(100dvh - 250px)}}
 </style>
 <style>@media(max-width:480px){.dmep{gap:0;padding:5px 6px}.dmep button{font-size:21px;padding:3px 3px}}</style>
 <style>
@@ -1015,6 +1015,7 @@ body.isbeta .fabs:not(.fo) .pill{display:none!important}
 .fabt{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cd);color:var(--tx);box-shadow:0 6px 18px rgba(0,0,0,.2),0 0 0 1px var(--bd);margin-right:8px}.fabt.on{background:color-mix(in srgb,var(--tx) 14%,var(--cd))}
 .fabs .pill{margin-right:0}
 </style>
+<style>body.isbeta .fabs.fo .fab[data-fabm] svg{transform:rotate(45deg)}body.isbeta .fabs .fab[data-fabm] svg{transition:transform .2s}.fabadd{background:#1e88e5!important;color:#fff!important}.fabs .pill .fabadd+.sep{display:block}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -2818,7 +2819,7 @@ function chBtn(){var n=chUn();return'<span class="cbx">'+ib('chats','chat','',T(
 function chPage(){
  var fr=FU.filter(function(u){return u.st==='friend'}),th=UI.chl&&UI.chl!=='list'?FU.find(function(u){return u.id===UI.chl}):null,h;
  if(th){
-  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+avOn(th,1)+'<span class="chnn"><b>'+esc(th.name||'')+'</b>'+onlS(th.id)+'</span></span><span class="sp"></span></div><div class="chp">'+dmBox(th.id)+'</div>';return h}
+  h='<div class="top stk">'+ib('chb','back','',T('back'))+'<span class="chn" data-act="fprof" data-id="'+th.id+'" style="cursor:pointer">'+avOn(th,1)+'<span class="chnn"><b>'+esc(th.name||'')+'</b>'+onlS(th.id)+'</span></span><span class="sp"></span></div><div class="chpg">'+dmBox(th.id)+'</div>';return h}
  h='<div class="top stk">'+ib('chb','back','',T('friends'))+'<h2 class="pt" style="margin:0;flex:1">'+T('ch_t')+'</h2></div>';
  if(!fr.length)return h+'<div class="empty">'+T('ch_none')+'</div>';
  var rows=fr.map(function(u){var l=dmTh(u.id),c=l[l.length-1];return{u:u,c:c,t:c?c.created_at:'',un:dmUn(u.id)}});
@@ -3407,7 +3408,7 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='2.0',BLD=28,REV=28,RBASE=17,VDT='2026-12-03';
+var VER='2.0',BLD=28,REV=29,RBASE=17,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
 {v:'2.0',b:28,d:'2026-12-03',big:1,s:'размеры задач, «Дела»',i:['Размер задачи: маленькая, обычная или большая. Он влияет на процент и на полосу дня','Кнопка с гирей: нейросеть сама оценивает размер задач','Раздел «Сегодня» теперь называется «Дела»','Чат на телефоне: меню по долгому нажатию, как в Telegram','Новые реакции 🙏 🤡 ❗ и ответ значком-стрелкой','Пуш, когда друг выполнил задание','Фокус можно показывать друзьям и слать им пуш при старте','Статистика в настройках: фокус за неделю и серии','Друга можно найти по логину','Голос переводит задачи на другой язык и понимает время вроде «2:30»','Фон темнее, контейнеры светлее и с рамкой']},

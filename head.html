@@ -719,9 +719,9 @@ body[data-sec=proj] main,body[data-sec=ideas] main{padding-bottom:330px}
 <style>
 .dmep{position:absolute;left:8px;bottom:64px;z-index:8;display:flex;gap:2px;flex-wrap:nowrap;padding:6px 8px;border-radius:99px;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh,0 10px 26px rgba(0,0,0,.35));max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
 .dmep button{font-size:24px;padding:4px 6px;border-radius:50%;flex:none}
-.chp .dmbox{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:320px}
-.chp .dml{flex:1;max-height:none;min-height:0}
-@media(max-width:899px){.chp .dmbox{height:calc(100dvh - 250px)}}
+.chpg .dmbox{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:320px}
+.chpg .dml{flex:1;max-height:none;min-height:0}
+@media(max-width:899px){.chpg .dmbox{height:calc(100dvh - 250px)}}
 </style>
 <style>@media(max-width:480px){.dmep{gap:0;padding:5px 6px}.dmep button{font-size:21px;padding:3px 3px}}</style>
 <style>
@@ -1015,3 +1015,4 @@ body.isbeta .fabs:not(.fo) .pill{display:none!important}
 .fabt{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cd);color:var(--tx);box-shadow:0 6px 18px rgba(0,0,0,.2),0 0 0 1px var(--bd);margin-right:8px}.fabt.on{background:color-mix(in srgb,var(--tx) 14%,var(--cd))}
 .fabs .pill{margin-right:0}
 </style>
+<style>body.isbeta .fabs.fo .fab[data-fabm] svg{transform:rotate(45deg)}body.isbeta .fabs .fab[data-fabm] svg{transition:transform .2s}.fabadd{background:#1e88e5!important;color:#fff!important}.fabs .pill .fabadd+.sep{display:block}</style>
