@@ -121,3 +121,12 @@ var _fn21=fcInvN;fcInvN=function(){var r=_fn21.apply(this,arguments);try{
  var cur={};FU.forEach(function(u){if(u.st==='friend'&&fcAct(u.id))cur[u.id]=1});
  if(window._fcSeen){Object.keys(cur).forEach(function(id){if(!window._fcSeen[id]){var u=FU.find(function(x){return x.id===id});if(u&&!(typeof mutedF==='function'&&mutedF(id)))nfAdd('friend',u.name,T('fc_strt'),'fcs|'+id+'|'+Date.now())}})}
  window._fcSeen=cur}catch(e){}return r};
+
+/* Друзья: заголовок ниже колокольчика, панель вида в одно выпадающее меню */
+var _fsb0=fsBar;fsBar=function(){var o=fsx(),op=!!UI.fsm,
+ it=function(act,ic,att,lbl,on){return'<button class="fsdi'+(on?' on':'')+'" data-act="'+act+'" '+att+'>'+I(ic,16)+'<span>'+esc(lbl)+'</span></button>'};
+ return'<div class="fsb fsm"><button class="icon'+(op?' on':'')+'" data-act="fsmenu" title="'+esc(T('fs_menu'))+'" aria-label="'+esc(T('fs_menu'))+'">'+I(op?'x':'more')+'</button>'
+ +(op?'<div class="fsdd">'+it('fsv','pie','data-v="pie"',T('fs_pie'),o.v==='pie')+it('fsv','bar','data-v="bar"',T('fs_bar'),o.v==='bar')+it('fsst','seg','',T('with_st'),o.st)+it('fstk','ck','',T('sh_tk'),o.tk)+'</div>':'')+'</div>'};
+var _xfm=xAct;xAct=function(a,D2,b){if(a==='fsmenu'){UI.fsm=!UI.fsm;render();return 1}return _xfm.apply(this,arguments)};
+document.addEventListener('click',function(e){if(UI.fsm&&!(e.target.closest&&e.target.closest('.fsm'))){UI.fsm=false;render()}},true);
+Object.assign(D.ru,{fs_menu:'Вид'});Object.assign(D.en,{fs_menu:'View'});Object.assign(D.uk,{fs_menu:'Вигляд'});

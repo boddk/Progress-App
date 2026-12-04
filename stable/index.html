@@ -1003,6 +1003,13 @@ body:has(#fcv[style*="flex"])>*:not(#fcv):not(#modal):not(#toast):not(#upbar):no
 @media(min-width:900px){.cm{container-type:inline-size}
 @container (max-width:640px){.cm .dc,.cm .dc.sel{min-height:0!important;height:auto!important;aspect-ratio:1/1!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:2px!important;gap:2px!important;border-radius:14px!important}.cm .dc>span{width:34px;height:34px}.cm .dc i{justify-content:center!important}.cmx{display:none!important}}}
 </style>
+<style>
+.fsb.fsm{justify-content:flex-end;position:sticky}.fsm .fsdd{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;min-width:190px;border-radius:18px;background:var(--cd);box-shadow:var(--sh);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+.fsdi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-align:left;color:var(--tx);white-space:nowrap}.fsdi.on{background:color-mix(in srgb,var(--ac,var(--tx)) 16%,transparent)}.fsdi span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:899px){body[data-sec=friends] main .top:not(.stk){padding-top:0!important;padding-right:0!important;flex-wrap:wrap;row-gap:0}
+body[data-sec=friends] main .top:not(.stk)>h2.pt{flex:1 0 100%!important;min-height:48px}
+body[data-sec=friends] main .top:not(.stk)>.icon{margin-left:auto}body[data-sec=friends] main .top:not(.stk)>.icon~.icon{margin-left:0}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var D={
@@ -3395,7 +3402,7 @@ document.addEventListener('focusout',function(){setTimeout(kbFix,150);setTimeout
 var _xv51=xAct;xAct=function(a,D2,b){if((a==='cmto'&&UI.cmo)||(a==='idc'&&UI.idc)||(a==='addx')){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}document.documentElement.classList.remove('kb');document.documentElement.style.setProperty('--kbo','0px');setTimeout(kbFix,250);setTimeout(kbFix,700)}return _xv51.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(UI.cmo||UI.idc){UI.cmo=false;UI.idc=false;try{document.activeElement.blur()}catch(x){}render()}});
 /* версия: меняй VER при больших обновлениях, BLD увеличивай с каждой сборкой */
-var VER='2.0',BLD=28,REV=26,RBASE=17,VDT='2026-12-03';
+var VER='2.0',BLD=28,REV=27,RBASE=17,VDT='2026-12-03';
 /* история обновлений: новые записи добавляй В НАЧАЛО массива */
 var CHL=[
 {v:'2.0',b:28,d:'2026-12-03',big:1,s:'размеры задач, «Дела»',i:['Размер задачи: маленькая, обычная или большая. Он влияет на процент и на полосу дня','Кнопка с гирей: нейросеть сама оценивает размер задач','Раздел «Сегодня» теперь называется «Дела»','Чат на телефоне: меню по долгому нажатию, как в Telegram','Новые реакции 🙏 🤡 ❗ и ответ значком-стрелкой','Пуш, когда друг выполнил задание','Фокус можно показывать друзьям и слать им пуш при старте','Статистика в настройках: фокус за неделю и серии','Друга можно найти по логину','Голос переводит задачи на другой язык и понимает время вроде «2:30»','Фон темнее, контейнеры светлее и с рамкой']},
