@@ -19,7 +19,7 @@ function dmBox(f){if(!PR.user||!ME||UI.dm!==f)return'';var th=dmTh(f).slice(-40)
  +'<div class="dmc"><textarea class="ain dmq" rows="1" data-act="dmq" data-f="'+f+'" placeholder="'+esc(T('dm_ph'))+'">'+esc(UI.dmv[f]||'')+'</textarea>'+ib('dmemo','smile','data-f="'+f+'"','',UI.dme===f?'on':'')+ib('dmsend','check','data-f="'+f+'"',T('cm_send'),'on')+'</div>'
  +(UI.dme===f?'<div class="rxp dmep">'+EMO.map(function(e){return'<button data-act="dmi" data-e="'+e+'" data-f="'+f+'">'+e+'</button>'}).join('')+'</div>':'')+'</div>'}
 function dmSeen(f){var ids=dmTh(f).filter(function(c){return c.owner===ME&&!c.seen&&String(c.id).indexOf('tmp')!==0}).map(function(c){return c.id});if(!ids.length||!sb)return;CMT.forEach(function(c){if(ids.indexOf(c.id)>-1)c.seen=true});sb.from('comments').update({seen:true}).in('id',ids).then(function(){});nfBadge()}
-function dmPost(f,tx){if(!tx||!ME||!sb)return;var row={owner:f,pid:'dm',sid:'dm',author:myName(),body:tx.slice(0,600),author_id:ME,by_owner:false};
+function dmPost(f,tx){if(!tx||!ME||!sb)return;var row={owner:f,pid:'dm',sid:'dm',author:myName(),body:tx.slice(0,2000),author_id:ME,by_owner:false};
  CMT.push(Object.assign({id:'tmp'+Date.now(),created_at:new Date().toISOString(),seen:false},row));UI.dmv[f]='';UI.dme=null;render();
  sb.from('comments').insert(row).then(function(r){if(r.error){toast(T('sync_err'));return}loadComments()})}
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('dmq')){t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px';UI.dmv[t.dataset.f]=t.value}},true);
