@@ -5105,4 +5105,22 @@ var _xTp=xAct;xAct=function(a,D2,b){
      var k={id:uid(),name:t.name,m:t.m||'check',v:t.v||0,d:!!t.done,dl:''};if(t.w)k.w=t.w;plain.tasks.push(k);t.src={p:p.id,s:plain.id,k:k.id}}});p.lc=Date.now()},'h_edit',[p.name]);
   closeM();UI.tpx=null;fcMode(false);toast(T('tp_done',p.name));render();return 1}
  return _xTp.apply(this,arguments)};
+/* --- привязанные к этапу задачи в «Делах»: подпункты, раздел, прогресс раздела; фокус по подпунктам --- */
+(function(){var A={ru:{sc_pts:'{0} из {1} пунктов',sc_dl:'дедлайн {0}',sc_st:'этапов: {0}'},en:{sc_pts:'{0} of {1} items',sc_dl:'deadline {0}',sc_st:'stages: {0}'},uk:{sc_pts:'{0} з {1} пунктів',sc_dl:'дедлайн {0}',sc_st:'етапів: {0}'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+var SCSEEN={};
+function secCnt(p,id){var n=0,d=0,dl='',k=0;p.stages.forEach(function(s){if(s.sec!==id)return;k++;if(s.dl&&(!dl||s.dl<dl))dl=s.dl;if(s.tasks.length)s.tasks.forEach(function(t){n++;if(tdone(t))d++});else{n++;if(spct(s)>=100)d++}});return{n:n,d:d,dl:dl,k:k}}
+function secTdHtml(p,x){var pc=secPct(p,x.id),c=secCnt(p,x.id),o=UI.stc&&UI.stc[x.id];
+ return'<div class="tdsec" data-act="secT" data-p="'+p.id+'" data-sec="'+x.id+'" style="margin:14px 4px 6px;cursor:pointer"><div class="rt" style="display:flex;align-items:center;gap:8px"><span class="secn" style="flex:1;min-width:0;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.name)+'</span><span class="pct">'+pc+'%</span><span class="muted">'+I(o?'cd':'cu',16)+'</span></div>'+bar('sc'+x.id,pc)+'<div class="muted small" style="margin-top:4px">'+esc(p.name)+' · '+T('sc_pts',c.d,c.n)+(c.k>1?' · '+T('sc_st',c.k):'')+(c.dl?' · '+T('sc_dl',fmtD(c.dl)):'')+'</div></div>'}
+var _tdSc=todayHtml;todayHtml=function(){SCSEEN={};return _tdSc.apply(this,arguments)};
+var _tiSc=titem;titem=function(it,dk,earl){var H=_tiSc.apply(this,arguments),o=srcOf(it);if(!o)return H;
+ var x=o.s.sec&&secList(o.p).find(function(z){return z.id===o.s.sec}),pre='';
+ if(x){H=H.replace('<div class="sub">'+esc(o.p.name)+'</div>','<div class="sub">'+esc(o.p.name)+' › '+esc(x.name)+'</div>');
+  if(!SCSEEN[x.id]){SCSEEN[x.id]=1;pre=secTdHtml(o.p,x)}
+  if(UI.stc&&UI.stc[x.id])return pre}
+ if(!o.t&&o.s.tasks.length&&!UI.tedit&&!UI.tdall){var s=o.s,p=o.p,body=s.tasks.map(function(t){var a=ids(p.id,s.id,t.id),sl=t.m==='slider';
+  return'<div class="sk" data-di="'+t.id+'"><div class="skr">'+(sl?'':'<input type="checkbox" data-act="tdone" '+a+(t.d?' checked':'')+'>')+'<span class="tn'+(tdone(t)?' dn':'')+'">'+esc(t.name)+'</span>'+(sl?'<span class="pct" data-pc="'+t.id+'">'+(t.v||0)+'%</span>':'')+'</div>'+(sl?rng('tv',t.v||0,p.id,s.id,t.id):'')+'</div>'}).join('');
+  var i=H.lastIndexOf('</div>');H=H.slice(0,i)+body+H.slice(i)}
+ return pre+H};
+var _fxSc=fcExp;fcExp=function(Q){var N=[];(Q||[]).forEach(function(q){var r=fcFind(q);if(r&&r.k==='t'&&r.o.src&&!(r.o.tasks&&r.o.tasks.length)){var o=srcOf(r.o);if(o&&!o.t&&o.s.tasks.length){o.s.tasks.forEach(function(u){N.push({k:u.id,n:u.name})});return}}N.push(q)});return _fxSc.call(this,N)};
+var _xSc=xAct;xAct=function(a,D2,b){if(a==='secT'){UI.stc=UI.stc||{};UI.stc[D2.sec]=!UI.stc[D2.sec];render();return 1}return _xSc.apply(this,arguments)};
 </script></body></html>
