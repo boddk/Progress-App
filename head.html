@@ -1119,3 +1119,12 @@ body.vrecing #fbfab{display:none!important}
 @media(min-width:900px){#fbfab{left:auto;right:0;border-radius:24px 0 0 24px;padding:0 0 0 3px}#fbfab i{right:auto;left:6px}}
 .fbl{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.fbe{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--tx) 6%,transparent)}.fbe span{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.4}.fbb{display:flex;gap:8px;flex-wrap:wrap}.fbb .btn{flex:1 1 120px}
 </style>
+<style>
+html,body{overscroll-behavior-y:none}
+#tcv{display:none}
+@media(max-width:899px){
+ body:has(#app .sbar) #tcv{display:block;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:14;pointer-events:none}
+ .sbar,.sbar[class]{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .sbar::before{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:calc(env(safe-area-inset-top,0px) + 40px)!important;bottom:calc(100% - 1px)!important}
+}
+</style>

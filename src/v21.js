@@ -250,3 +250,8 @@ document.addEventListener('paste',function(e){try{var f=chImgOf(e.clipboardData)
 ['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){try{if(!UI.dm||!e.dataTransfer||[].indexOf.call(e.dataTransfer.types||[],'Files')<0||!chInThread(e.target))return;e.preventDefault();var b=document.querySelector('.dmbox');if(b)b.style.outline='2px dashed var(--ac)'}catch(x){}},true)});
 ['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){try{var b=document.querySelector('.dmbox');if(b&&(n==='drop'||!e.relatedTarget))b.style.outline=''}catch(x){}},true)});
 document.addEventListener('drop',function(e){try{var f=chImgOf(e.dataTransfer);if(f&&chInThread(e.target)){e.preventDefault();chSendPhoto(UI.dm,f)}}catch(x){}},true);
+/* --- верхняя шторка: сплошная заглушка под статус-баром --- */
+(function(){if(!document.getElementById('tcv')){var d=document.createElement('div');d.id='tcv';document.body.appendChild(d)}})();
+/* --- голос: id из списка приходят в квадратных скобках («[abc]»), убираем скобки --- */
+var _vca24=vcApply;vcApply=function(ops){try{var cl=function(v){return typeof v==='string'?v.replace(/^\s*\[|\]\s*$/g,'').trim():v};
+ if(Array.isArray(ops))ops.forEach(function(o){if(!o||typeof o!=='object')return;['id','to','ref','a','b'].forEach(function(k){if(typeof o[k]==='string'&&/\[|\]/.test(o[k]))o[k]=cl(o[k])});if(Array.isArray(o.ids))o.ids=o.ids.map(cl)})}catch(e){}return _vca24.apply(this,arguments)};
