@@ -428,3 +428,46 @@ document.addEventListener('change',function(e){var t=e.target;if(!t||!t.classLis
 
 /* процент задачи в фокусе учитывает вес подзадач */
 var _fcPct27=fcPct;fcPct=function(r){var o=r.o;if(o&&o.tasks&&o.tasks.length&&r.k==='t')return tpr(o);return _fcPct27.apply(this,arguments)};
+/* --- «Начало работы»: подсказка для новых пользователей с галочками, которые ставятся сами --- */
+(function(){var A={
+ru:{gs_t:'Начало работы',gs_s:'Главное в приложении',gs_hide:'Скрыть',gs_all:'Ты освоил все основные возможности',gs_off:'Подсказки скрыты. Вернуть их можно в настройках, в разделе «Аккаунт и помощь»',gs_back:'Подсказки «Начало работы»',gs_back_d:'Показать список главных возможностей',gs_nt:'Сначала добавь задачу',
+gs_t1:'Добавь первую задачу',gs_d1:'Впиши дело на сегодня в поле внизу',gs_t2:'Разбей задачу на подзадачи',gs_d2:'У задачи появится поле для подзадачи',gs_t3:'Создай проект с этапами',gs_d3:'Для больших дел: этапы, дедлайны и общий процент',gs_t4:'Запусти фокус',gs_d4:'Таймер на задачи, можно вдвоём с другом',gs_t5:'Управляй голосом',gs_d5:'Нажми микрофон и скажи, что добавить или поменять',gs_t6:'Добавь событие в календарь',gs_d6:'Со временем, местом и временем на дорогу',gs_t7:'Позови друга',gs_d7:'Общий прогресс, чат и фокус вдвоём'},
+en:{gs_t:'Getting started',gs_s:'The main features',gs_hide:'Hide',gs_all:'You have tried all the main features',gs_off:'Hints hidden. You can bring them back in Settings, under Account and help',gs_back:'Getting started hints',gs_back_d:'Show the list of main features',gs_nt:'Add a task first',
+gs_t1:'Add your first task',gs_d1:'Type something to do today in the field below',gs_t2:'Split a task into subtasks',gs_d2:'The task gets a field for a subtask',gs_t3:'Create a project with stages',gs_d3:'For big things: stages, deadlines and overall progress',gs_t4:'Start a focus session',gs_d4:'A timer for tasks, you can do it with a friend',gs_t5:'Use your voice',gs_d5:'Tap the microphone and say what to add or change',gs_t6:'Add a calendar event',gs_d6:'With time, place and travel time',gs_t7:'Invite a friend',gs_d7:'Shared progress, chat and focus together'},
+uk:{gs_t:'Початок роботи',gs_s:'Головне в застосунку',gs_hide:'Сховати',gs_all:'Ти освоїв усі основні можливості',gs_off:'Підказки сховано. Повернути їх можна в налаштуваннях, у розділі «Акаунт і допомога»',gs_back:'Підказки «Початок роботи»',gs_back_d:'Показати список головних можливостей',gs_nt:'Спочатку додай завдання',
+gs_t1:'Додай перше завдання',gs_d1:'Впиши справу на сьогодні в поле внизу',gs_t2:'Розбий завдання на підзавдання',gs_d2:'У завдання з’явиться поле для підзавдання',gs_t3:'Створи проєкт з етапами',gs_d3:'Для великих справ: етапи, дедлайни й загальний відсоток',gs_t4:'Запусти фокус',gs_d4:'Таймер на завдання, можна вдвох з другом',gs_t5:'Керуй голосом',gs_d5:'Натисни мікрофон і скажи, що додати чи змінити',gs_t6:'Додай подію в календар',gs_d6:'З часом, місцем і часом на дорогу',gs_t7:'Запроси друга',gs_d7:'Спільний прогрес, чат і фокус удвох'}};
+['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+var GSS=[
+ {k:'t',ic:'plus',done:function(){return(S.today||[]).length>0}},
+ {k:'sub',ic:'listr',done:function(){return(S.today||[]).some(function(t){return t.tasks&&t.tasks.length})}},
+ {k:'p',ic:'list',done:function(){return(S.projects||[]).some(function(p){return p.stages&&p.stages.length})}},
+ {k:'fc',ic:'timer',done:function(){return!!(PR.fcs&&Object.keys(PR.fcs).length)}},
+ {k:'vc',ic:'mic',done:function(){return false}},
+ {k:'ev',ic:'cal',done:function(){return(S.ev||[]).length>0}},
+ {k:'fr',ic:'users',done:function(){try{return FU.some(function(u){return u.st==='friend'})}catch(e){return false}}}];
+function gsMark(k){PR.gs=PR.gs||{};PR.gs.d=PR.gs.d||{};if(!PR.gs.d[k]){PR.gs.d[k]=1;try{sp()}catch(e){}}}
+function gsSync(){PR.gs=PR.gs||{};PR.gs.d=PR.gs.d||{};var ch=false;GSS.forEach(function(s){if(!PR.gs.d[s.k]&&s.done()){PR.gs.d[s.k]=1;ch=true}});if(ch){try{sp()}catch(e){}}return GSS.filter(function(s){return PR.gs.d[s.k]}).length}
+function gsRing(n,t){var r=15,c=2*Math.PI*r;return'<svg viewBox="0 0 40 40" width="44" height="44" style="flex:none"><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="var(--tr)" stroke-width="4"/><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(c*n/t).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 20 20)"/><text x="20" y="24.5" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">'+n+'/'+t+'</text></svg>'}
+function gsCard(){try{PR.gs=PR.gs||{};if(PR.gs.off)return'';var n=gsSync(),t=GSS.length;if(n>=t){if(!PR.gs.fin){PR.gs.fin=1;try{sp()}catch(e){}setTimeout(function(){toast(T('gs_all'))},300)}return''}
+ var open=UI.gsx!==undefined?UI.gsx:n<2,cur=true,h='<div class="card gs"><div class="gsh" data-act="gstog">'+gsRing(n,t)+'<div style="flex:1;min-width:0"><b>'+T('gs_t')+'</b></div>'+ib('gsoff','x','',T('gs_hide'))+'<span class="gsc">'+I(open?'cu':'cd',16)+'</span></div>';
+ if(open)h+='<div class="gsl">'+GSS.map(function(s,i){var d=!!PR.gs.d[s.k],c=!d&&cur;if(c)cur=false;return'<div class="gsr'+(d?' dn':'')+(c?' cur':'')+'" data-act="gsgo" data-k="'+s.k+'"><span class="gsi">'+I(s.ic,22)+'</span><span style="flex:1;min-width:0"><b>'+(i+1)+'. '+T('gs_t'+(i+1))+'</b><span class="muted small" style="display:block">'+T('gs_d'+(i+1))+'</span></span>'+(d?'<span class="gsk">'+I('check',20)+'</span>':'')+'</div>'}).join('')+'</div>';
+ return h+'</div>'}catch(e){return''}}
+(function(){var st=document.createElement('style');st.textContent='.gs{padding:10px 12px}.gsh{display:flex;align-items:center;gap:12px;cursor:pointer}.gsh .icon{width:32px;height:32px;flex:none;opacity:.6}.gsc{opacity:.6;display:flex}.gsl{margin-top:8px;display:flex;flex-direction:column;gap:2px}.gsr{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;cursor:pointer}.gsr.cur{background:var(--tr)}.gsr.dn{opacity:.5}.gsr.dn b{font-weight:400}.gsi{width:44px;height:44px;border-radius:13px;background:var(--tr);display:flex;align-items:center;justify-content:center;flex:none}.gsr.cur .gsi{background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}.gsk{color:var(--ac);display:flex}';document.head.appendChild(st)})();
+var _tdgs=todayHtml;todayHtml=function(){var h=_tdgs.apply(this,arguments);try{var c=gsCard();if(!c)return h;var t=document.createElement('div');t.innerHTML=h;var f=t.querySelector('.card'),tp=t.querySelector('.top.stk,.top');if(f)f.insertAdjacentHTML('beforebegin',c);else if(tp)tp.insertAdjacentHTML('afterend',c);else t.insertAdjacentHTML('afterbegin',c);return t.innerHTML}catch(e){}return h};
+var _shgs=setHtml;setHtml=function(){var h=_shgs.apply(this,arguments);try{if(h.indexOf('data-act="devtog"')<0||h.indexOf('data-act="gsshow"')>-1)return h;var t=document.createElement('div');t.innerHTML=h;var dv=t.querySelector('[data-act="devtog"]'),rw=dv&&dv.closest('.setrow');if(!rw)return h;rw.insertAdjacentHTML('beforebegin','<div class="setrow" data-act="gsshow" style="cursor:pointer"><span style="flex:1">'+T('gs_back')+'<div class="muted small">'+T('gs_back_d')+'</div></span><span class="muted">'+I('cr',16)+'</span></div>');return t.innerHTML}catch(e){return h}};
+var _fcsgs=fcStart;fcStart=function(){gsMark('fc');return _fcsgs.apply(this,arguments)};
+var _vcagS=vcApply;vcApply=function(){gsMark('vc');return _vcagS.apply(this,arguments)};
+var _xgs=xAct;xAct=function(a,D2,b){
+ if(a==='gstog'){var n=gsSync(),op=UI.gsx!==undefined?UI.gsx:n<2;UI.gsx=!op;render();return 1}
+ if(a==='gsoff'){PR.gs=PR.gs||{};PR.gs.off=1;try{sp()}catch(e){}toast(T('gs_off'));render();return 1}
+ if(a==='gsshow'){PR.gs=PR.gs||{};PR.gs.off=0;PR.gs.fin=0;try{sp()}catch(e){}UI.gsx=true;setSec('today');render();return 1}
+ if(a==='gsgo'){var k=D2.k;
+  if(k==='t'){setSec('today');render();if(!document.querySelector('[data-act=tdadd]')&&!UI.cmo){try{xAct('cmto',{})}catch(e){}}setTimeout(function(){var i=document.querySelector('[data-act=tdadd]');if(i)i.focus()},200)}
+  else if(k==='sub'){setSec('today');var f=(S.today||[]).find(function(x){return!x.src});if(!f){toast(T('gs_nt'));render();return 1}UI.tedit=true;UI.tsub=f.id;render();setTimeout(function(){var i=document.querySelector('.ain[data-act="tdsadd"]');if(i)i.focus()},150)}
+  else if(k==='p'){xAct('newp',{})}
+  else if(k==='fc'){setSec('today');render();xAct('fcm',{})}
+  else if(k==='vc'){setSec('today');render();setTimeout(function(){var m=document.querySelector('[data-act=vcrec]');if(m)vcStart(m)},150)}
+  else if(k==='ev'){setSec('cal');render();try{c2new()}catch(e){}}
+  else if(k==='fr'){setSec('friends');render()}
+  return 1}
+ return _xgs.apply(this,arguments)};
