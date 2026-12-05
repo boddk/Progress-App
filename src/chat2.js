@@ -110,4 +110,4 @@ var _xch2=xAct;xAct=function(a,D2,b){
  return _xch2(a,D2,b)};
 var _ssc2=setSec;setSec=function(v){UI.chun=null;UI.chsq=false;return _ssc2.apply(this,arguments)};
 /* Enter в поле чата только переносит строку, отправка кнопкой */
-document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t&&t.classList&&t.classList.contains('dmq')){e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t&&t.classList&&t.classList.contains('dmq')){e.stopImmediatePropagation();if((e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();var sb2=document.querySelector('[data-act="dmsend"][data-f="'+t.dataset.f+'"]');if(sb2)sb2.click()}}},true);

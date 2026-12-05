@@ -109,42 +109,49 @@ var _dgm22=dgMv;dgMv=function(e){_dgm22.apply(this,arguments);try{if(!DG||!/^k\|
 var _ed22=endDrag;endDrag=function(ok){var d=DG;if(d&&/^k\|/.test(d.g)&&ok&&(d.out||d.into)){var tg=d.into||d.t,tid=tg&&tg.dataset.di,af=d.after,into=!!d.into,sid=d.g.split('|')[1],i=d.id;dgClearIn();_ed22.call(this,false);skOut(sid,i,tid,af,into);return}dgClearIn();return _ed22.apply(this,arguments)};
 /* --- карточка «Разработчик» в настройках (только владелец) --- */
 var DVD=null,DVT=0,DVL=0,DVS=null;
-function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' '+T('dv_mb'):Math.max(1,Math.round(b/1024))+' '+T('dv_kb')}
+function dvT(k,a,b){return T(k).replace('{0}',a).replace('{1}',b)}
 function dvBar(p,c){p=Math.max(0,Math.min(100,p));return'<div style="height:6px;border-radius:3px;background:rgba(127,127,127,.22);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+p+'%;background:'+(c||'var(--ac)')+'"></div></div>'}
 function dvRow(a,b){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0"><span class="muted small">'+esc(a)+'</span><span style="text-align:right">'+esc(b)+'</span></div>'}
+(function(){var A={
+ru:{dv_t:'Разработчик',dv_mb:'МБ',dv_kb:'КБ',dv_oth:'прочее',dv_mem:'Память Supabase',dv_of:'из',dv_users:'Пользователей',dv_voice:'Голос, лимит на сегодня',dv_left:'осталось {0} мин',dv_hour:'В этот час осталось',dv_mof:'{0} мин из {1}',dv_you:'Потратил ты',dv_m:'{0} мин',dv_oth2:'Потратили другие ({0} чел.)',dv_note:'Это реальный потолок бесплатного плана Groq: 480 минут в сутки и 120 в час.',dv_days:'Кто сколько тратил по дням',dv_u:'ты',dv_o:'другие',dv_err:'Не удалось получить данные',dv_load:'Загружаю…',dv_hide:'Скрыть вкладку',dv_dev:'на устройстве',dv_show:'Показать «Разработчик»'},
+en:{dv_t:'Developer',dv_mb:'MB',dv_kb:'KB',dv_oth:'other',dv_mem:'Supabase storage',dv_of:'of',dv_users:'Users',dv_voice:'Voice, limit for today',dv_left:'{0} min left',dv_hour:'Left this hour',dv_mof:'{0} min of {1}',dv_you:'Used by you',dv_m:'{0} min',dv_oth2:'Used by others ({0})',dv_note:'This is the real ceiling of the free Groq plan: 480 minutes a day and 120 an hour.',dv_days:'Who used how much, by day',dv_u:'you',dv_o:'others',dv_err:'Could not load the data',dv_load:'Loading…',dv_hide:'Hide this tab',dv_dev:'on device',dv_show:'Show “Developer”'},
+uk:{dv_t:'Розробник',dv_mb:'МБ',dv_kb:'КБ',dv_oth:'інше',dv_mem:'Пам’ять Supabase',dv_of:'з',dv_users:'Користувачів',dv_voice:'Голос, ліміт на сьогодні',dv_left:'залишилось {0} хв',dv_hour:'Цієї години залишилось',dv_mof:'{0} хв з {1}',dv_you:'Витратив ти',dv_m:'{0} хв',dv_oth2:'Витратили інші ({0} осіб)',dv_note:'Це реальна стеля безкоштовного плану Groq: 480 хвилин на добу і 120 на годину.',dv_days:'Хто скільки витратив по днях',dv_u:'ти',dv_o:'інші',dv_err:'Не вдалося отримати дані',dv_load:'Завантажую…',dv_hide:'Сховати вкладку',dv_dev:'на пристрої',dv_show:'Показати «Розробник»'}};
+['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
 /* --- вкладка «Разработчик» в настройках (только владелец): отдельные карточки --- */
 var DVD=null,DVT=0,DVL=0,DVS=null,DVDAY=28800,DVHR=7200,DVC=['#e8963a','#5b8def','#4cae7a','#c46bd6','#e5646e','#8a8f98'];
-function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' '+T('dv_mb'):Math.max(1,Math.round(b/1024))+' '+T('dv_kb')}
+function dvT(k,a,b){return T(k).replace('{0}',a).replace('{1}',b)}
 function dvLs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function dvSs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function dvBar(p,c){p=Math.max(0,Math.min(100,p));return'<div style="height:6px;border-radius:3px;background:rgba(127,127,127,.22);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+p+'%;background:'+(c||'var(--ac)')+'"></div></div>'}
 function dvRow(a,b,c){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0;align-items:center"><span class="muted small" style="display:flex;align-items:center;gap:7px">'+(c?'<i style="width:9px;height:9px;border-radius:50%;background:'+c+';display:inline-block"></i>':'')+esc(a)+'</span><span style="text-align:right">'+esc(b)+'</span></div>'}
 function dvHead(ic,t,extra){return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="display:flex">'+I(ic,22)+'</span><b style="font-weight:500;flex:1">'+esc(t)+'</b>'+(extra||'')+'</div>'}
-function dvSegs(d){var t=(d.tables||[]).slice(0,5),s=t.reduce(function(a,x){return a+x.b},0),r=t.map(function(x,i){return{n:x.n,b:x.b,c:DVC[i]}});if(d.db_bytes>s)r.push({n:'прочее',b:d.db_bytes-s,c:DVC[5]});return r}
+function dvSegs(d){var t=(d.tables||[]).slice(0,5),s=t.reduce(function(a,x){return a+x.b},0),r=t.map(function(x,i){return{n:x.n,b:x.b,c:DVC[i]}});if(d.db_bytes>s)r.push({n:T('dv_oth'),b:d.db_bytes-s,c:DVC[5]});return r}
 function dvMem(d){var pie=dvLs('dv_v')==='pie',col=dvLs('dv_s')!=='0',sg=dvSegs(d),lim=d.db_limit,pc=Math.round(d.db_bytes/lim*1000)/10,vis='';
  if(pie){var o=0,cs='';(col?sg:[{b:d.db_bytes,c:'var(--ac)'}]).forEach(function(x){var p=x.b/lim*100;cs+='<circle r="15.9155" cx="21" cy="21" fill="none" stroke="'+x.c+'" stroke-width="6" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 21 21)"/>';o+=p});
   vis='<div style="position:relative;width:150px;height:150px;margin:6px auto 10px"><svg viewBox="0 0 42 42" width="150" height="150"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="rgba(127,127,127,.22)" stroke-width="6"/>'+cs+'</svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px">'+pc+'%</span></div>'}
  else vis='<div style="display:flex;height:10px;border-radius:5px;background:rgba(127,127,127,.22);overflow:hidden;margin:8px 0 12px">'+(col?sg:[{b:d.db_bytes,c:'var(--ac)'}]).map(function(x){return'<div style="height:100%;width:'+(x.b/lim*100)+'%;background:'+x.c+'"></div>'}).join('')+'</div>';
  var ctl='<span class="pill">'+ib('dvv',pie?'bar':'pie','',T(pie?'view_bar':'view_pie'))+'<span class="sep"></span>'+ib('dvs','seg','',T('by_stages'),col?'on':'')+'</span>';
- return'<div class="card" style="padding:16px 18px">'+dvHead('gear','Память Supabase',ctl)+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">'+dvMb(d.db_bytes)+'</span><span class="muted small">из '+dvMb(lim)+'</span></div>'+vis
- +(col?sg.map(function(x){return dvRow(x.n,dvMb(x.b),x.c)}).join(''):'')+dvRow('Пользователей',String(d.users))+'</div>'}
+ return'<div class="card" style="padding:16px 18px">'+dvHead('gear',T('dv_mem'),ctl)+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">'+dvMb(d.db_bytes)+'</span><span class="muted small">'+T('dv_of')+' '+dvMb(lim)+'</span></div>'+vis
+ +(col?sg.map(function(x){return dvRow(x.n,dvMb(x.b),x.c)}).join(''):'')+dvRow(T('dv_users'),String(d.users))+'</div>'}
 function dvVoice(d){var us=d.voice_users||[],oth=us.reduce(function(a,x){return a+x.s},0),used=d.voice_all,left=Math.max(0,DVDAY-used),hl=Math.max(0,DVHR-d.voice_hour),m=function(x){return Math.round(x/60)};
- return'<div class="card" style="padding:16px 18px">'+dvHead('mic','Голос, лимит на сегодня')+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">осталось '+m(left)+' мин</span><span class="muted small">из '+m(DVDAY)+'</span></div>'+dvBar(used/DVDAY*100)
- +dvRow('В этот час осталось',m(hl)+' мин из '+m(DVHR))+dvRow('Потратил ты',m(Math.max(0,used-oth))+' мин')+dvRow('Потратили другие ('+us.length+' чел.)',m(oth)+' мин')+us.map(function(x){return dvRow('@'+x.u,m(x.s)+' мин')}).join('')
- +'<div class="muted small" style="margin-top:6px">Это реальный потолок бесплатного плана Groq: 480 минут в сутки и 120 в час.</div></div>'}
-function dvDays(d){var m=function(x){return Math.round(x/60)};if(!(d.days||[]).length)return'';return'<div class="card" style="padding:16px 18px">'+dvHead('cal','Кто сколько тратил по дням')+d.days.map(function(x){return dvRow(x.d.slice(8,10)+'.'+x.d.slice(5,7)+' · '+m(x.s)+' мин','ты '+m(Math.max(0,x.s-x.o))+' · другие '+m(x.o))}).join('')+'</div>'}
-function dvInner(){var d=DVD,h='<div class="top sbar">'+ib('dvback','back','',T('settings'))+'<b>Разработчик</b>'+ib('dvref','refresh','',T('undo'))+'</div>';
- if(!d){h+='<div class="card muted small" style="padding:16px 18px">'+(DVL?'Не удалось получить данные':'Загружаю…')+'</div>';if(!DVL||Date.now()-DVT>30000)dvLoad()}
+ return'<div class="card" style="padding:16px 18px">'+dvHead('mic',T('dv_voice'))+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">'+dvT('dv_left',m(left))+'</span><span class="muted small">'+T('dv_of')+' '+m(DVDAY)+'</span></div>'+dvBar(used/DVDAY*100)
+ +dvRow(T('dv_hour'),dvT('dv_mof',m(hl),m(DVHR)))+dvRow(T('dv_you'),dvT('dv_m',m(Math.max(0,used-oth))))+dvRow(dvT('dv_oth2',us.length),dvT('dv_m',m(oth)))+us.map(function(x){return dvRow('@'+x.u,dvT('dv_m',m(x.s)))}).join('')
+ +'<div class="muted small" style="margin-top:6px">'+T('dv_note')+'</div></div>'}
+function dvDays(d){var m=function(x){return Math.round(x/60)};if(!(d.days||[]).length)return'';return'<div class="card" style="padding:16px 18px">'+dvHead('cal',T('dv_days'))+d.days.map(function(x){return dvRow(x.d.slice(8,10)+'.'+x.d.slice(5,7)+' · '+dvT('dv_m',m(x.s)),T('dv_u')+' '+m(Math.max(0,x.s-x.o))+' · '+T('dv_o')+' '+m(x.o))}).join('')+'</div>'}
+function dvInner(){var d=DVD,h='<div class="top sbar">'+ib('dvback','back','',T('settings'))+'<b>'+T('dv_t')+'</b>'+ib('dvref','refresh','',T('undo'))+'</div>';
+ if(!d){h+='<div class="card muted small" style="padding:16px 18px">'+(DVL?T('dv_err'):T('dv_load'))+'</div>';if(!DVL||Date.now()-DVT>30000)dvLoad()}
  else h+=dvMem(d)+dvVoice(d)+dvDays(d);
- h+=fbCard()+'<div style="text-align:center;margin:14px 0"><button class="btn" data-act="dvhide">Скрыть вкладку</button><div class="muted small" style="margin-top:8px">'+VER+' · сборка '+REV+(DVS?' · на устройстве '+DVS:'')+'</div></div>';
+ h+=fbCard()+'<div style="text-align:center;margin:14px 0"><button class="btn" data-act="dvhide">'+T('dv_hide')+'</button><div class="muted small" style="margin-top:8px">'+VER+' · сборка '+REV+(DVS?' · '+T('dv_dev')+' '+DVS:'')+'</div></div>';
  if(d&&Date.now()-DVT>60000)dvLoad();return h}
-function dvLoad(){if(DVL&&Date.now()-DVL<5000)return;DVL=Date.now();try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(function(e){DVS=dvMb(e.usage||0)+' из '+dvMb(e.quota||0)})}catch(x){}
+function dvLoad(){if(DVL&&Date.now()-DVL<5000)return;DVL=Date.now();try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(function(e){DVS=dvMb(e.usage||0)+' / '+dvMb(e.quota||0)})}catch(x){}
  sb.functions.invoke('dev-info',{body:{}}).then(function(o){if(o&&o.data&&o.data.db_bytes!=null){DVD=o.data;DVT=Date.now()}var e=document.getElementById('dvp');if(e)e.innerHTML=dvInner()}).catch(function(){})}
 var _sh21=setHtml;setHtml=function(){
  if(UI.dvp&&fbOwner())return'<div id="dvp">'+dvInner()+'</div>';
  var h=_sh21.apply(this,arguments);if(!fbOwner()||UI.sgp!=null||UI.hs)return h;
  try{var t=document.createElement('div');t.innerHTML=h;var f=t.querySelector('#fbc');if(f)f.remove();var hid=dvLs('dv_hide')==='1',rows=t.querySelectorAll('.hubr[data-act="sgo"]'),last=rows[rows.length-1],card=last&&last.parentElement;
-  var row='<div class="card"><div class="hubr" data-act="dvo"><span class="hubi">'+I('gear',22)+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">Разработчик</b></span>'+I('cr',18)+'</div></div>',small='<div style="text-align:center;margin:10px 0"><button class="btn" data-act="dvshow">Показать «Разработчик»</button></div>';
+  var row='<div class="card"><div class="hubr" data-act="dvo"><span class="hubi">'+I('gear',22)+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">'+T('dv_t')+'</b></span>'+I('cr',18)+'</div></div>',small='<div style="text-align:center;margin:10px 0"><button class="btn" data-act="dvshow">'+T('dv_show')+'</button></div>';
   var add=hid?small:row;if(card&&card.classList.contains('card')&&!hid)card.insertAdjacentHTML('afterend',add);else t.insertAdjacentHTML('beforeend',add);return t.innerHTML}catch(e){return h}};
 var _xa21=xAct;xAct=function(a,D2,b){
  if(a==='dvo'){UI.dvp=true;render();scrollTo(0,0);return 1}
@@ -156,3 +163,35 @@ var _xa21=xAct;xAct=function(a,D2,b){
  if(a==='dvref'){DVT=0;DVL=0;DVD=null;var e3=document.getElementById('dvp');if(e3)e3.innerHTML=dvInner();return 1}
  return _xa21.apply(this,arguments)};
 var _ss21=setSec;setSec=function(v){if(v!=='set')UI.dvp=false;return _ss21.apply(this,arguments)};
+/* --- чат: лента больше не улетает вверх при догрузке сообщений --- */
+function dmPatch(){try{var f=UI.dm;if(!f)return;var l=document.querySelector('.dml');if(!l)return;var t=document.createElement('div');t.innerHTML=dmBox(f);var n=t.querySelector('.dml');if(!n||l.innerHTML===n.innerHTML)return;var st=l.scrollTop,atB=l.scrollHeight-st-l.clientHeight<70;l.innerHTML=n.innerHTML;l.scrollTop=atB?l.scrollHeight:st;try{dmBtnUpd()}catch(e){}}catch(e){}}
+/* --- чат: пока открыт чат с другом, пуши от него не приходят (сервер смотрит на «присутствие») --- */
+var CHO=null,CHT=0;
+function choTick(){try{if(!ME||!sb)return;var f=(document.visibilityState==='visible'&&sec==='friends'&&UI.chl&&UI.chl!=='list')?UI.chl:null,now=Date.now();
+ if(f===CHO&&(!f||now-CHT<15000))return;CHO=f;CHT=now;sb.rpc('chat_open',{f:f||''}).then(function(){},function(){})}catch(e){}}
+setInterval(choTick,2500);document.addEventListener('visibilitychange',choTick);window.addEventListener('pagehide',function(){try{if(CHO){CHO=null;sb.rpc('chat_open',{f:''})}}catch(e){}});
+/* --- календарь: слои и скрытие проектов --- */
+P.layers='<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/>';
+(function(){var A={
+ru:{cl_t:'Слои календаря',cl_ev:'События',cl_rp:'Повторяющиеся события',cl_dl:'Дедлайны проектов',cl_pr:'Проекты в календаре',cl_fl:'Папки',cl_h:'Выключенный слой или проект пропадает из календаря. Сами данные остаются на месте.',cl_none:'Проектов пока нет'},
+en:{cl_t:'Calendar layers',cl_ev:'Events',cl_rp:'Repeating events',cl_dl:'Project deadlines',cl_pr:'Projects in the calendar',cl_fl:'Folders',cl_h:'A layer or project you turn off disappears from the calendar. Your data stays where it is.',cl_none:'No projects yet'},
+uk:{cl_t:'Шари календаря',cl_ev:'Події',cl_rp:'Події, що повторюються',cl_dl:'Дедлайни проєктів',cl_pr:'Проєкти в календарі',cl_fl:'Теки',cl_h:'Вимкнений шар або проєкт зникає з календаря. Самі дані лишаються на місці.',cl_none:'Проєктів поки немає'}};
+['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+function clOff(k){return!!(PR.cof&&PR.cof[k])}
+function clHid(id){return!!(PR.chp&&PR.chp[id])}
+var _evo21=evOcc;evOcc=function(d){var r=_evo21.apply(this,arguments);if(sec!=='cal')return r;if(typeof CAL!=='undefined'&&CAL.fr)return[];return r.filter(function(o){return!clOff(o.e.rp?'rp':'ev')})};
+var _ae21=allEv;allEv=function(fr){var r=_ae21.apply(this,arguments);if(sec!=='cal')return r;if(fr)return r.filter(function(x){return x.f});if(clOff('dl'))return[];return r.filter(function(x){return!clHid(x.p)})};
+var _c2h21=c2head;c2head=function(){var h=_c2h21.apply(this,arguments),on=clOff('ev')||clOff('rp')||clOff('dl')||Object.keys(PR.chp||{}).some(function(k){return PR.chp[k]});return h.replace('<button class="icon" data-act="c2rps"',ib('c2lay','layers','',T('cl_t'),on?'on':'')+'<button class="icon" data-act="c2rps"')};
+function clSw(act,attr,t,on,sub){return'<div class="hubr" data-act="'+act+'" '+attr+'><span style="flex:1;min-width:0"><b style="font-weight:500">'+esc(t)+'</b>'+(sub?'<span class="muted small" style="display:block">'+esc(sub)+'</span>':'')+'</span><span class="sw'+(on?' on':'')+'"></span></div>'}
+function clModal(){var ps=(S.projects||[]).filter(function(p){return!p.arch}),fl=(S.folders||[]).filter(function(f){return ps.some(function(p){return p.fid===f.id})}),h='<h2 style="margin:0 30px 6px 0">'+T('cl_t')+'</h2><p class="muted small" style="margin:0 0 8px">'+T('cl_h')+'</p>';
+ h+=clSw('cllt','data-k="ev"',T('cl_ev'),!clOff('ev'))+clSw('cllt','data-k="rp"',T('cl_rp'),!clOff('rp'))+clSw('cllt','data-k="dl"',T('cl_dl'),!clOff('dl'));
+ h+='<div class="muted small" style="margin:14px 0 2px">'+T('cl_pr')+'</div>';
+ if(fl.length)h+=fl.map(function(f){var ms=ps.filter(function(p){return p.fid===f.id}),on=ms.some(function(p){return!clHid(p.id)});return clSw('clft','data-id="'+f.id+'"',(f.name||T('f_def')),on,T('cl_fl'))}).join('');
+ h+=ps.length?ps.map(function(p){return clSw('clpt','data-id="'+p.id+'"',p.name,!clHid(p.id),(fldOf(p)?fldOf(p).name:''))}).join(''):'<div class="muted small">'+T('cl_none')+'</div>';
+ var d0=document.querySelector('#modal .dlg'),st=d0?d0.scrollTop:0;modal(h);var d1=document.querySelector('#modal .dlg');if(d1)d1.scrollTop=st}
+var _xa22=xAct;xAct=function(a,D2,b){
+ if(a==='c2lay'){clModal();return 1}
+ if(a==='cllt'){PR.cof=PR.cof||{};PR.cof[D2.k]=!PR.cof[D2.k];sp();clModal();render();return 1}
+ if(a==='clpt'){PR.chp=PR.chp||{};PR.chp[D2.id]=!PR.chp[D2.id];sp();clModal();render();return 1}
+ if(a==='clft'){PR.chp=PR.chp||{};var ms=(S.projects||[]).filter(function(p){return p.fid===D2.id}),hide=ms.some(function(p){return!PR.chp[p.id]});ms.forEach(function(p){PR.chp[p.id]=hide});sp();clModal();render();return 1}
+ return _xa22.apply(this,arguments)};
