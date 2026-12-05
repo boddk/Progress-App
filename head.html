@@ -1128,3 +1128,10 @@ html,body{overscroll-behavior-y:none}
  .sbar::before{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:calc(env(safe-area-inset-top,0px) + 40px)!important;bottom:calc(100% - 1px)!important}
 }
 </style>
+<style>
+@media(max-width:899px){
+ body:has(#app .sbar) .sbar{top:calc(env(safe-area-inset-top,0px) + 14px)!important;margin-top:0!important}
+ body:has(#app .sbar) #mtop,body:has(#app .sbar) #mtop.mth:not(.qo){transform:none!important;opacity:1!important;pointer-events:auto!important}
+ body:has(#app .sbar) #tcv{height:calc(env(safe-area-inset-top,0px) + 14px)}
+}
+</style>
