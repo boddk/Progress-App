@@ -243,3 +243,10 @@ var _xa24=xAct;xAct=function(a,D2,b){
   plDrop(c.k);return 1}
  if(a==='plall'){var its=PLU&&PLU.items?PLU.items.slice():[];if(its.length)mut(function(){its.forEach(function(i){plTake(i.c)})},'h_move');if(PLU){PLU.items=[];PLU.shown=true;plShow()}return 1}
  return _xa24.apply(this,arguments)};
+/* --- чат: картинку можно перетащить в окно или вставить из буфера (скриншот), она уйдёт как фото --- */
+function chImgOf(dt){var fs=dt&&dt.files?[].slice.call(dt.files):[];return fs.find(function(f){return/^image\//.test(f.type)})||null}
+function chInThread(t){return!!(UI.dm&&typeof chSendPhoto==='function'&&t&&t.closest&&t.closest('.dmbox,.dmc,.chpg'))}
+document.addEventListener('paste',function(e){try{var f=chImgOf(e.clipboardData);if(f&&chInThread(e.target)){e.preventDefault();chSendPhoto(UI.dm,f)}}catch(x){}},true);
+['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){try{if(!UI.dm||!e.dataTransfer||[].indexOf.call(e.dataTransfer.types||[],'Files')<0||!chInThread(e.target))return;e.preventDefault();var b=document.querySelector('.dmbox');if(b)b.style.outline='2px dashed var(--ac)'}catch(x){}},true)});
+['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){try{var b=document.querySelector('.dmbox');if(b&&(n==='drop'||!e.relatedTarget))b.style.outline=''}catch(x){}},true)});
+document.addEventListener('drop',function(e){try{var f=chImgOf(e.dataTransfer);if(f&&chInThread(e.target)){e.preventDefault();chSendPhoto(UI.dm,f)}}catch(x){}},true);
