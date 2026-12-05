@@ -195,3 +195,51 @@ var _xa22=xAct;xAct=function(a,D2,b){
  if(a==='clpt'){PR.chp=PR.chp||{};PR.chp[D2.id]=!PR.chp[D2.id];sp();clModal();render();return 1}
  if(a==='clft'){PR.chp=PR.chp||{};var ms=(S.projects||[]).filter(function(p){return p.fid===D2.id}),hide=ms.some(function(p){return!PR.chp[p.id]});ms.forEach(function(p){PR.chp[p.id]=hide});sp();clModal();render();return 1}
  return _xa22.apply(this,arguments)};
+/* --- «Что взять на сегодня»: подбор от ИИ --- */
+(function(){var A={
+ru:{pl_t:'Что взять на сегодня',pl_load:'Смотрю на задачи, дедлайны и календарь…',pl_err:'Не получилось, попробуй ещё раз',pl_limit:'Запросы на сегодня закончились, завтра снова',pl_busy:'ИИ сейчас занят, попробуй через минуту',pl_empty:'Брать пока нечего: нет просроченного, отложенного и близких дедлайнов',pl_nothing:'ИИ считает, что на сегодня хватит и того, что уже в плане',pl_go:'На сегодня',pl_post:'Отложить',pl_skip:'Пропустить',pl_all:'Взять всё',pl_again:'Подобрать заново',pl_src_earlier:'Не сделано раньше',pl_src_later:'Отложено',pl_src_dl:'Дедлайн',pl_src_idea:'Идея',pl_done:'Готово, предложений больше нет'},
+en:{pl_t:'What to take today',pl_load:'Looking at your tasks, deadlines and calendar…',pl_err:'Something went wrong, try again',pl_limit:'No requests left for today, back tomorrow',pl_busy:'The AI is busy, try again in a minute',pl_empty:'Nothing to suggest: no overdue, postponed or close-deadline items',pl_nothing:'The AI thinks what is already planned is enough for today',pl_go:'Today',pl_post:'Postpone',pl_skip:'Skip',pl_all:'Take all',pl_again:'Pick again',pl_src_earlier:'Not done earlier',pl_src_later:'Postponed',pl_src_dl:'Deadline',pl_src_idea:'Idea',pl_done:'Done, no more suggestions'},
+uk:{pl_t:'Що взяти на сьогодні',pl_load:'Дивлюся на завдання, дедлайни й календар…',pl_err:'Не вийшло, спробуй ще раз',pl_limit:'Запити на сьогодні закінчилися, завтра знову',pl_busy:'ШІ зараз зайнятий, спробуй за хвилину',pl_empty:'Брати поки нічого: немає простроченого, відкладеного й близьких дедлайнів',pl_nothing:'ШІ вважає, що на сьогодні досить того, що вже в плані',pl_go:'На сьогодні',pl_post:'Відкласти',pl_skip:'Пропустити',pl_all:'Взяти все',pl_again:'Дібрати наново',pl_src_earlier:'Не зроблено раніше',pl_src_later:'Відкладено',pl_src_dl:'Дедлайн',pl_src_idea:'Ідея',pl_done:'Готово, пропозицій більше немає'}};
+['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+var PLC=[],PLU=null;
+function plSkip(){try{return JSON.parse(localStorage.getItem('pl_skip|'+dayKey())||'[]')}catch(e){return[]}}
+function plSkipAdd(k){var a=plSkip();a.push(k);try{localStorage.setItem('pl_skip|'+dayKey(),JSON.stringify(a.slice(-200)))}catch(e){}}
+function plGather(){var dk=dayKey(),sk=plSkip(),L=[],n=0,have={};PLC=[];
+ var td=(S.today||[]).filter(function(t){return t.day===dk&&!tdn(t)});td.forEach(function(t){have[String(t.name).trim().toLowerCase()]=1});
+ var add=function(src,name,det,ref){var key=src+'|'+ref;if(!name||sk.indexOf(key)>-1||have[String(name).trim().toLowerCase()])return;n++;PLC.push({k:String(n),src:src,name:name,ref:ref});L.push(n+' | '+src+' | '+name+(det?' | '+det:''))};
+ (S.today||[]).filter(function(t){return t.day&&t.day<dk&&!tdn(t)}).slice(0,25).forEach(function(t){add('earlier',t.name,'с '+t.day+((t.tasks||[]).length?', подзадач '+t.tasks.length:''),t.id)});
+ (S.later||[]).slice(0,25).forEach(function(t){add('later',t.name,'',t.id)});
+ var lim=c2add(dk,7);allEv(false).filter(function(x){return!x.done&&x.d<=lim}).sort(function(a,b){return a.d<b.d?-1:1}).slice(0,15).forEach(function(x){add('dl',x.x,'срок '+x.d+(x.d<dk?' (просрочено)':'')+(x.pn?', проект '+x.pn:''),x.k+'|'+x.d+'|'+x.x)});
+ (typeof idList==='function'?idList():[]).slice(0,12).forEach(function(y){add('idea',y.t,'',y.id)});
+ var cal=[];[dk,c2add(dk,1)].forEach(function(d,i){evOcc(d).forEach(function(o){cal.push((i?'завтра ':'сегодня ')+(o.e.at||'')+' '+o.e.n)})});
+ return{cands:L.join('\n'),today:td.map(function(t){return t.name}).slice(0,25).join('; '),cal:cal.slice(0,15).join('\n')}}
+function plShow(){var h=plHtml();if(document.querySelector('#modal .dlg'))modalUpd(h);else modal(h)}
+function plHtml(){var u=PLU||{st:'load'},h='<h2 style="margin:0 30px 8px 0">'+T('pl_t')+'</h2>';
+ if(u.st==='load')return h+'<p class="muted">'+T('pl_load')+'</p>';
+ if(u.st==='err')return h+'<p class="muted">'+esc(u.msg)+'</p><div style="margin-top:10px"><button class="btn" data-act="plagain">'+T('pl_again')+'</button></div>';
+ if(u.note)h+='<p class="muted small" style="margin:0 0 10px">'+esc(u.note)+'</p>';
+ if(!u.items.length)return h+'<p class="muted">'+T(u.shown?'pl_done':'pl_nothing')+'</p><div style="margin-top:10px"><button class="btn" data-act="plagain">'+T('pl_again')+'</button></div>';
+ h+=u.items.map(function(it){var c=it.c;return'<div style="padding:10px 0;border-top:1px solid var(--bd)"><div style="display:flex;gap:8px;align-items:baseline"><b style="font-weight:500;flex:1;min-width:0">'+esc(c.name)+'</b><span class="muted small" style="white-space:nowrap">'+T('pl_src_'+c.src)+'</span></div>'+(it.why?'<div class="muted small" style="margin:2px 0 6px">'+esc(it.why)+'</div>':'')+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-act="plgo" data-k="'+c.k+'">'+T('pl_go')+'</button>'+(c.src==='idea'?'':'<button class="btn" data-act="plpost" data-k="'+c.k+'">'+T('pl_post')+'</button>')+'<button class="btn" data-act="plskip" data-k="'+c.k+'">'+T('pl_skip')+'</button></div></div>'}).join('');
+ if(u.items.length>1)h+='<div style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><button class="btn" data-act="plall">'+T('pl_all')+'</button></div>';return h}
+function plErr(er){return new Promise(function(ok){try{er.context.json().then(function(j){ok(j&&j.error)},function(){ok('x')})}catch(e){ok('x')}})}
+function plRun(){if(!ME||!sb){toast(T('need_login'));return}var g=plGather();PLU={st:'load'};plShow();
+ if(!PLC.length){PLU={st:'err',msg:T('pl_empty')};plShow();return}
+ sb.functions.invoke('plan-ai',{body:{lang:PR.lang,now:new Date().toString().slice(0,60),cands:g.cands,today:g.today,cal:g.cal}}).then(function(o){
+  if(o.error||!o.data||o.data.error){var p=o.data&&o.data.error?Promise.resolve(o.data.error):plErr(o.error||{});return p.then(function(c){PLU={st:'err',msg:T(c==='limit'?'pl_limit':c==='busy'?'pl_busy':'pl_err')};plShow()})}
+  var its=[];(o.data.picks||[]).forEach(function(p){var c=PLC.find(function(x){return x.k===p.k});if(c&&!its.some(function(i){return i.c===c}))its.push({c:c,why:p.why})});
+  PLU={st:'ok',note:o.data.note,items:its,shown:false};plShow()}).catch(function(){PLU={st:'err',msg:T('pl_err')};plShow()})}
+function plDrop(k,mark){PLU.items=PLU.items.filter(function(i){return i.c.k!==k});PLU.shown=true;plShow()}
+function plTake(c){var dk=dayKey();
+ if(c.src==='earlier'){var t=S.today.find(function(x){return x.id===c.ref});if(t)t.day=dk}
+ else if(c.src==='later'){var i=S.later.findIndex(function(x){return x.id===c.ref});if(i>-1){var l=S.later.splice(i,1)[0];l.day=dk;S.today.push(l)}}
+ else newItem({id:uid(),name:c.name,done:false,m:'check',grp:PR.tod===false?'':UI.tg,day:dk})}
+function plPost(c){if(c.src==='earlier'){var i=S.today.findIndex(function(x){return x.id===c.ref});if(i>-1){var t=S.today.splice(i,1)[0];delete t.day;S.later.push(t)}}
+ else if(c.src==='dl'){S.later.push({id:uid(),name:c.name,done:false,m:'check',tasks:[],v:0})}}
+var _td24=todayHtml;todayHtml=function(){var h=_td24.apply(this,arguments);return h.replace('<button class="icon" data-act="tdwai"',ib('plai','star','',T('pl_t'))+'<button class="icon" data-act="tdwai"')};
+var _xa24=xAct;xAct=function(a,D2,b){
+ if(a==='plai'||a==='plagain'){plRun();return 1}
+ if(a==='plgo'||a==='plpost'||a==='plskip'){var c=PLC.find(function(x){return x.k===D2.k});if(!c||!PLU||!PLU.items)return 1;
+  if(a==='plgo')mut(function(){plTake(c)},'h_move');else if(a==='plpost'){mut(function(){plPost(c)},'h_move');plSkipAdd(c.src+'|'+c.ref)}else plSkipAdd(c.src+'|'+c.ref);
+  plDrop(c.k);return 1}
+ if(a==='plall'){var its=PLU&&PLU.items?PLU.items.slice():[];if(its.length)mut(function(){its.forEach(function(i){plTake(i.c)})},'h_move');if(PLU){PLU.items=[];PLU.shown=true;plShow()}return 1}
+ return _xa24.apply(this,arguments)};
