@@ -544,6 +544,61 @@ html:not(.dkm).glassc .tk{background:color-mix(in srgb,var(--cd) 55%,transparent
 .vqp .vqt{flex:1;min-width:0;line-height:1.3;color:var(--tx)}.vqp .vqt b{font-weight:600}
 .vqb{flex:none;border:0;border-radius:12px;height:36px;padding:0 12px;background:var(--tr);color:var(--tx);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:center}.vqb.on{background:var(--tx);color:var(--bg)}
 #vqc .vqp.er{flex-wrap:wrap}#vqc .vqp.er .vqt{flex:1 1 150px}#vqc .vqp.er .vqb{flex:0 0 auto}body.vrecing #vqc{display:none}@keyframes vspin{to{transform:rotate(360deg)}}</style>
+<style>
+/* v21: меню плюса */
+body.isbeta .fabs .pill{flex-direction:column;gap:6px}
+body.isbeta .fabs .pill .sep,body.isbeta .fabs .pill .sep.vs{display:none!important}
+body.isbeta .fabs .pill .fabadd{background:transparent!important;color:inherit!important}
+@media(max-width:899px){body.isbeta .fabs{flex-direction:row!important;align-items:center!important;gap:10px}body.isbeta .fabs .pill{flex-direction:row;padding:5px;margin:0}}
+/* композер над нижним меню, меню остаётся */
+@media(max-width:899px){body.isbeta .cmp.tdc,html.kb body.isbeta .cmp.tdc{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+html.kb body.isbeta #nav{display:flex!important;transform:translate(-50%,calc(-1*var(--kbo,0px)))}body.isbeta .cmpsp{height:150px!important}}
+.cmxr{margin-top:6px}.cmf{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu);flex:1 1 90px;min-width:0}.cmf input{font:inherit;font-size:15px;color:var(--tx);background:var(--tr);border:0;border-radius:12px;padding:7px 8px;min-width:0;width:100%;box-sizing:border-box}
+/* фокус: верхний значок остаётся нажимаемым, строки не слипаются */
+body.fcm #app button[data-act=fcm]{pointer-events:auto!important}
+body.fcm #app .tk,body.fcm #app .sk{margin:4px 0!important}body.fcm #app .sk{padding:4px 6px}
+/* карточка задачи в правке: вес слева от удаления, время суток строкой ниже */
+.ti:has(>.edr){display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ti:has(>.edr)>.tr1:first-child,.ti:has(>.edr)>.bar,.ti:has(>.edr)>.sk,.ti:has(>.edr)>.rxb{flex:1 1 100%;min-width:0}
+.ti:has(>.edr)>*{order:10}.ti:has(>.edr)>.tr1:first-child{order:0}.ti:has(>.edr)>.bar{order:8}.ti:has(>.edr)>.sk{order:9}.ti:has(>.edr) .skr{flex-wrap:wrap;gap:4px 6px}.ti:has(>.edr) .skr .fi.tn{flex:1 1 70px;min-width:0}.ti:has(>.edr) .skr .icon{width:34px;height:34px}.ti:has(>.edr) .skr .tskw{margin-left:auto}.ti:has(>.edr)>.edr{display:contents}.ti:has(>.edr)>.edr>span:empty,.ti:has(>.edr)>.edr>span[style*=margin-right]{display:none}
+.ti:has(>.edr)>.edr .pct{order:1;min-width:40px;font-size:18px}
+.ti:has(>.edr)>.acts{margin:0!important;display:flex;gap:2px}.ti:has(>.edr)>.acts:has([data-act=tdw]){order:2;padding-left:10px;border-left:1px solid var(--bd)}
+.ti:has(>.edr)>.edr [data-act=tdlater]{order:3;margin-left:auto}.ti:has(>.edr)>.edr [data-act=tddel]{order:4}
+.ti:has(>.edr)>.acts:has([data-act=tdgrp]){order:2;flex:0 0 auto}
+.tskw{flex:none}.skr .wtm{margin-left:6px;opacity:.75;display:inline-flex}
+/* подсказка при долгом нажатии */
+#lpt{position:fixed;z-index:100002;max-width:min(260px,calc(100vw - 16px));padding:7px 12px;border-radius:12px;background:var(--tx);color:var(--bg);font-size:14px;line-height:1.25;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:lpt .12s ease-out}@keyframes lpt{from{opacity:0;transform:translateY(4px)}}
+/* картинка в чате: системное меню (сохранить, поделиться) */
+#chlb,#chlb img{-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important}
+#chlb .chsh2{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:14px;background:rgba(255,255,255,.16);color:#fff}
+</style>
+<style>.wtx{display:none!important}.wtb{width:auto!important;padding:0 6px 0 10px!important;gap:2px;display:inline-flex;align-items:center}.wtb .wtcv{width:14px;height:14px;opacity:.6}
+#wtpop{position:fixed;z-index:100003;min-width:200px;padding:6px;border-radius:16px;background:var(--cd);box-shadow:0 12px 34px rgba(0,0,0,.3),0 0 0 1px var(--bd);display:flex;flex-direction:column;gap:2px}
+.wtpi{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;text-align:left}.wtpi.on{background:var(--tx);color:var(--bg)}</style>
+<style>
+/* классический вид: один сплошной лист, строки разделены линиями, острые углы, без стекла и теней */
+body.classic{background:var(--bg)!important;background-image:none!important}
+body.classic #bgi,body.classic .grainl,body.classic #grain{display:none!important}
+body.classic #app{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:16px 18px 22px;margin-top:6px}
+body.classic .card,body.classic .ovc,body.classic .fc,body.classic .hint,body.classic .glassc .card{background:transparent!important;border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0!important;padding:16px 2px!important}
+body.classic #app>.card:first-of-type,body.classic .top+.card{border-top:0!important}
+body.classic .ti,body.classic .st,body.classic .tk,body.classic .sk,body.classic .ev{background:transparent!important;border:0!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;animation:none}
+body.classic .arow,body.classic .pill,body.classic .seg,body.classic .dlg,body.classic #modal .dlg{border-radius:6px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.classic .pill{background:transparent!important;border:1px solid var(--bd)!important}
+body.classic .icon,body.classic .btn,body.classic .seg button,body.classic .fi,body.classic .ain{border-radius:6px!important}
+body.classic .bar,body.classic .bar i{border-radius:2px!important}
+body.classic #nav{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:0!important;border:0!important;border-top:1px solid var(--bd)!important;box-shadow:none!important;background:var(--cd)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+body.classic #nav>*{flex:1}
+body.classic .top.stk,body.classic .tbx{border-radius:6px!important}
+body.classic .fab{border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+body.classic .fabs .pill{background:var(--cd)!important}
+body.classic #toast,body.classic .vqp,body.classic #vrec,body.classic #wtpop,body.classic #lpt{border-radius:6px!important}
+body.classic #side{border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--bd)}
+body.classic .h1,body.classic h1{letter-spacing:0}
+html.kb body.classic #nav{transform:translateY(calc(-1*var(--kbo,0px)))}
+</style>
+<style>.wtpi svg.i{flex:none;width:20px;height:20px}.seg .wtb{width:auto!important;border-radius:inherit}.wtb svg.i{width:20px;height:20px}.wtb .wtcv{width:14px!important;height:14px!important}</style>
+<style>.dgin{outline:2.5px solid var(--ac)!important;outline-offset:2px;background:color-mix(in srgb,var(--ac) 14%,transparent)!important}</style>
 </head>
 <body>
 <div id="bgi"></div>
@@ -614,7 +669,7 @@ html.fw1 *{font-weight:600!important}html.fw2 *{font-weight:800!important}
 <style>.rw.ro input[type=range]{pointer-events:none;opacity:1}.rw.ro input[type=range]:disabled{opacity:1}</style>
 <style>.brand,.vlogo{font-family:"Unbounded","Montserrat",sans-serif!important;font-weight:600}</style>
 <style>.inst{display:flex;gap:12px;align-items:center;padding:8px 0}.inst .it{width:46px;height:46px;border-radius:14px;background:var(--tr);display:flex;align-items:center;justify-content:center;flex:none}.inst .it svg{width:24px;height:24px}.inst .itx{font-size:15px;line-height:1.35;min-width:0}.inst .itx b{font-weight:600}</style>
-<style>#modal .seg.fit>button{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,2.9vw)}#modal .dlg h2{overflow-wrap:anywhere}</style>
+<style>#modal .seg.fit>button{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,2.6vw)}#modal .dlg h2{overflow-wrap:anywhere}</style>
 <style>@media(max-width:899px){#mtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;transition:transform .25s ease,opacity .2s}#mtop.mth:not(.qo){transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none}}</style>
 <style>@media(max-width:899px){#mtop{z-index:40;padding:14px 0 6px;margin-bottom:4px}.stk{top:calc(env(safe-area-inset-top,0px) + 74px);transition:top .25s ease}body.mth .stk{top:env(safe-area-inset-top,0px)}}</style>
 <style>@media(max-width:899px){#mtop{padding:6px 8px;margin:8px 0 10px;border-radius:24px;background:color-mix(in srgb,var(--cd) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh)}#mtop.mth:not(.qo){transform:translateY(calc(-100% - 40px))}.stk{top:calc(env(safe-area-inset-top,0px) + 84px)}body.mth .stk{top:env(safe-area-inset-top,0px)}}</style>
@@ -939,6 +994,16 @@ body.fcm #app .fcsel{background-color:rgba(127,127,127,.16)!important;box-shadow
 }
 body:has(#fcv[style*="flex"]){background:var(--bg,#000)}
 body:has(#fcv[style*="flex"])>*:not(#fcv):not(#modal):not(#toast):not(#upbar):not(#fci):not(script):not(style){visibility:hidden!important}
+</style>
+<style>
+@media (min-aspect-ratio:1/1){
+ #fcv .fcrt:has(#fcfi:empty){justify-content:safe center;height:min(94vh,100%)}
+ #fcv .fcrt:has(#fcfi:empty) #fcpm{flex:1 1 auto;justify-content:center;min-height:0;max-height:100%}
+ #fcv .fcrt:has(#fcfi:empty) #fcpm .fcit{max-height:none!important;flex:0 1 auto;justify-content:safe center;overflow-y:auto}
+ #fcv .fcrt:has(#fcfi:empty) #fcpm .fcit:has(.fcg:nth-child(2)),#fcv .fcrt:has(#fcfi:empty) #fcpm .fcit:has(.fcir:nth-child(4)){flex:1 1 auto}
+ #fcv .fcrt:has(#fcfi:empty) #fcpm .fcg{flex:1 1 auto;justify-content:space-around}
+ #fcv .fcrt:has(#fcfi:empty) #fcpm .fcg>.fcir{flex:1 1 auto}
+}
 </style>
 <style>
 #modal .scrim{z-index:9400!important}

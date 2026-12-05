@@ -90,23 +90,24 @@ var _im55=idModal;idModal=function(x){var r=_im55.apply(this,arguments);var m=do
 /* ---- голосовое управление: изменить или добавить в существующее ---- */
 P.micc='<rect x="8" y="3" width="6" height="10" rx="3"/><path d="M4 10a6 6 0 0 0 9.5 4.9M11 17v4M19 3v5M16.5 5.5h5"/>';
 (function(){var A={ru:{vc_ctl:'Голосовое управление',vc_ed:'Готово: {0}',vc_ednone:'Не нашёл, что изменить'},en:{vc_ctl:'Voice control',vc_ed:'Done: {0}',vc_ednone:'Could not find what to change'},uk:{vc_ctl:'Голосове керування',vc_ed:'Готово: {0}',vc_ednone:'Не знайшов, що змінити'}};for(var l in A)Object.assign(D[l],A[l])})();
-function vcTree(){var L=[],q=function(o){return(o.m==='slider'?' | slider v='+(o.v||0):' | check')},ex=function(o){return(o.at?' | at='+o.at+(o.to?'-'+o.to:''):'')+(o.dl?' | dl='+o.dl:'')+(o.day&&o.day>dayKey()?' | day='+o.day:'')};
+function vcTree(){var L=[],q=function(o){return(o.m==='slider'?' | slider v='+(o.v||0):' | check')+(o.w?' | w='+o.w:'')},ex=function(o){return(o.grp?' | part='+o.grp:'')+(o.at?' | at='+o.at+(o.to?'-'+o.to:''):'')+(o.dl?' | dl='+o.dl:'')+(o.day&&o.day>dayKey()?' | day='+o.day:'')};
  var dk=dayKey();(S.today||[]).filter(function(t){return t.day>dk||t.day===dk||(!t.done&&(!t.day||t.day<=dk))}).slice(0,50).forEach(function(t){L.push('['+t.id+'] task | '+t.name+q(t)+ex(t)+(t.done?' | done':'')+(t.day&&t.day<dk&&!t.done?' | earlier':''));(t.tasks||[]).slice(0,25).forEach(function(u){L.push('  ['+u.id+'] sub | '+u.name+q(u)+(u.d?' | done':''))})});
  (S.later||[]).slice(0,40).forEach(function(t){L.push('['+t.id+'] task | '+t.name+q(t)+' | later')});
  (S.projects||[]).filter(function(p){return!p.arch}).slice(0,25).forEach(function(p){L.push('['+p.id+'] project | '+p.name+(p.dl?' | dl='+p.dl:''));(p.stages||[]).slice(0,30).forEach(function(st){L.push('  ['+st.id+'] stage | '+st.name+q(st)+(st.dl?' | dl='+st.dl:'')+(st.d?' | done':''));(st.tasks||[]).slice(0,25).forEach(function(u){L.push('    ['+u.id+'] step | '+u.name+q(u)+(u.dl?' | dl='+u.dl:'')+(u.d?' | done':''))})})});
- var t=L.join('\n');return t.length>8800?t.slice(0,8800):t}
+ var t=L.join('\n');return t.length>11000?t.slice(0,11000):t}
 function vcFindId(id){var r=null;if(!id)return r;(S.later||[]).forEach(function(t){if(t.id===id)r={o:t,k:'task',a:S.later}});(S.today||[]).forEach(function(t){if(t.id===id)r={o:t,k:'task',a:S.today};(t.tasks||[]).forEach(function(u){if(u.id===id)r={o:u,k:'sub',a:t.tasks,p:t}})});(S.projects||[]).forEach(function(p){if(p.id===id)r={o:p,k:'project',a:S.projects};(p.stages||[]).forEach(function(st){if(st.id===id)r={o:st,k:'stage',a:p.stages,p:p};(st.tasks||[]).forEach(function(u){if(u.id===id)r={o:u,k:'step',a:st.tasks,p:st}})})});return r}
 var VH=[];try{VH=JSON.parse(localStorage.getItem('vc_hist')||'[]')}catch(e){VH=[]}
 function vcHSave(){try{localStorage.setItem('vc_hist',JSON.stringify(VH.slice(0,8)))}catch(e){}}
 function vcHist(){return VH.slice(0,5).map(function(b,i){return(i+1)+') '+b.d.join('; ')}).join('\n').slice(0,2500)}
-var VK=['name','at','to','grp','dl','m','done','d','v','day','pl'];
+var VK=['name','at','to','grp','dl','m','done','d','v','day','pl','w','arch'];
 function vcSnapO(o){var s={};VK.forEach(function(k){if(k in o)s[k]=o[k]});return s}
-function vcArrOf(r){return r.k==='task'?{k:'today'}:r.k==='sub'?{k:'tasks',p:r.p.id}:r.k==='stage'?{k:'stages',p:r.p.id}:r.k==='step'?{k:'tasks',p:r.p.id}:{k:'projects'}}
-function vcArr(d){if(d.k==='today')return S.today;if(d.k==='projects')return S.projects;var p=vcFindId(d.p);return p?p.o[d.k]:null}
+function vcArrOf(r){return r.k==='task'?{k:r.a===S.later?'later':'today'}:r.k==='sub'?{k:'tasks',p:r.p.id}:r.k==='stage'?{k:'stages',p:r.p.id}:r.k==='step'?{k:'tasks',p:r.p.id}:{k:'projects'}}
+function vcArr(d){if(d.k==='today')return S.today;if(d.k==='later')return S.later;if(d.k==='projects')return S.projects;var p=vcFindId(d.p);return p?p.o[d.k]:null}
 function vcUndoE(e){
  if(e.u==='rm'){var r=vcFindId(e.id);if(r){var i=r.a.indexOf(r.o);if(i>-1)r.a.splice(i,1)}}
  else if(e.u==='set'){var r2=vcFindId(e.id);if(r2)VK.forEach(function(k){if(k in e.old)r2.o[k]=e.old[k];else delete r2.o[k]})}
  else if(e.u==='bk'){var it=null;[S.today,S.later].forEach(function(a){var i=a.findIndex(function(x){return x.id===e.id});if(i>-1){it=a[i];a.splice(i,1)}});if(it){if(e.day==null)delete it.day;else it.day=e.day;var ar=e.w==='l'?S.later:S.today;ar.splice(Math.min(e.i,ar.length),0,it)}}
+ else if(e.u==='ordr'){var oa=vcArr(e.at);if(oa){var ix=function(o){var k=e.ids.indexOf(o.id);return k<0?1e6:k};oa.sort(function(a,b){return ix(a)-ix(b)})}}
  else if(e.u==='res'){var a=vcArr(e.at);if(a&&!a.some(function(x){return x.id===e.o.id}))a.splice(Math.min(e.i,a.length),0,e.o)}}
 async function vcTranslate(text){
  var pr=/проект|етап|этап|project|stage/i.test(text)||(typeof sec!=='undefined'&&sec==='proj'),it=[],dk=dayKey(),
@@ -130,6 +131,7 @@ function vcApply(ops){var n=0,nm='',E=[],Ds=[],und=0,pl='';
    else if(to&&to.k==='step'){lf=leaf(vcDl(x.dl));to.p.tasks.push(lf);par=to.p}
    else if(to&&to.k==='project'){lf={id:uid(),name:t,m:m,v:0,d:false,open:true,dl:vcDl(x.dl),c:Date.now(),tasks:[]};to.o.stages.push(lf);par=to.o}
    else{var at=vcT(x.at),dy=vcDl(x.day);lf={id:uid(),name:t,done:false,m:m,tasks:[],grp:vcPart(x,at),day:dayKey()};if(at)lf.at=at;if(vcDl(x.dl))lf.dl=vcDl(x.dl);if(dy&&dy>dayKey()){lf.day=dy;if(!at)lf.pl=1;pl=dy}newItem(lf)}
+   if([1,2,3].indexOf(+x.w)>-1)lf.w=+x.w;
    n++;E.push({u:'rm',id:lf.id});Ds.push('добавлено «'+t+'» ['+lf.id+']'+(par?' в «'+par.name+'» ['+par.id+']':''))}
   else if(x.op==='set'){var r=vcFindId(String(x.id||''));if(!r)return;var o2=r.o,ch=0,old=vcSnapO(o2);nm=nm||o2.name;
    if(x.name){o2.name=String(x.name).slice(0,200);ch=1}
@@ -137,6 +139,9 @@ function vcApply(ops){var n=0,nm='',E=[],Ds=[],und=0,pl='';
    if(r.k==='task'&&x.to){var t2=vcT(x.to);if(t2&&o2.at&&t2>o2.at){o2.to=t2;ch=1}}
    if(r.k==='task'&&x.day){var d2=vcDl(x.day);if(d2){o2.day=d2;if(d2>dayKey()&&!o2.at){o2.pl=1}else delete o2.pl;if(d2>dayKey())pl=d2;ch=1}}
    if(x.dl!=null&&x.dl!==''){o2.dl=x.dl==='none'?'':vcDl(x.dl);ch=1}
+   if([1,2,3].indexOf(+x.w)>-1){o2.w=+x.w;ch=1}
+   if(r.k==='task'&&x.part){if(x.part==='none'){o2.grp='';ch=1}else if('mden'.indexOf(x.part)>-1&&x.part.length===1){o2.grp=x.part;ch=1}}
+   if(r.k==='project'&&(x.arch==='yes'||x.arch==='no')){o2.arch=x.arch==='yes';ch=1}
    if(x.kind==='slider'||x.kind==='check'){o2.m=x.kind;ch=1}
    if(x.done==='yes'||x.done==='no'){var dv=x.done==='yes';if(r.k==='task')o2.done=dv;else o2.d=dv;if(o2.m==='slider')o2.v=dv?100:0;ch=1}
    if(typeof x.v==='number'&&isFinite(x.v)){o2.v=Math.max(0,Math.min(100,Math.round(x.v)));ch=1}
@@ -157,6 +162,13 @@ function vcApply(ops){var n=0,nm='',E=[],Ds=[],und=0,pl='';
     if(tt==='later'){if(src===S.later)return;E.push({u:'bk',id:t.id,w:w,i:i,day:od==null?null:od});src.splice(src.indexOf(t),1);S.later.push(t);n++}
     else{var nd=tt==='today'?dk0:yd;if(src===S.later){E.push({u:'bk',id:t.id,w:w,i:i,day:od==null?null:od});S.later.splice(S.later.indexOf(t),1);t.day=nd;S.today.push(t);n++}else{if(t.day===nd)return;E.push({u:'bk',id:t.id,w:w,i:i,day:od==null?null:od});t.day=nd;n++}}});
    if(pick.length)Ds.push('перенесено задач: '+pick.length+' ('+fr+' → '+tt+')')}
+  else if(x.op==='swap'){var ra=vcFindId(String(x.a||'')),rb=vcFindId(String(x.b||''));if(!ra||!rb||ra.a!==rb.a||ra.o===rb.o)return;var ia=ra.a.indexOf(ra.o),ib2=rb.a.indexOf(rb.o);if(ia<0||ib2<0)return;E.push({u:'ordr',at:vcArrOf(ra),ids:ra.a.map(function(y){return y.id})});ra.a[ia]=rb.o;ra.a[ib2]=ra.o;nm=nm||ra.o.name;Ds.push('поменял местами «'+ra.o.name+'» и «'+rb.o.name+'»');n++}
+  else if(x.op==='order'){var ro=vcFindId(String(x.id||''));if(!ro)return;var ar=ro.a,io=ar.indexOf(ro.o);if(io<0)return;var tp2=io;
+   if(x.pos==='first')tp2=0;else if(x.pos==='last')tp2=ar.length-1;else if(x.pos==='up')tp2=Math.max(0,io-1);else if(x.pos==='down')tp2=Math.min(ar.length-1,io+1);
+   else if(x.pos==='before'||x.pos==='after'){var rr=vcFindId(String(x.ref||''));if(!rr||rr.a!==ar||rr.o===ro.o)return;var ir=ar.indexOf(rr.o);tp2=x.pos==='before'?(io<ir?ir-1:ir):(io<ir?ir:ir+1)}else return;
+   if(tp2===io)return;E.push({u:'ordr',at:vcArrOf(ro),ids:ar.map(function(y){return y.id})});ar.splice(io,1);ar.splice(tp2,0,ro.o);nm=nm||ro.o.name;Ds.push('переставлено «'+ro.o.name+'» ('+x.pos+')');n++}
+  else if(x.op==='dup'){var rd=vcFindId(String(x.id||''));if(!rd)return;var cp=JSON.parse(JSON.stringify(rd.o));(function rid(o){o.id=uid();(o.tasks||[]).forEach(rid);(o.stages||[]).forEach(rid)})(cp);rd.a.splice(rd.a.indexOf(rd.o)+1,0,cp);E.push({u:'rm',id:cp.id});nm=nm||cp.name;Ds.push('скопировано «'+cp.name+'» ['+cp.id+']');n++}
+  else if(x.op==='newp'&&x.name){var np={id:uid(),name:String(x.name).slice(0,200),desc:'',dl:vcDl(x.dl),v:0,c:Date.now(),lc:Date.now(),notes:[],stages:(Array.isArray(x.stages)?x.stages:[]).slice(0,20).map(function(sn){return{id:uid(),name:String(sn).slice(0,200),m:'check',v:0,d:false,open:false,dl:'',c:Date.now(),tasks:[]}})};S.projects.push(np);E.push({u:'rm',id:np.id});nm=nm||np.name;Ds.push('создан проект «'+np.name+'» ['+np.id+']');n++}
   else if(x.op==='del'){var r3=vcFindId(String(x.id||''));if(r3){var i=r3.a.indexOf(r3.o);if(i>-1){nm=nm||r3.o.name;E.push({u:'res',at:vcArrOf(r3),i:i,o:JSON.parse(JSON.stringify(r3.o))});Ds.push('удалено «'+r3.o.name+'»');r3.a.splice(i,1);n++}}}})},'h_edit',[nm]);
  if(E.length){VH.unshift({e:E,d:Ds});VH=VH.slice(0,8);vcHSave()}
  toast(und&&n===und?T('vc_und'):pl?T('vc_pl',fmtD(pl)):n?T('vc_ed',n):T('vc_ednone'))}
