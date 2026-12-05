@@ -121,7 +121,7 @@ var _xv29=xAct;xAct=function(a,D2,b){if(a==='tdiv'&&D2.v){UI.tdiv=D2.v;modal(tdS
 function mcls(){var o=fsx();return(o.st?'':' nost')+(o.tk?'':' notk')}
 function duoMine(){var dk=dayKey(),its=S.today.filter(function(x){return x.day===dk}),pc=todayPct(),o2=fsx(),n=streakN(),
  dt=new Date(Date.now()-6*36e5).toLocaleDateString(PR.lang,{day:'numeric',month:'short'}),dg='';
- if(its.length){var fp={id:'tdm',seg:1,stages:its.map(function(x,i){return{id:'m'+i,name:x.name,m:'slider',v:tpr(x),tasks:[],ww:WV[x.w||2]||2}})};dg=o2.v==='pie'?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':barP(fp)}else dg=bar('zt',pc);
+ if(its.length){var fp={id:'tdm',seg:1,stages:its.map(function(x,i){return{id:'m'+i,name:x.name,m:'slider',v:tpr(x),tasks:[],ww:twx(x)}})};dg=o2.v==='pie'?'<div class="pieleg">'+pieEl(fp,'',0)+'</div>':barP(fp)}else dg=bar('zt',pc);
  return'<div class="card tdf mc"><div class="pgh"><span style="display:flex;align-items:center;gap:10px;min-width:0">'+meAv(1)+'<b style="min-width:0;overflow-wrap:anywhere">'+esc(myName())+'</b></span><span class="bigpct" style="font-size:34px;margin-left:auto">'+pc+'%</span></div><div class="tdsub"><span class="muted small">'+I('today',14)+' '+T('today')+' · '+dt+(n>=2?' · 🔥 '+n+' '+T('streak_d'):'')+'</span><span class="sp"></span></div>'+dg+'</div>'}
 var _tc21=todayCard;todayCard=function(a,b,c){return UI.dmini?'':_tc21(a,b,c)};
 var _td21=todayHtml;todayHtml=function(){
