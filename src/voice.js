@@ -20,9 +20,10 @@ async function vcQuota(){try{var o=await sb.functions.invoke('voice-ai',{body:{q
  if(VX&&!d.owner){var cap=Math.min(VC_MAX,d.left);if(cap<10){toast(T('vc_lim'));vcStop(false);return}VX.cap=cap;clearTimeout(VX.to);VX.to=setTimeout(function(){vcStop(true)},Math.max(0,cap*1000-(Date.now()-VX.t0)))}}}catch(e){}}
 async function vcSend(blob,mt,ctx,dur){
  var b64=await new Promise(function(res){var r=new FileReader();r.onloadend=function(){res(String(r.result).split(',')[1]||'')};r.readAsDataURL(blob)});
- var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode,dur:dur,now:vcNow(),stages:ctx.stages,tree:ctx.tree,hist:ctx.mode==='edit'?vcHist():''}})}catch(e){toast(T('vc_err'));return}
+ var out;try{out=await sb.functions.invoke('voice-ai',{body:{audio:b64,mime:mt,mode:ctx.mode==='fb'?'note':ctx.mode,dur:dur,now:vcNow(),stages:ctx.stages,tree:ctx.tree,hist:ctx.mode==='edit'?vcHist():''}})}catch(e){toast(T('vc_err'));return}
  var d=out.data,er=out.error;
  if(er){var m='';try{var j=await er.context.json();m=j.error}catch(e){}toast(T(m==='no_key'?'vc_nokey':m==='limit'?'vc_lim':m==='busy'?'vc_busy':'vc_err'));return}
+ if(ctx.mode==='fb'&&typeof fbAdd==='function'){fbAdd(d);return}
  if(ctx.mode==='edit'){var ops=(d&&d.ops)||[];if(!ops.length&&d&&d.text&&/перев[еёо]д|переклад|translate/i.test(d.text)){await vcTranslate(d.text);return}if(!ops.length){toast(T('vc_ednone'));return}vcApply(ops);return}
  var it=(d&&d.items)||[];if(!it.length){toast(T(d&&d.empty?'vc_none':'vc_err'));return}
  var tl=d.left!=null&&!(VQ&&VQ.owner)?' · '+T('vc_left',vcFmt(d.left)):'';if(VQ&&d.left!=null){VQ.left=d.left;if(VQ.owner)VQ.key_left=Math.max(0,VQ.key_left-(d.charged||0))}
@@ -47,7 +48,7 @@ function vcLevel(){var ac=VX.ac;if(ac.state!=='running'){try{ac.resume()}catch(e
 async function vcStart(btn){
  if(VX)return;
  if(!ME||!sb){vcTip(false);return}if(!vcSeen()){VCB=btn;vcMark();vcTip(true);return}
- var ain=btn.parentNode.querySelector('.ain'),a=ain&&ain.dataset.act,ctx={mode:btn.dataset.ctl?'edit':btn.dataset.note?'note':(btn.dataset.idea||a==='idin')?'idea':a==='sadd'?'stages':a==='tadd'?'tasks':'today',cal:!!btn.dataset.cal,p:ain&&ain.dataset.p,s:ain&&ain.dataset.s};if(ctx.mode==='edit')ctx.tree=vcTree();if(ctx.mode==='stages'){var pr0=S.projects.find(function(q){return q.id===ctx.p});ctx.stages=pr0?pr0.stages.map(function(q){return q.name}):[]}
+ var ain=btn.parentNode.querySelector('.ain'),a=ain&&ain.dataset.act,ctx={mode:btn.dataset.fb?'fb':btn.dataset.ctl?'edit':btn.dataset.note?'note':(btn.dataset.idea||a==='idin')?'idea':a==='sadd'?'stages':a==='tadd'?'tasks':'today',cal:!!btn.dataset.cal,p:ain&&ain.dataset.p,s:ain&&ain.dataset.s};if(ctx.mode==='edit')ctx.tree=vcTree();if(ctx.mode==='stages'){var pr0=S.projects.find(function(q){return q.id===ctx.p});ctx.stages=pr0?pr0.stages.map(function(q){return q.name}):[]}
  var AC0=null;try{AC0=new (window.AudioContext||window.webkitAudioContext)();AC0.resume()}catch(e){AC0=null}
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{AC0&&AC0.close()}catch(e2){}toast(T('vc_mic'));return}
  var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm',mr,ch=[];
