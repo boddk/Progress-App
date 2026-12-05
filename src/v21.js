@@ -107,3 +107,22 @@ var _dgm22=dgMv;dgMv=function(e){_dgm22.apply(this,arguments);try{if(!DG||!/^k\|
  cs.forEach(function(c){var r=c.getBoundingClientRect();if(e.clientY>r.top+r.height*.3&&e.clientY<r.bottom-r.height*.3&&e.clientX>=r.left&&e.clientX<=r.right){DG.into=c;c.classList.add('dgin')}});
  if(DG.into){DG.t=null;return}DG.t=t;DG.after=af;DG.out=1}catch(x){console.log('skout',x)}};
 var _ed22=endDrag;endDrag=function(ok){var d=DG;if(d&&/^k\|/.test(d.g)&&ok&&(d.out||d.into)){var tg=d.into||d.t,tid=tg&&tg.dataset.di,af=d.after,into=!!d.into,sid=d.g.split('|')[1],i=d.id;dgClearIn();_ed22.call(this,false);skOut(sid,i,tid,af,into);return}dgClearIn();return _ed22.apply(this,arguments)};
+/* --- карточка «Разработчик» в настройках (только владелец) --- */
+var DVD=null,DVT=0,DVL=0,DVS=null;
+function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function dvBar(p,c){p=Math.max(0,Math.min(100,p));return'<div style="height:6px;border-radius:3px;background:rgba(127,127,127,.22);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+p+'%;background:'+(c||'var(--ac)')+'"></div></div>'}
+function dvRow(a,b){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0"><span class="muted small">'+esc(a)+'</span><span style="text-align:right">'+esc(b)+'</span></div>'}
+function devCard(){if(typeof fbOwner!=='function'||!fbOwner())return'';var d=DVD,h='<div class="card" id="dvc" style="padding:16px 18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="display:flex">'+I('gear',22)+'</span><b style="font-weight:500;flex:1">Разработчик</b><button class="icon" data-act="dvref" title="Обновить" aria-label="Обновить">'+I('refresh',18)+'</button></div>';
+ if(!d){h+='<div class="muted small">'+(DVL?'Не удалось получить данные':'Загружаю…')+'</div></div>';if(!DVL||Date.now()-DVT>30000)dvLoad();return h}
+ var vl=Math.max(0,d.day_total-d.voice_all),us=d.voice_users||[],oth=us.reduce(function(a,x){return a+x.s},0);
+ h+='<div class="muted small" style="margin-bottom:2px">Память Supabase</div>'+dvRow('База',dvMb(d.db_bytes)+' из '+dvMb(d.db_limit))+dvBar(d.db_bytes/d.db_limit*100)
+ +(d.tables||[]).slice(0,4).map(function(t){return dvRow(t.n,dvMb(t.b))}).join('')+dvRow('Пользователей',String(d.users))+dvRow('Очередь голоса',String(d.jobs))
+ +'<div class="muted small" style="margin:10px 0 2px">Голос сегодня</div>'+dvRow('Всего использовано',Math.round((d.day_total-vl)/60)+' мин из '+Math.round(d.day_total/60))+dvBar((d.day_total-vl)/d.day_total*100)+dvRow('Ты',Math.round(Math.max(0,d.voice_all-oth)/60)+' мин')+dvRow('Остальные ('+us.length+' чел.)',Math.round(oth/60)+' мин')+dvRow('В этот час',Math.round(d.voice_hour/60)+' мин из '+Math.round(d.hour_total/60))
+ +us.map(function(x){return dvRow('@'+x.u,Math.round(x.s/60)+' мин')}).join('')
+ +((d.days||[]).length?'<div class="muted small" style="margin:10px 0 2px">Голос по дням (всего / остальные)</div>'+d.days.map(function(x){return dvRow(x.d.slice(5),Math.round(x.s/60)+' / '+Math.round(x.o/60)+' мин')}).join(''):'')
+ +'<div class="muted small" style="margin:10px 0 2px">Приложение</div>'+dvRow('Версия',VER+' · сборка '+REV)+dvRow('Заметки разработчика',String((typeof fbList==='function'?fbList():[]).length))+(DVS?dvRow('Память на устройстве',DVS):'')+'</div>';
+ if(Date.now()-DVT>60000)dvLoad();return h}
+function dvLoad(){if(DVL&&Date.now()-DVL<5000)return;DVL=Date.now();try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(function(e){DVS=dvMb(e.usage||0)+' из '+dvMb(e.quota||0)})}catch(x){}
+ sb.functions.invoke('dev-info',{body:{}}).then(function(o){if(o&&o.data&&o.data.db_bytes!=null){DVD=o.data;DVT=Date.now()}var e=document.getElementById('dvc');if(e)e.outerHTML=devCard()}).catch(function(){})}
+var _vcc3=vcCard;vcCard=function(){return _vcc3.apply(this,arguments)+devCard()};
+var _xa21=xAct;xAct=function(a,D2,b){if(a==='dvref'){DVT=0;DVL=0;DVD=null;var e=document.getElementById('dvc');if(e)e.outerHTML=devCard();return}return _xa21.apply(this,arguments)};
