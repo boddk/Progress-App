@@ -112,17 +112,47 @@ var DVD=null,DVT=0,DVL=0,DVS=null;
 function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
 function dvBar(p,c){p=Math.max(0,Math.min(100,p));return'<div style="height:6px;border-radius:3px;background:rgba(127,127,127,.22);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+p+'%;background:'+(c||'var(--ac)')+'"></div></div>'}
 function dvRow(a,b){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0"><span class="muted small">'+esc(a)+'</span><span style="text-align:right">'+esc(b)+'</span></div>'}
-function devCard(){if(typeof fbOwner!=='function'||!fbOwner())return'';var d=DVD,h='<div class="card" id="dvc" style="padding:16px 18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="display:flex">'+I('gear',22)+'</span><b style="font-weight:500;flex:1">Разработчик</b><button class="icon" data-act="dvref" title="Обновить" aria-label="Обновить">'+I('refresh',18)+'</button></div>';
- if(!d){h+='<div class="muted small">'+(DVL?'Не удалось получить данные':'Загружаю…')+'</div></div>';if(!DVL||Date.now()-DVT>30000)dvLoad();return h}
- var vl=Math.max(0,d.day_total-d.voice_all),us=d.voice_users||[],oth=us.reduce(function(a,x){return a+x.s},0);
- h+='<div class="muted small" style="margin-bottom:2px">Память Supabase</div>'+dvRow('База',dvMb(d.db_bytes)+' из '+dvMb(d.db_limit))+dvBar(d.db_bytes/d.db_limit*100)
- +(d.tables||[]).slice(0,4).map(function(t){return dvRow(t.n,dvMb(t.b))}).join('')+dvRow('Пользователей',String(d.users))+dvRow('Очередь голоса',String(d.jobs))
- +'<div class="muted small" style="margin:10px 0 2px">Голос сегодня</div>'+dvRow('Всего использовано',Math.round((d.day_total-vl)/60)+' мин из '+Math.round(d.day_total/60))+dvBar((d.day_total-vl)/d.day_total*100)+dvRow('Ты',Math.round(Math.max(0,d.voice_all-oth)/60)+' мин')+dvRow('Остальные ('+us.length+' чел.)',Math.round(oth/60)+' мин')+dvRow('В этот час',Math.round(d.voice_hour/60)+' мин из '+Math.round(d.hour_total/60))
- +us.map(function(x){return dvRow('@'+x.u,Math.round(x.s/60)+' мин')}).join('')
- +((d.days||[]).length?'<div class="muted small" style="margin:10px 0 2px">Голос по дням (всего / остальные)</div>'+d.days.map(function(x){return dvRow(x.d.slice(5),Math.round(x.s/60)+' / '+Math.round(x.o/60)+' мин')}).join(''):'')
- +'<div class="muted small" style="margin:10px 0 2px">Приложение</div>'+dvRow('Версия',VER+' · сборка '+REV)+dvRow('Заметки разработчика',String((typeof fbList==='function'?fbList():[]).length))+(DVS?dvRow('Память на устройстве',DVS):'')+'</div>';
- if(Date.now()-DVT>60000)dvLoad();return h}
+/* --- вкладка «Разработчик» в настройках (только владелец): отдельные карточки --- */
+var DVD=null,DVT=0,DVL=0,DVS=null,DVDAY=28800,DVHR=7200,DVC=['#e8963a','#5b8def','#4cae7a','#c46bd6','#e5646e','#8a8f98'];
+function dvMb(b){return b>=1048576?(b/1048576).toFixed(b>=1.05e7?0:1)+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function dvLs(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function dvSs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function dvBar(p,c){p=Math.max(0,Math.min(100,p));return'<div style="height:6px;border-radius:3px;background:rgba(127,127,127,.22);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+p+'%;background:'+(c||'var(--ac)')+'"></div></div>'}
+function dvRow(a,b,c){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0;align-items:center"><span class="muted small" style="display:flex;align-items:center;gap:7px">'+(c?'<i style="width:9px;height:9px;border-radius:50%;background:'+c+';display:inline-block"></i>':'')+esc(a)+'</span><span style="text-align:right">'+esc(b)+'</span></div>'}
+function dvHead(ic,t,extra){return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="display:flex">'+I(ic,22)+'</span><b style="font-weight:500;flex:1">'+esc(t)+'</b>'+(extra||'')+'</div>'}
+function dvSegs(d){var t=(d.tables||[]).slice(0,5),s=t.reduce(function(a,x){return a+x.b},0),r=t.map(function(x,i){return{n:x.n,b:x.b,c:DVC[i]}});if(d.db_bytes>s)r.push({n:'прочее',b:d.db_bytes-s,c:DVC[5]});return r}
+function dvMem(d){var pie=dvLs('dv_v')==='pie',col=dvLs('dv_s')!=='0',sg=dvSegs(d),lim=d.db_limit,pc=Math.round(d.db_bytes/lim*1000)/10,vis='';
+ if(pie){var o=0,cs='';(col?sg:[{b:d.db_bytes,c:'var(--ac)'}]).forEach(function(x){var p=x.b/lim*100;cs+='<circle r="15.9155" cx="21" cy="21" fill="none" stroke="'+x.c+'" stroke-width="6" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 21 21)"/>';o+=p});
+  vis='<div style="position:relative;width:150px;height:150px;margin:6px auto 10px"><svg viewBox="0 0 42 42" width="150" height="150"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="rgba(127,127,127,.22)" stroke-width="6"/>'+cs+'</svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px">'+pc+'%</span></div>'}
+ else vis='<div style="display:flex;height:10px;border-radius:5px;background:rgba(127,127,127,.22);overflow:hidden;margin:8px 0 12px">'+(col?sg:[{b:d.db_bytes,c:'var(--ac)'}]).map(function(x){return'<div style="height:100%;width:'+(x.b/lim*100)+'%;background:'+x.c+'"></div>'}).join('')+'</div>';
+ var ctl='<span class="pill">'+ib('dvv',pie?'bar':'pie','',T(pie?'view_bar':'view_pie'))+'<span class="sep"></span>'+ib('dvs','seg','',T('by_stages'),col?'on':'')+'</span>';
+ return'<div class="card" style="padding:16px 18px">'+dvHead('gear','Память Supabase',ctl)+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">'+dvMb(d.db_bytes)+'</span><span class="muted small">из '+dvMb(lim)+'</span></div>'+vis
+ +(col?sg.map(function(x){return dvRow(x.n,dvMb(x.b),x.c)}).join(''):'')+dvRow('Пользователей',String(d.users))+'</div>'}
+function dvVoice(d){var us=d.voice_users||[],oth=us.reduce(function(a,x){return a+x.s},0),used=d.voice_all,left=Math.max(0,DVDAY-used),hl=Math.max(0,DVHR-d.voice_hour),m=function(x){return Math.round(x/60)};
+ return'<div class="card" style="padding:16px 18px">'+dvHead('mic','Голос, лимит на сегодня')+'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px">осталось '+m(left)+' мин</span><span class="muted small">из '+m(DVDAY)+'</span></div>'+dvBar(used/DVDAY*100)
+ +dvRow('В этот час осталось',m(hl)+' мин из '+m(DVHR))+dvRow('Потратил ты',m(Math.max(0,used-oth))+' мин')+dvRow('Потратили другие ('+us.length+' чел.)',m(oth)+' мин')+us.map(function(x){return dvRow('@'+x.u,m(x.s)+' мин')}).join('')
+ +'<div class="muted small" style="margin-top:6px">Это реальный потолок бесплатного плана Groq: 480 минут в сутки и 120 в час.</div></div>'}
+function dvDays(d){var m=function(x){return Math.round(x/60)};if(!(d.days||[]).length)return'';return'<div class="card" style="padding:16px 18px">'+dvHead('cal','Кто сколько тратил по дням')+d.days.map(function(x){return dvRow(x.d.slice(8,10)+'.'+x.d.slice(5,7)+' · '+m(x.s)+' мин','ты '+m(Math.max(0,x.s-x.o))+' · другие '+m(x.o))}).join('')+'</div>'}
+function dvInner(){var d=DVD,h='<div class="top sbar">'+ib('dvback','back','',T('settings'))+'<b>Разработчик</b>'+ib('dvref','refresh','',T('undo'))+'</div>';
+ if(!d){h+='<div class="card muted small" style="padding:16px 18px">'+(DVL?'Не удалось получить данные':'Загружаю…')+'</div>';if(!DVL||Date.now()-DVT>30000)dvLoad()}
+ else h+=dvMem(d)+dvVoice(d)+dvDays(d);
+ h+=fbCard()+'<div style="text-align:center;margin:14px 0"><button class="btn" data-act="dvhide">Скрыть вкладку</button><div class="muted small" style="margin-top:8px">'+VER+' · сборка '+REV+(DVS?' · на устройстве '+DVS:'')+'</div></div>';
+ if(d&&Date.now()-DVT>60000)dvLoad();return h}
 function dvLoad(){if(DVL&&Date.now()-DVL<5000)return;DVL=Date.now();try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(function(e){DVS=dvMb(e.usage||0)+' из '+dvMb(e.quota||0)})}catch(x){}
- sb.functions.invoke('dev-info',{body:{}}).then(function(o){if(o&&o.data&&o.data.db_bytes!=null){DVD=o.data;DVT=Date.now()}var e=document.getElementById('dvc');if(e)e.outerHTML=devCard()}).catch(function(){})}
-var _vcc3=vcCard;vcCard=function(){return _vcc3.apply(this,arguments)+devCard()};
-var _xa21=xAct;xAct=function(a,D2,b){if(a==='dvref'){DVT=0;DVL=0;DVD=null;var e=document.getElementById('dvc');if(e)e.outerHTML=devCard();return}return _xa21.apply(this,arguments)};
+ sb.functions.invoke('dev-info',{body:{}}).then(function(o){if(o&&o.data&&o.data.db_bytes!=null){DVD=o.data;DVT=Date.now()}var e=document.getElementById('dvp');if(e)e.innerHTML=dvInner()}).catch(function(){})}
+var _sh21=setHtml;setHtml=function(){
+ if(UI.dvp&&fbOwner())return'<div id="dvp">'+dvInner()+'</div>';
+ var h=_sh21.apply(this,arguments);if(!fbOwner()||UI.sgp!=null||UI.hs)return h;
+ try{var t=document.createElement('div');t.innerHTML=h;var f=t.querySelector('#fbc');if(f)f.remove();var hid=dvLs('dv_hide')==='1',rows=t.querySelectorAll('.hubr[data-act="sgo"]'),last=rows[rows.length-1],card=last&&last.parentElement;
+  var row='<div class="card"><div class="hubr" data-act="dvo"><span class="hubi">'+I('gear',22)+'</span><span style="flex:1;min-width:0"><b style="font-weight:500">Разработчик</b></span>'+I('cr',18)+'</div></div>',small='<div style="text-align:center;margin:10px 0"><button class="btn" data-act="dvshow">Показать «Разработчик»</button></div>';
+  var add=hid?small:row;if(card&&card.classList.contains('card')&&!hid)card.insertAdjacentHTML('afterend',add);else t.insertAdjacentHTML('beforeend',add);return t.innerHTML}catch(e){return h}};
+var _xa21=xAct;xAct=function(a,D2,b){
+ if(a==='dvo'){UI.dvp=true;render();scrollTo(0,0);return 1}
+ if(a==='dvback'){UI.dvp=false;render();scrollTo(0,0);return 1}
+ if(a==='dvhide'){dvSs('dv_hide','1');UI.dvp=false;render();scrollTo(0,0);return 1}
+ if(a==='dvshow'){dvSs('dv_hide','0');render();return 1}
+ if(a==='dvv'){dvSs('dv_v',dvLs('dv_v')==='pie'?'bar':'pie');var e=document.getElementById('dvp');if(e)e.innerHTML=dvInner();return 1}
+ if(a==='dvs'){dvSs('dv_s',dvLs('dv_s')==='0'?'1':'0');var e2=document.getElementById('dvp');if(e2)e2.innerHTML=dvInner();return 1}
+ if(a==='dvref'){DVT=0;DVL=0;DVD=null;var e3=document.getElementById('dvp');if(e3)e3.innerHTML=dvInner();return 1}
+ return _xa21.apply(this,arguments)};
+var _ss21=setSec;setSec=function(v){if(v!=='set')UI.dvp=false;return _ss21.apply(this,arguments)};
