@@ -219,7 +219,7 @@ function plHtml(){var u=PLU||{st:'load'},h='<h2 style="margin:0 30px 8px 0">'+T(
  if(u.st==='err')return h+'<p class="muted">'+esc(u.msg)+'</p><div style="margin-top:10px"><button class="btn" data-act="plagain">'+T('pl_again')+'</button></div>';
  if(u.note)h+='<p class="muted small" style="margin:0 0 10px">'+esc(u.note)+'</p>';
  if(!u.items.length)return h+'<p class="muted">'+T(u.shown?'pl_done':'pl_nothing')+'</p><div style="margin-top:10px"><button class="btn" data-act="plagain">'+T('pl_again')+'</button></div>';
- h+=u.items.map(function(it){var c=it.c;return'<div style="padding:10px 0;border-top:1px solid var(--bd)"><div style="display:flex;gap:8px;align-items:baseline"><b style="font-weight:500;flex:1;min-width:0">'+esc(c.name)+'</b><span class="muted small" style="white-space:nowrap">'+T('pl_src_'+c.src)+'</span></div>'+(it.why?'<div class="muted small" style="margin:2px 0 6px">'+esc(it.why)+'</div>':'')+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-act="plgo" data-k="'+c.k+'">'+T('pl_go')+'</button>'+(c.src==='idea'?'':'<button class="btn" data-act="plpost" data-k="'+c.k+'">'+T('pl_post')+'</button>')+'<button class="btn" data-act="plskip" data-k="'+c.k+'">'+T('pl_skip')+'</button></div></div>'}).join('');
+ h+=u.items.map(function(it){var c=it.c;return'<div style="padding:10px 0;border-top:1px solid var(--bd)"><div style="display:flex;gap:8px;align-items:baseline"><b style="font-weight:500;flex:1;min-width:0">'+esc(c.name)+'</b><span class="muted small" style="white-space:nowrap">'+T('pl_src_'+c.src)+'</span></div>'+(it.why?'<div class="muted small" style="margin:2px 0 6px">'+esc(it.why)+'</div>':'')+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-act="pkgo" data-k="'+c.k+'">'+T('pl_go')+'</button>'+(c.src==='idea'?'':'<button class="btn" data-act="pkpost" data-k="'+c.k+'">'+T('pl_post')+'</button>')+'<button class="btn" data-act="pkskip" data-k="'+c.k+'">'+T('pl_skip')+'</button></div></div>'}).join('');
  if(u.items.length>1)h+='<div style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><button class="btn" data-act="plall">'+T('pl_all')+'</button></div>';return h}
 function plErr(er){return new Promise(function(ok){try{er.context.json().then(function(j){ok(j&&j.error)},function(){ok('x')})}catch(e){ok('x')}})}
 function plRun(){if(!ME||!sb){toast(T('need_login'));return}var g=plGather();PLU={st:'load'};plShow();
@@ -238,8 +238,8 @@ function plPost(c){if(c.src==='earlier'){var i=S.today.findIndex(function(x){ret
 var _td24=todayHtml;todayHtml=function(){var h=_td24.apply(this,arguments);return h.replace('<button class="icon" data-act="tdwai"',ib('plai','star','',T('pl_t'))+'<button class="icon" data-act="tdwai"')};
 var _xa24=xAct;xAct=function(a,D2,b){
  if(a==='plai'||a==='plagain'){plRun();return 1}
- if(a==='plgo'||a==='plpost'||a==='plskip'){var c=PLC.find(function(x){return x.k===D2.k});if(!c||!PLU||!PLU.items)return 1;
-  if(a==='plgo')mut(function(){plTake(c)},'h_move');else if(a==='plpost'){mut(function(){plPost(c)},'h_move');plSkipAdd(c.src+'|'+c.ref)}else plSkipAdd(c.src+'|'+c.ref);
+ if(a==='pkgo'||a==='pkpost'||a==='pkskip'){var c=PLC.find(function(x){return x.k===D2.k});if(!c||!PLU||!PLU.items)return 1;
+  if(a==='pkgo')mut(function(){plTake(c)},'h_move');else if(a==='pkpost'){mut(function(){plPost(c)},'h_move');plSkipAdd(c.src+'|'+c.ref)}else plSkipAdd(c.src+'|'+c.ref);
   plDrop(c.k);return 1}
  if(a==='plall'){var its=PLU&&PLU.items?PLU.items.slice():[];if(its.length)mut(function(){its.forEach(function(i){plTake(i.c)})},'h_move');if(PLU){PLU.items=[];PLU.shown=true;plShow()}return 1}
  return _xa24.apply(this,arguments)};
