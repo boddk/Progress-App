@@ -1,6 +1,6 @@
 /* planned window: future-dated tasks + undated "later" */
 (function(){var A={ru:{pl_nod:'Без даты',pl_empty:'Пока ничего не запланировано'},en:{pl_nod:'No date',pl_empty:'Nothing planned yet'},uk:{pl_nod:'Без дати',pl_empty:'Поки нічого не заплановано'}};for(var l in A)Object.assign(D[l],A[l])})();
-function plFut(){var dk=dayKey();return S.today.filter(function(x){return x.day&&x.day>dk&&!tdn(x)}).sort(function(a,b){return a.day<b.day?-1:a.day>b.day?1:(a.at||'')<(b.at||'')?-1:1})}
+function plFut(){var dk=dayKey();return S.today.filter(function(x){return x.day&&x.day>dk&&x.day!==tmKey()&&!tdn(x)}).sort(function(a,b){return a.day<b.day?-1:a.day>b.day?1:(a.at||'')<(b.at||'')?-1:1})}
 function plCount(){return plFut().length+(S.later||[]).length}
 function planGrp(){return plCount()?'<div class="grp"><button style="padding:0;color:inherit;display:inline-flex;align-items:center;gap:8px" data-act="planopen">'+I('cal',16)+' '+T('vc_plan')+' · '+plCount()+'</button></div>':''}
 function plDn(u){return!!u.d||(u.m==='slider'&&(u.v||0)>=100)}
