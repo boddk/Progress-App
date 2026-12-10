@@ -84,8 +84,9 @@ function wtMenus(){try{document.querySelectorAll('.acts,.ea,.seg').forEach(funct
 var _rm21=render;render=function(){var r=_rm21.apply(this,arguments);wtMenus();return r};
 /* --- классический вид: сплошной лист вместо карточек --- */
 (function(){var A={ru:{look_cl:'Классический вид (сплошной, без карточек)'},en:{look_cl:'Classic look (solid page, no cards)'},uk:{look_cl:'Класичний вигляд (суцільний, без карток)'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
+function swb(act,on){return'<button class="sw'+(on?' on':'')+'" data-act="'+act+'"></button>'}
 function lookApply(){document.body.classList.toggle('classic',PR.look==='classic')}
-var _rl21=render;render=function(){var r=_rl21.apply(this,arguments);lookApply();try{var g=document.querySelector('[data-act=gcard]');var row=g&&g.closest('.setrow');if(row&&!document.querySelector('[data-act=lookc]'))row.insertAdjacentHTML('afterend','<div class="setrow"><span>'+T('look_cl')+'</span>'+sw('lookc',PR.look==='classic')+'</div>')}catch(e){}return r};
+var _rl21=render;render=function(){var r=_rl21.apply(this,arguments);lookApply();try{var g=document.querySelector('[data-act=gcard]');var row=g&&g.closest('.setrow');if(row&&!document.querySelector('[data-act=lookc]'))row.insertAdjacentHTML('afterend','<div class="setrow"><span>'+T('look_cl')+'</span>'+swb('lookc',PR.look==='classic')+'</div>')}catch(e){}return r};
 var _xl21=xAct;xAct=function(a,D2,b){if(a==='lookc'){PR.look=PR.look==='classic'?'':'classic';sp();render();return 1}return _xl21.apply(this,arguments)};
 /* --- перетащить задачу на другую задачу: она станет её подпунктом --- */
 (function(){var A={ru:{dg_in:'Теперь подпункт в «{0}»',dg_nop:'Задачи из проектов так не переносятся'},en:{dg_in:'Now a subtask of “{0}”',dg_nop:'Tasks from projects cannot be moved this way'},uk:{dg_in:'Тепер підпункт у «{0}»',dg_nop:'Завдання з проєктів так не переносяться'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
