@@ -76,3 +76,6 @@ function markDone(){try{document.querySelectorAll('.legend>span').forEach(functi
 var _rlMd=render;render=function(){var r=_rlMd.apply(this,arguments);markDone();return r};
 var _fiMd=fcItUpd;fcItUpd=function(){var r=_fiMd.apply(this,arguments);markDone();return r};
 document.addEventListener('input',function(){setTimeout(markDone,0)},true);document.addEventListener('change',function(){setTimeout(markDone,0)},true);
+/* нажатая плитка (вид, тема, палитра, шрифт) остаётся под пальцем, даже если вид меняет высоту страницы */
+var KPA=['thapply','stysel','pal','font','acc','mode','thsv','thupd','thdel'];
+var _xKp=xAct;xAct=function(a,D2,b){if(KPA.indexOf(a)<0)return _xKp.apply(this,arguments);var el=b&&b.closest?b.closest('[data-act]'):null,v=D2&&D2.v,y0=el?el.getBoundingClientRect().top:null;var r=_xKp.apply(this,arguments);if(y0==null||v==null)return r;var fix=function(){try{var n=document.querySelector('[data-act="'+a+'"][data-v="'+String(v).replace(/"/g,'')+'"]');if(n){var d=n.getBoundingClientRect().top-y0;if(Math.abs(d)>1)scrollBy(0,d)}}catch(e){}};fix();requestAnimationFrame(fix);setTimeout(fix,150);setTimeout(fix,500);return r};
