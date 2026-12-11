@@ -373,7 +373,7 @@ function lpRun(a){if(a==='lpset'){setSec('set');return}if(a==='lpnf'){setSec('se
 /* вкладка «Проекты» запоминает, где ты был: проекты или идеи */
 var _lps=setSec;setSec=function(v){if(v==='proj'||v==='ideas')lpSetMem(v);return _lps.apply(this,arguments)};
 var _lpr=render;render=function(){var r=_lpr.apply(this,arguments);try{var m=lpMem();document.querySelectorAll('#nav button').forEach(function(b){var t=b.getAttribute('title');if(t){b.setAttribute('aria-label',t);b.removeAttribute('title')}if(b.getAttribute('data-v')==='proj'){var ic=m==='ideas'?'bulb':'listr';if(b.getAttribute('data-ic')!==ic){b.setAttribute('data-ic',ic);b.innerHTML=I(ic,23)}}})}catch(e){}return r};
-var _lpx=xAct;xAct=function(a,D2,b){if(a==='sec'&&D2&&D2.v==='proj'&&!wide()&&lpMem()==='ideas'){if(sec==='ideas')scrollTo(0,0);else _lpx('nvi',{});return 1}return _lpx.apply(this,arguments)};
+var _lpx=xAct;xAct=function(a,D2,b){if(a==='sec'&&D2&&D2.v==='proj'&&!wide()&&lpMem()==='ideas'&&!PR.nonav&&!(b&&b.closest&&b.closest('#side,#rail'))){if(sec==='ideas')scrollTo(0,0);else _lpx('nvi',{});return 1}return _lpx.apply(this,arguments)};
 /* --- правка задач прямо в полноэкранном фокусе --- */
 P.fcu='<path d="M6 15l6-6 6 6"/>';P.fcd='<path d="M6 9l6 6 6-6"/>';
 (function(){var A={ru:{fc_ed:'Править задачи',fc_newsub:'Новая подзадача',fc_newtask:'Новая задача',fc_del:'Удалить насовсем',fc_rmf:'Убрать из фокуса'},en:{fc_ed:'Edit tasks',fc_newsub:'New subtask',fc_newtask:'New task',fc_del:'Delete for good',fc_rmf:'Remove from focus'},uk:{fc_ed:'Редагувати завдання',fc_newsub:'Нова підзадача',fc_newtask:'Нова задача',fc_del:'Видалити назавжди',fc_rmf:'Прибрати з фокусу'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();

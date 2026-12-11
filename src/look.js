@@ -24,7 +24,7 @@ var _rlPt=render;render=function(){var r=_rlPt.apply(this,arguments);try{var bs=
  var b=document.createElement('button');b.id='dwbtn';b.setAttribute('data-act','dwo');b.innerHTML=I('list');b.title=T('dw_open');b.setAttribute('aria-label',T('dw_open'));document.body.appendChild(b);
  var v=document.createElement('div');v.id='dwb';v.setAttribute('data-act','dwx');document.body.appendChild(v);
  window.dwSet=function(on){document.body.classList.toggle('dwo',!!on)};
- var x0=0,y0=0,go=0;document.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;go=document.body.classList.contains('dwo')?2:(x0<20?1:0)},{passive:true});
+ var x0=0,y0=0,go=0;document.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;go=document.body.classList.contains('dwo')?2:(x0<44&&!(e.target.closest&&e.target.closest('input,textarea,[data-dg]'))?1:0)},{passive:true});
  document.addEventListener('touchend',function(e){if(!go||wide())return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);if(go===1&&dx>70&&dy<60)dwSet(true);else if(go===2&&dx<-70&&dy<60)dwSet(false);go=0},{passive:true});
  document.addEventListener('click',function(e){if(!document.body.classList.contains('dwo'))return;var s=e.target.closest&&e.target.closest('#side [data-act]');if(s&&!/^(psrt|qtog|newp|undo|redo|hist|sundo|sredo)/.test(s.dataset.act||''))setTimeout(function(){dwSet(false)},0)},true)})();
 var _lbNav=lookApply;lookApply=function(){_lbNav.apply(this,arguments);document.body.classList.toggle('nonav',!!PR.nonav)};
