@@ -38,3 +38,6 @@ T0+' :is(button.icon,button).on{box-shadow:inset 0 2px 6px rgba(0,0,0,.32),inset
 var el=document.createElement('style');el.textContent=css;document.head.appendChild(el)})();
 /* полноэкранный режим: боковой рейл, колокольчик и кнопки меню не лезут поверх */
 (function(){var st=document.createElement('style');st.textContent='body.zenon :is(#rail,#bellfix,#dwbtn,#mtop,#bkc){visibility:hidden!important}';document.head.appendChild(st)})();
+/* напоминалка для dshkarp: раз в неделю в случайный момент */
+(function(){var D7=7*864e5;function chk(){try{var u=PR.user&&PR.user.un;if(u!=='dshkarp')return;var now=Date.now();if(!PR.litNext){PR.litNext=now+Math.random()*D7;sp();return}if(now<PR.litNext||document.hidden)return;PR.litNext=now+D7*(.7+Math.random()*.6);sp();if(!document.querySelector('#modal .dlg'))modal('<h2 style="margin:6px 34px 6px 0;font-size:26px">Роби Літегенію.</h2>')}catch(e){}}
+setTimeout(chk,8000);setInterval(chk,10*60000)})();
