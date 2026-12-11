@@ -1,5 +1,5 @@
 cd /home/claude/v10
-VJ=ver.js;MODS="cal2.js cal3.js chat2.js fb.js vq.js v21.js sec.js tom.js look.js"
+VJ=ver.js;MODS="cal2.js cal3.js chat2.js fb.js vq.js v21.js sec.js tom.js look.js skins.js"
 if [ "$STABLE" = "1" ]; then VJ=ver.stable.js; fi
 (cat head.html; echo '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>'; echo '<script>'; cat dict.js app1.js app2.js app3.js today.js share2.js time.js cloud.js extra.js push.js tpl.js sync.js ux.js ux2.js ux3.js nf.js v12.js v13.js v14.js v15.js v16.js v18.js v19.js v20.js mth.js lk.js ideas.js voice.js p8.js st.js hub.js $VJ beta.js back.js fp.js n2.js fc.js nv.js ob.js on.js n3.js pl.js wt.js chx.js $MODS; echo '</script></body></html>') > index.html
 VJ=$VJ node -e "var s=require('fs').readFileSync(process.env.VJ,'utf8'),v=/VER='([^']+)'/.exec(s)[1],b=+/BLD=(\\d+)/.exec(s)[1],rv=+(/REV=(\\d+)/.exec(s)||[0,0])[1],rb=+(/RBASE=(\\d+)/.exec(s)||[0,0])[1];var e=/var CHL=\[\s*\n(\{[^\n]*\})/.exec(s),im=e&&/[{,]imp:1/.test(e[1])?1:0,bg=e&&/[{,]big:1/.test(e[1])?1:0;require('fs').writeFileSync('version.json',JSON.stringify({v:v,b:b,r:rv,rb:rb,imp:im,big:bg}))"

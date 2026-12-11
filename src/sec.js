@@ -84,7 +84,7 @@ var _tiSc=titem;titem=function(it,dk,earl){var H=_tiSc.apply(this,arguments),o=s
   return'<div class="sk" data-di="'+t.id+'"><div class="skr">'+(sl?'':'<input type="checkbox" data-act="tdone" '+a+(t.d?' checked':'')+'>')+'<span class="tn'+(tdone(t)?' dn':'')+'">'+esc(t.name)+'</span>'+(sl?'<span class="pct" data-pc="'+t.id+'">'+(t.v||0)+'%</span>':'')+'</div>'+(sl?rng('tv',t.v||0,p.id,s.id,t.id):'')+'</div>'}).join('');
   var i=H.lastIndexOf('</div>');H=H.slice(0,i)+body+H.slice(i)}
  return pre+H};
-var _fxSc=fcExp;fcExp=function(Q){var N=[];(Q||[]).forEach(function(q){var r=fcFind(q);if(r&&r.k==='t'&&r.o.src&&!(r.o.tasks&&r.o.tasks.length)){var o=srcOf(r.o);if(o&&!o.t&&o.s.tasks.length){o.s.tasks.forEach(function(u){N.push({k:u.id,n:u.name})});return}}N.push(q)});return _fxSc.call(this,N)};
+var fcFindRaw=fcFind;var _fxSc=fcExp;fcExp=function(Q){var N=[];(Q||[]).forEach(function(q){var r=fcFindRaw(q);if(r&&r.k==='t'&&r.o.src&&!(r.o.tasks&&r.o.tasks.length)){var o=srcOf(r.o);if(o&&!o.t&&o.s.tasks.length){o.s.tasks.forEach(function(u){N.push({k:u.id,n:u.name})});return}}N.push(q)});return _fxSc.call(this,N)};
 var _xSc=xAct;xAct=function(a,D2,b){if(a==='secT'){UI.stc=UI.stc||{};UI.stc[D2.sec]=!UI.stc[D2.sec];render();return 1}return _xSc.apply(this,arguments)};
 /* --- три вида бокового меню: полное, свёрнутое в иконки (minimize) и скрытое совсем --- */
 (function(){var A={ru:{rl_min:'Свернуть в иконки',rl_hide:'Скрыть совсем',rl_full:'Развернуть меню'},en:{rl_min:'Minimize to icons',rl_hide:'Hide completely',rl_full:'Expand menu'},uk:{rl_min:'Згорнути в іконки',rl_hide:'Сховати зовсім',rl_full:'Розгорнути меню'}};['ru','en','uk'].forEach(function(l){Object.assign(D[l],A[l])})})();
@@ -95,3 +95,7 @@ var _rdRl=render;render=function(){var x=_rdRl.apply(this,arguments);try{railDra
 var _pkRl=peek;peek=function(v){if(!PR.pin&&PR.rail&&wide()){UI.peek=false;$('shell').classList.remove('peek');return}return _pkRl.apply(this,arguments)};
 var _sdRl=sideHtml;sideHtml=function(){var h=_sdRl.apply(this,arguments);return h.replace(/<button class="icon"([^>]*)data-act="pin"([^>]*)>/,function(m,a,b){return ib('rmin','side','',T('rl_min'))+ib('rhide','x','',T('rl_hide'))+'<button style="display:none"'+a+'data-act="pin"'+b+'>'})};
 var _xRl=xAct;xAct=function(a,D2,b){if(a==='rmin'||a==='rhide'){PR.pin=false;PR.rail=(a==='rmin');UI.peek=false;try{$('shell').classList.remove('peek')}catch(e){}sp();render();return 1}if(a==='pin'){PR.rail=false}return _xRl.apply(this,arguments)};
+
+/* фокус: пункт «Дел», привязанный к этапу или задаче проекта, управляет самим этапом: ползунок или галочка работают по-настоящему */
+fcFind=function(q){var r=fcFindRaw(q);if(r&&r.k==='t'&&r.o.src&&!(r.o.tasks&&r.o.tasks.length)){var s=srcOf(r.o);if(s){if(s.t)return{o:s.t,k:'k'};if(!(s.s.tasks&&s.s.tasks.length)){if(!s.s.m)s.s.m='slider';return{o:s.s,k:'s'}}}}if(r&&r.k==='s'&&!r.o.m&&!(r.o.tasks&&r.o.tasks.length))r.o.m='slider';return r};
+var _fcPctX=fcPct;fcPct=function(r){if(r&&r.k==='s'&&!(r.o.tasks&&r.o.tasks.length))return spct(r.o);return _fcPctX.apply(this,arguments)};
