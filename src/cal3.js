@@ -111,7 +111,7 @@ var _xnu=xAct;xAct=function(a,D2,b){if(a==='nuo'){var u0=FU.find(function(x){ret
 var _db21=dmBtn;dmBtn=function(f){var h=_db21.apply(this,arguments);return h.replace(' '+T('dm_t'),' <span class="tx2">'+T('dm_t')+'</span>')};
 var _fb21=fcBadge;fcBadge=function(id){var h=_fb21.apply(this,arguments);if(!h)return h;
  [T('fc_in'),T('fc_call')].forEach(function(w){h=h.replace('</svg> '+esc(w)+' · ','</svg> <span class="tx2">'+esc(w)+' · </span>')});
- try{if(!FC&&fcAct(id)&&!(FCF[id]&&FCF[id]._d))h+=ib('fcask','users','data-id="'+id+'"',T('fc_ask'))}catch(e){}return h};
+ try{var q9=FCF[id],can=!FC&&q9&&q9._d;if(fcAct(id)&&!(q9&&q9._d))h+=ib('fcask','users','data-id="'+id+'"',T('fc_ask'));if(fcAct(id)&&q9&&h.indexOf('class="fcb"')>-1)h=h.replace('<span class="fcb"','<span class="fcb" style="cursor:pointer" data-act="'+(can?'fcjoin':'fcask')+'" data-id="'+id+'"')}catch(e){}return h};
 var _ft21=ftdHead;ftdHead=function(){var h=_ft21.apply(this,arguments);return h.replace(/(<span class="muted small">)(<svg[^>]*>.*?<\/svg>) ([^<]*)(<\/span>)/,'$1$2 <span class="tx3">$3</span>$4')};
 function tdFit(){document.querySelectorAll('.tdsub').forEach(function(e){e.classList.remove('ic1','ic2');if(e.scrollWidth<=e.clientWidth+1)return;e.classList.add('ic1');if(e.scrollWidth<=e.clientWidth+1)return;e.classList.add('ic2')})}
 var _rf21=render;render=function(){var r=_rf21.apply(this,arguments);try{tdFit();setTimeout(tdFit,350)}catch(e){}return r};
