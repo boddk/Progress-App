@@ -1,8 +1,8 @@
 /* ===== Темы: фон вместе со ссылкой и предпросмотр как в Telegram ===== */
 (function(){var A={
-ru:{thp_t:'Предпросмотр темы',thp_ok:'Применить',thp_no:'Отмена',thp_bg:'с фоном',thp_up:'Загружаю фон…',thp_upf:'Фон не загрузился, тема без фона',thp_ld:'Загружаю фон темы…',thp_lg:'Чтобы поделиться фоном, войди в аккаунт'},
-en:{thp_t:'Theme preview',thp_ok:'Apply',thp_no:'Cancel',thp_bg:'with background',thp_up:'Uploading background…',thp_upf:'Background upload failed, theme without it',thp_ld:'Loading theme background…',thp_lg:'Sign in to share the background'},
-uk:{thp_t:'Попередній перегляд теми',thp_ok:'Застосувати',thp_no:'Скасувати',thp_bg:'з фоном',thp_up:'Завантажую фон…',thp_upf:'Фон не завантажився, тема без фону',thp_ld:'Завантажую фон теми…',thp_lg:'Щоб поділитися фоном, увійди в акаунт'}};
+ru:{thp_open:'Открыть тему',thp_t:'Предпросмотр темы',thp_ok:'Применить',thp_no:'Отмена',thp_bg:'с фоном',thp_up:'Загружаю фон…',thp_upf:'Фон не загрузился, тема без фона',thp_ld:'Загружаю фон темы…',thp_lg:'Чтобы поделиться фоном, войди в аккаунт'},
+en:{thp_open:'Open theme',thp_t:'Theme preview',thp_ok:'Apply',thp_no:'Cancel',thp_bg:'with background',thp_up:'Uploading background…',thp_upf:'Background upload failed, theme without it',thp_ld:'Loading theme background…',thp_lg:'Sign in to share the background'},
+uk:{thp_open:'Відкрити тему',thp_t:'Попередній перегляд теми',thp_ok:'Застосувати',thp_no:'Скасувати',thp_bg:'з фоном',thp_up:'Завантажую фон…',thp_upf:'Фон не завантажився, тема без фону',thp_ld:'Завантажую фон теми…',thp_lg:'Щоб поділитися фоном, увійди в акаунт'}};
 for(var l in A)Object.assign(D[l],A[l])})();
 
 var THBG='https://yabnaniczyvkpczseyjj.supabase.co/storage/v1/object/public/chat/';
@@ -60,3 +60,5 @@ thFromHash=function(){var t=thParse(location.hash);if(!t)return;try{closeM()}cat
 
 (function(){var st=document.createElement('style');st.textContent='#thpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:8px;width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:10px 10px 10px 16px;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 10px 34px rgba(0,0,0,.35)}#thpbar[hidden]{display:none}#thpbar .thpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#thpbar .thpi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.thpv #nav,body.thpv .fab{visibility:hidden}body.thpv #app{padding-bottom:90px}';document.head.appendChild(st)})();
 setTimeout(thFromHash,1500);
+
+(function(){var st=document.createElement('style');st.textContent='.dml-a.dmth{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 12px;border-radius:999px;background:var(--ac);color:var(--acx,#fff)!important;text-decoration:none!important;font-weight:600}';document.head.appendChild(st)})();

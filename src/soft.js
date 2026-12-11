@@ -33,6 +33,7 @@ S+' input[type=range]::-webkit-slider-thumb{background:var(--sf)!important;borde
 S+' #nav{background:var(--sf)!important;border:0!important;border-radius:999px!important;box-shadow:var(--up)!important}'+S+' #nav button:not(.on){background:transparent!important;box-shadow:none!important}'+
 S+' #fade{display:none!important}'+
 S+' .dmm:not(.me){background:var(--sf)!important;border:0!important;box-shadow:var(--up2)!important;color:var(--tx)!important}'+S+' .dmm.me{background:var(--ac)!important;color:var(--acx,#fff)!important;border:0!important}'+
+'body:is(.soft,.aero) .sbl{padding:6px 12px 20px!important;margin-left:-12px!important;margin-right:-12px!important}body:is(.soft,.aero) .seg{padding:6px 10px 10px!important}'+
 '.stl[data-v=soft] i{background:#e6e7ea!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}.stl[data-v=soft] i b{background:#e6e7ea!important;border:0!important;border-radius:10px!important;box-shadow:0 1px 0 #fff inset,0 6px 12px -4px rgba(0,0,0,.35)!important}';
 var el=document.createElement('style');el.textContent=css;document.head.appendChild(el)})();
 try{lookApply()}catch(e){}

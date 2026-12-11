@@ -33,15 +33,15 @@ var css=
 'body.aero #grain,body.aero .grainl,body.aero #bgi{display:none!important}'+
 /* переменные: --gp стекло панели, --gc стекло карточки, --rim кромка, --ts тень текста */
 'body.aero{background:#5fb4e8!important;color:#fff;--tx:#fff;--mu:rgba(240,250,255,.86);--bd:rgba(255,255,255,.55);--cd:rgba(255,255,255,.2);--tr:rgba(255,255,255,.26);'+
-'--gp:linear-gradient(165deg,rgba(255,255,255,.34) 0,rgba(190,225,250,.2) 45%,rgba(150,205,245,.16) 100%);'+
-'--gc:linear-gradient(170deg,rgba(255,255,255,.32) 0,rgba(200,232,255,.16) 60%,rgba(220,240,255,.22) 100%);'+
+'--gp:linear-gradient(165deg,rgba(255,255,255,.24) 0,rgba(70,145,215,.18) 50%,rgba(40,120,200,.2) 100%);'+
+'--gc:linear-gradient(170deg,rgba(255,255,255,.3) 0,rgba(60,140,215,.3) 55%,rgba(30,105,190,.36) 100%);'+
 '--gi:rgba(255,255,255,.14);--rim:rgba(255,255,255,.78);--rim2:rgba(255,255,255,.55);'+
-'--ts:0 1px 2px rgba(0,45,100,.55),0 0 10px rgba(0,60,130,.35);'+
+'--ts:0 1px 2px rgba(0,35,85,.7),0 0 12px rgba(0,50,120,.45);'+
 '--psh:0 18px 50px rgba(0,60,140,.28),inset 0 2px 0 rgba(255,255,255,.75),inset 0 0 40px rgba(255,255,255,.18);'+
 '--csh:0 8px 24px rgba(0,60,140,.18),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -14px 24px rgba(255,255,255,.1);'+
 '--btn:radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.7) 0,rgba(255,255,255,.18) 58%,rgba(255,255,255,.06) 72%),rgba(120,190,240,.22);'+
 '--gac:radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.85) 0,rgba(255,255,255,.2) 55%,rgba(255,255,255,0) 70%),linear-gradient(180deg,color-mix(in srgb,var(--ac) 55%,#fff) 0,var(--ac) 60%,color-mix(in srgb,var(--ac) 72%,#000) 100%);'+
-'--bl:blur(7px) saturate(150%)}'+
+'--bl:blur(10px) saturate(150%)}'+
 'html.dkm body.aero{background:#0b1d33!important;--mu:rgba(215,228,240,.8);--bd:rgba(210,225,240,.35);--cd:rgba(30,40,52,.32);--tr:rgba(200,215,230,.16);'+
 '--gp:linear-gradient(165deg,rgba(120,135,150,.32) 0,rgba(40,52,66,.34) 45%,rgba(18,26,36,.42) 100%);'+
 '--gc:linear-gradient(170deg,rgba(170,185,200,.24) 0,rgba(60,72,86,.26) 50%,rgba(30,40,52,.34) 100%);'+
@@ -96,6 +96,13 @@ var css=
 /* телефон: без размытия, стекло чуть плотнее и синее, без пузырей */
 '@media(max-width:899px){html body.aero :is(#side,main,.card,.rowc,.hint,.ti,.dlg,.sheet,#mtop,#dwbtn,#bkc .bkb,#nav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body.aero::before{display:none}'+
 'body.aero{--gp:linear-gradient(165deg,rgba(120,185,235,.42),rgba(70,145,210,.34));--gc:linear-gradient(170deg,rgba(150,205,245,.46),rgba(80,150,215,.36))}html.dkm body.aero{--gp:linear-gradient(165deg,rgba(60,72,86,.6),rgba(18,26,36,.62));--gc:linear-gradient(170deg,rgba(110,125,140,.5),rgba(30,40,52,.58))}html body.aero main{margin:6px}}'+
+'html body.aero :is(#app,.dlg,.sheet,#zen){font-weight:500}html body.aero :is(b,strong,h1,h2,.pt){font-weight:700!important}'+
+'html body.aero main{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(40,120,200,.12))!important}html.dkm body.aero main{background:linear-gradient(165deg,rgba(80,95,110,.2),rgba(10,18,28,.3))!important}'+
+'@media(min-width:900px){html body.aero :is(.card,.rowc,.hint,.ti,.legend,.ovc,.top.stk){-webkit-backdrop-filter:blur(12px) saturate(150%)!important;backdrop-filter:blur(12px) saturate(150%)!important}html body.aero :is(.card,.rowc) :is(.card,.rowc,.ti){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}'+
+'html body.aero main :is(.card,.rowc,.ti,.hint){margin-bottom:14px}'+
+'html body.aero .dmm.emo{background:none!important;border:0!important;box-shadow:none!important}'+
+'html body.aero a,html body.aero .dml-a{color:#fff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.6);text-shadow:var(--ts);word-break:break-all}html body.aero .dml-a.dmth{text-decoration:none;background:var(--gac)!important;border:2px solid rgba(255,255,255,.8);text-shadow:none}'+
+'html body.aero #zen{background:linear-gradient(180deg,rgba(4,38,88,.42),rgba(4,38,88,.58)),'+AP+'#2d6fb0!important;color:#fff;--tx:#fff;--mu:rgba(235,246,255,.85)}html.dkm body.aero #zen{background:linear-gradient(180deg,rgba(0,8,20,.45),rgba(0,8,20,.6)),'+AP2+'#0b1d33!important}html body.aero #zen *{text-shadow:var(--ts)}html body.aero #zen :is(.card,.rowc,.ti,.fcr,.zcard){background:var(--gc)!important;border:1.5px solid var(--rim2)!important;border-radius:20px!important}'+
 'html body.aero :is(.grp,.grp button,.tdhn,.tdhl,.sgd){color:#fff!important;text-shadow:var(--ts)!important}html body.aero .grp svg{filter:drop-shadow(0 1px 1px rgba(0,40,90,.5))}'+
 /* ===== ВК 2014 ===== */
 'body.vk{--bg:#edeef0;--cd:#fff;--tx:#000;--mu:#818c99;--tr:#e5ebf1;--bd:#d7d8db}html.dkm body.vk{--bg:#19191a;--cd:#222223;--tx:#e1e3e6;--mu:#76787a;--tr:#2c2d2f;--bd:#343435}'+
@@ -120,7 +127,8 @@ css+='body.nonav #fade,body.aero #fade,body.y00 #fade,body.y10 #fade,body.vk #fa
 css+='body:is(.sq,.y10,.y00,.aero,.vk,.term) #upbar{border-radius:5px!important}body:is(.sq,.y10,.y00,.aero,.vk,.term) #upbar *{border-radius:4px!important}body.y00 #upbar button,body.aero #upbar button{background:var(--gel,var(--gl))!important;color:var(--gelt,var(--gtx))!important;border:1px solid var(--gelb,var(--gbd))!important}';
 /* кнопка «назад»: на телефоне рядом с меню, в шапках Веб 2.0, ВК и Терминала не налезает на название */
 css+='@media(max-width:899px){.sbar{padding-left:64px!important}body:has(.sbar) #bkc{top:19px!important}#bkc{left:64px!important;top:max(12px,env(safe-area-inset-top))!important;bottom:auto!important}#bkc .bkb{width:42px;height:42px}body.dwo #bkc{left:14px!important}body:is(.y00,.vk) main::before{padding-left:66px!important}body:is(.y00,.vk).hasbk main::before{padding-left:116px!important}body.term main::before{padding-left:58px}body.term.hasbk main::before{padding-left:108px}body:is(.y00,.vk,.term) .card{padding:14px 12px!important}}@media(min-width:900px){body:is(.y00,.vk,.term) #bkc .bkb{width:40px;height:40px}body.y00 #bkc{top:34px!important}body.vk #bkc{top:26px!important}body.term #bkc{top:18px!important}body:is(.y00,.vk).hasbk:not(:has(.sbar)) main::before{padding-left:62px!important}body.term.hasbk:not(:has(.sbar)) main::before{padding-left:54px}body:is(.y00,.vk,.term):has(.sbar) #bkc{display:none}}body:is(.y00,.vk,.term).hasbk #app{margin-top:0!important}body:is(.y00,.vk,.term) #bkc .bkb{-webkit-backdrop-filter:none;backdrop-filter:none}body .fab{color:var(--acx,#fff)}@media(min-width:900px){body.flat.hasbk #app{margin-top:50px!important}}body.y10 :is(button.icon.on,.seg button.on,#nav button.on){background:var(--ac)!important;color:var(--acx,#fff)!important}body.y10 :is(button.icon.on,.seg button.on) *{color:var(--acx,#fff)!important}body:is(.y00,.vk,.term) #mtop{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
-css+='@media(max-width:480px){#app .top{flex-wrap:wrap;row-gap:8px}#app .top.stk{justify-content:flex-end}#app .top.stk button.icon{min-width:38px;min-height:38px;flex:0 0 auto}html body.aero #app .top button.icon{min-width:38px;min-height:38px}html body.aero #app .top.stk{border-radius:24px!important}html body.aero .hint button.icon{min-width:36px;min-height:36px;width:36px;height:36px;flex:0 0 36px}html body.aero .hint p{min-width:0}}';
+css+='@media(max-width:480px){#app .top{flex-wrap:wrap;row-gap:8px}#app .top.stk button.icon{min-width:38px;min-height:38px}#app .top.stk:has(>button:nth-of-type(7)){display:grid!important;grid-template-columns:repeat(4,1fr);justify-items:center;gap:8px 4px;border-radius:26px!important}#app .top.stk:has(>button:nth-of-type(9)){grid-template-columns:repeat(5,1fr)}#app .top.stk:has(>button:nth-of-type(7))>.sp{display:none}html body.aero #app .top button.icon{min-width:38px;min-height:38px}html body.aero #app .top.stk{border-radius:24px!important}html body.aero .hint button.icon{min-width:36px;min-height:36px;width:36px;height:36px;flex:0 0 36px}html body.aero .hint p{min-width:0}}';
+window.tcSync=function(){try{var m=document.querySelector('meta[name=theme-color]');if(!m)return;var c=getComputedStyle(document.body).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)')m.setAttribute('content',c)}catch(e){}};var _laTc=lookApply;lookApply=function(){_laTc.apply(this,arguments);tcSync()};var _atTc=applyTheme;applyTheme=function(){_atTc.apply(this,arguments);tcSync()};
 var el=document.createElement('style');el.textContent=css;document.head.appendChild(el);var ab=document.createElement('div');ab.id='aerobg';document.body.appendChild(ab);
 })();
 /* классы видов */
