@@ -7,12 +7,13 @@ for(var l in A)Object.assign(D[l],A[l])})();
 
 /* 1. в режиме «Изменить» строки выглядят как обычно, вся правка в окне */
 var _tiEd=titem;titem=function(it,dk,earl){
+ if(UI.tedit&&!UI.tdeR&&wide()){var Hw=_tiEd.apply(this,arguments);return Hw.replace('<div class="ti','<div class="tied ti')}
  if(!UI.tedit||UI.tdeR)return _tiEd.apply(this,arguments);
  var e=UI.tedit;UI.tedit=false;var H;try{H=_tiEd.apply(this,arguments)}finally{UI.tedit=e}
  return H.replace('<div class="ti','<div data-tde="'+it.id+'" class="tdeo ti')};
 function tdeHtml(id){var it=S.today.find(function(x){return x.id===id});if(!it)return'';var dk=it.day,e=UI.tedit;UI.tdeR=1;UI.tedit=true;var h;try{h=titem(it,dk,false)}finally{UI.tdeR=0;UI.tedit=e}return'<h2 style="margin:0 34px 12px 0">'+esc(T('tde_t'))+'</h2><div class="tdew" data-tdw="'+id+'">'+h+'</div>'}
 function tdeOpen(id){UI.tdm=id;modal(tdeHtml(id))}
-document.addEventListener('click',function(e){if(!UI.tedit)return;var r=e.target.closest&&e.target.closest('[data-tde]');if(!r)return;if(e.target.closest('input,textarea,.grip,[data-act=tidone],[data-act=tsk]'))return;e.preventDefault();e.stopPropagation();tdeOpen(r.dataset.tde)},true);
+document.addEventListener('click',function(e){var pb=e.target.closest&&e.target.closest('.tdpen');if(pb){e.preventDefault();e.stopPropagation();tdeOpen(pb.dataset.id);return}if(!UI.tedit)return;var r=e.target.closest&&e.target.closest('[data-tde]');if(!r)return;if(e.target.closest('input,textarea,.grip,[data-act=tidone],[data-act=tsk]'))return;e.preventDefault();e.stopPropagation();tdeOpen(r.dataset.tde)},true);
 var _rdTde=render;render=function(){var x=_rdTde.apply(this,arguments);try{
  var w=document.querySelector('#modal .tdew');
  if(w){var id=w.dataset.tdw,a=document.activeElement;if(!S.today.some(function(t){return t.id===id})){closeM();UI.tdm=null}else if(!(a&&w.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'&&a.type!=='range')){var h=tdeHtml(id),t=document.createElement('div');t.innerHTML=h;var nw=t.querySelector('.tdew');if(nw&&nw.innerHTML!==w.innerHTML)w.innerHTML=nw.innerHTML}}
@@ -53,3 +54,11 @@ document.head.appendChild(st)})();
 var _atBg=applyTheme;applyTheme=function(){var r=_atBg.apply(this,arguments);try{document.body.classList.toggle('hasbg',!!BGI)}catch(e){}return r};
 var _rdBg=render;render=function(){var r=_rdBg.apply(this,arguments);try{document.body.classList.toggle('hasbg',!!BGI)}catch(e){}return r};
 (function(){var st=document.createElement('style');st.textContent='html body.hasbg #bgi{display:block!important}body.hasbg #aerobg{display:none!important}body.soft.hasbg :is(#side,main){background:transparent!important}body.soft.hasbg #app{background:transparent!important}html body.hasbg{background-color:transparent!important;background-image:none!important}';document.head.appendChild(st)})();
+
+/* карандаш у каждой задачи: правка одной задачи в окне в любой момент */
+var _rdPen=render;render=function(){var r=_rdPen.apply(this,arguments);try{if(UI.tedit&&wide())return r;document.querySelectorAll('#app .ti[data-di]').forEach(function(t){if(t.querySelector(':scope > .tr1 > .tdpen'))return;var id=t.dataset.di;if(!S.today.some(function(x){return x.id===id}))return;var r1=t.querySelector(':scope > .tr1');if(!r1)return;var b=document.createElement('button');b.className='icon tdpen';b.dataset.id=id;b.title=T('tde_t');b.innerHTML=I('pen',16);r1.appendChild(b)})}catch(e){}return r};
+(function(){var st=document.createElement('style');st.textContent=
+'.tdpen{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;opacity:.45;flex:none;margin-left:2px}.tdpen:hover{opacity:1}@media(hover:none){.tdpen{opacity:.6}}'+
+/* правка прямо в строках на компьютере: название на всю ширину, ниже одна ровная строка кнопок */
+'@media(min-width:900px){#app .ti.tied{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 4px}'+'#app .ti.tied>*{order:5;flex:1 1 100%}#app .ti.tied>.tr1:first-child{order:0;min-width:0}#app .ti.tied>.tr1:first-child .fi.tn{width:100%}'+'#app .ti.tied>.tr1.edr{display:contents}#app .ti.tied>.tr1.edr>*{order:1;flex:none}#app .ti.tied>.tr1.edr>.pct{min-width:44px;margin:0!important;text-align:left}#app .ti.tied>.tr1.edr>span:not(.pct):empty,#app .ti.tied .sp{display:none!important}'+'#app .ti.tied>.tr1.edr>[data-act=tdlater]{order:3;margin-left:auto}#app .ti.tied>.tr1.edr>[data-act=tddel]{order:3}'+'#app .ti.tied>.acts{order:1;flex:none;margin:0!important;display:inline-flex;gap:4px}'+'#app .ti.tied>:is(.rw,.bar,.sk,.arow){order:5;flex:1 1 100%}}';
+document.head.appendChild(st)})();
