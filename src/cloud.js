@@ -31,7 +31,7 @@ async function onSession(se){
  if(p.avatar)PR.prof.photo=p.avatar;
  sp();if((!p.name&&PR.prof.name)||(!p.avatar&&PR.prof.photo))cloudProf();
  var sr=await sb.from('shares').select('viewer,pid').eq('owner',ME);SHK={};(sr.data||[]).forEach(function(x){SHK[x.viewer+'|'+x.pid]=1});
- try{if(RT)sb.removeChannel(RT);RT=sb.channel('rt-'+ME).on('postgres_changes',{event:'*',schema:'public',table:'shares'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'friends'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){loadFriends(false)}).on('postgres_changes',{event:'*',schema:'public',table:'trackers'},function(){pull(false)}).on('postgres_changes',{event:'*',schema:'public',table:'comments'},function(){loadComments()}).subscribe()}catch(e){}
+ try{if(RT)sb.removeChannel(RT);RT=sb.channel('rt-'+ME).on('postgres_changes',{event:'*',schema:'public',table:'shares'},cloudFriendsSoon).on('postgres_changes',{event:'*',schema:'public',table:'friends'},cloudFriendsSoon).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},cloudFriendsSoon).on('postgres_changes',{event:'*',schema:'public',table:'trackers'},function(){pull(false)}).on('postgres_changes',{event:'*',schema:'public',table:'comments'},function(){loadComments()}).subscribe()}catch(e){}
  await pull(true);await loadFriends(true);loadComments();if(sec==='me'||sec==='set')qrender()}
 async function pull(first){
  if(!ME||PEND)return;if(!first){var q0=await sb.from('trackers').select('updated_at').eq('user_id',ME).maybeSingle();if(q0.data&&q0.data.updated_at===LS('prog_ts'))return}
@@ -56,9 +56,20 @@ async function pushShares(){
  for(var k in SHK){if(!want[k]){var q=k.split('|');await sb.from('shares').delete().eq('owner',ME).eq('viewer',q[0]).eq('pid',q[1])}}
  SHK=want}
 function cloudProf(){if(!ME||!sb)return;clearTimeout(PF);PF=setTimeout(function(){sb.from('profiles').update({name:PR.prof.name||null,avatar:PR.prof.photo||null}).eq('id',ME).then(function(){})},800)}
+/* Coalesce Realtime bursts; retain a slow reconciliation poll for missed events. */
+var CFT=0,CFR=false,CFD=false;
+function cloudFriendsSoon(){
+ if(!ME||document.hidden||navigator.onLine===false)return;
+ CFD=true;if(CFT||CFR)return;
+ CFT=setTimeout(async function(){
+  CFT=0;if(!ME||document.hidden||navigator.onLine===false){CFD=false;return}
+  CFD=false;CFR=true;try{await loadFriends(false)}catch(e){}finally{CFR=false;if(CFD)cloudFriendsSoon()}
+ },500)
+}
 async function loadFriends(force){
- if(!ME||!sb)return;
- var a=await sb.from('profiles').select('id,username,name,avatar'),b=await sb.from('friends').select('a,b,status'),c=await sb.from('shares').select('owner,pid,data,updated_at').eq('viewer',ME);
+ if(!ME||!sb)return;var uid=ME;
+ var a=await sb.from('profiles').select('id,username,name,avatar'),b=await sb.from('friends').select('a,b,status'),c=await sb.from('shares').select('owner,pid,data,updated_at').eq('viewer',uid);
+ if(ME!==uid)return;
  if(a.error||b.error||c.error){var er=a.error||b.error||c.error;if(!/Load failed|Failed to fetch|Network|fetch/i.test(er.message||''))toast('DB: '+(er.message||er.code));return}var st={};
  (b.data||[]).forEach(function(r){var o=r.a===ME?r.b:r.a;st[o]=r.status==='accepted'?'friend':(r.b===ME?'in':'out')});
  FU=(a.data||[]).filter(function(p){return p.id!==ME}).map(function(p){return{id:p.id,un:p.username,name:p.name||p.username,photo:p.avatar||'',st:st[p.id]||'none'}});
@@ -74,9 +85,12 @@ async function cloudFr(a,id){
  if(r&&r.error)toast(T('sync_err'));await loadFriends(true)}
 async function logout(){try{await sb.auth.signOut()}catch(e){}ME=null;SHK={};PR.user=null;PR.prof={};FU=[];FDm={};FTd={};FV=null;try{if(RT)sb.removeChannel(RT)}catch(e){}RT=null;sp();render()}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&(e.target.id==='ap'||e.target.id==='au')){e.preventDefault();doAuth()}});
-setInterval(function(){if(ME&&!document.hidden){if(PEND)doPush();else pull(false);loadFriends(false)}},8000);
-addEventListener('online',function(){if(ME&&PEND)doPush();renderSide()});addEventListener('offline',function(){renderSide()});
+/* Keep failed-save retries prompt; avoid fetching every avatar and shared project every 8s. */
+setInterval(function(){if(ME&&!document.hidden&&PEND)doPush()},8000);
+setInterval(function(){if(ME&&!document.hidden&&!PEND&&navigator.onLine!==false)pull(false)},30000);
+setInterval(cloudFriendsSoon,60000);
+addEventListener('online',function(){if(ME){if(PEND)doPush();else if(!document.hidden)pull(false);cloudFriendsSoon()}renderSide()});addEventListener('offline',function(){renderSide()});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-document.addEventListener('visibilitychange',function(){if(ME&&!document.hidden){pull(false);loadFriends(false)}});
+document.addEventListener('visibilitychange',function(){if(ME&&!document.hidden){pull(false);cloudFriendsSoon()}});
 (function(){if(PR.user&&!PR.user.id){PR.user=null;sp()}
  if(!sb||/^#v=/.test(location.hash))return;sb.auth.getSession().then(function(r){if(r.data&&r.data.session)onSession(r.data.session);else if(PR.user&&!PR.dev){PR.user=null;PR.prof={};sp();render()}})})();
